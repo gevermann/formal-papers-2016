@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-1607.05675"
+  description: "Lean 4 formalization of \"Set Reconstruction on the Hypercube\" (arXiv:1607.05675)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Set Reconstruction on the Hypercube"
+    authors:
+      - "Luke Pebody"
+    id: "https://arxiv.org/abs/1607.05675"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "not-contacted"
+    year: 2016
+    url: "https://arxiv.org/abs/1607.05675"
+    source_category: "arxiv"
+    arxiv: "1607.05675"
+    arxiv_version: "v2"
+    submitted_date: "2016-07-19"
+    updated_date: "2017-10-27"
+    doi: "10.19086/da.2108"
+    venue: "Discrete Analysis, 2017:17, 10 pp"
+    note: "source_tarball_sha256=e8b9ae55e28cee1ff84e7c1ead621ac5811f52cf44de46875b027c4d213b29ab"
+
+classification:
+  arxiv:
+    - "math.CO"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md#formalization-notes"
+
+review:
+  status: "agent-reviewed"

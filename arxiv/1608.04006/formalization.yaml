@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-1608.04006"
+  description: "Lean 4 formalization of \"Induction and Analogy in a Problem of Finite Sums\" (arXiv:1608.04006)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Induction and Analogy in a Problem of Finite Sums"
+    authors:
+      - "Ryan Zielinski"
+    id: "https://arxiv.org/abs/1608.04006"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "not-contacted"
+    year: 2016
+    url: "https://arxiv.org/abs/1608.04006"
+    source_category: "arxiv"
+    arxiv: "1608.04006"
+    arxiv_version: "v2"
+    submitted_date: "2016-08-13"
+    updated_date: "2019-01-10"
+    note: "source_tarball_sha256=b2e76a2078cdc58e59cae5405454f5b8b16ce49e61a196eed72343e62c5a0952"
+
+classification:
+  arxiv:
+    - "math.GM"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md (Formalization Notes)"
+
+review:
+  status: "agent-reviewed"

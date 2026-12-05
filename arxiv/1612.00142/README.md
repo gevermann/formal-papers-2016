@@ -1,0 +1,60 @@
+# Strong Second-Order Karush--Kuhn--Tucker Optimality Conditions for Vector Optimization
+
+Lean 4 formalization of Nguyen Quang Huy, Do Sang Kim, and Nguyen Van Tuyen, *"Strong Second-Order Karush--Kuhn--Tucker Optimality Conditions for Vector Optimization"* (`arXiv:1612.00142`, 2016), proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+
+## Formalization Notes
+
+1. **Theorem 4.3 (`main.tex`, lines 605–640), Example 4.1 (`main.tex`, line 689), and Remark 4.1(ii) (`main.tex`, line 695)**:
+   - **Clarified hypothesis**: Theorem 4.3 states that if $x^0 \in Q_0$ is a Geoffrion properly efficient solution to `(VP)`, $u \in K(x^0)$, and `(GASORC)` holds at $x^0$ for the direction $u$, then `(SSKKT)` holds at $x^0$ for $u$. Remark 4.1(ii) similarly asserts that the conclusion remains valid when `(GASORC)` at $x^0$ for $u$ is replaced by `(ASORC)` at $x^0$ for $u$. However, the final step of the proof of Theorem 4.3 (line 639) invokes Theorem 4.1 to rule out the degenerate Tucker alternative $\bar{\varepsilon} = 0$, and Theorem 4.1 requires `(GAFORC)` at $x^0$ (that is, `(GASORC)` at $x^0$ in the zero direction $0$). When $u \neq 0$, `(GASORC)` (or even `(ASORC)`) at $x^0$ for $u$ does not imply `(GAFORC)` at $x^0$, and in particular holds vacuously whenever $L^2(Q; x^0, u) = \emptyset$.
+   - **Counterexample (`Examples.lean`)**: On $H = \mathbb{R}^2$ (`EuclideanSpace ℝ (Fin 2)`), consider the smooth ($C^\infty \subset C^{1,1}$) polynomial objectives and constraints
+     $$f_1(x_1, x_2) = x_2, \quad f_2(x_1, x_2) = x_1^2, \quad g_1(x_1, x_2) = x_2 + x_1^2, \quad g_2(x_1, x_2) = x_2^2$$
+     at $x^0 = (0, 0)$ in the critical direction $u = (1, 0) \in K(x^0)$. Here $Q_0 = \{x \in \mathbb{R}^2 : x_2 + x_1^2 \leq 0 \text{ and } x_2^2 \leq 0\} = \{(0, 0)\}$, so $x^0$ is a Geoffrion properly efficient solution (`isGeoffrionProperlyEfficient_errata`). Since $\nabla f_2(x^0) = (0, 0)$ and $\langle \xi^{*2}, u \rangle = 2$, we have $F^2_2(x^0; u, v) = (0, 2) \not\leqq_{\mathrm{lex}} (0, 0)$ for every $v \in \mathbb{R}^2$, whence $L^2(Q; x^0, u) = \emptyset$ (`secondOrderLinearizingSet_errata_eq_empty`). Thus both `(ASORC)` and `(GASORC)` hold at $x^0$ for $u$ (`holdsASORC_errata`, `holdsGASORC_errata`). Yet `(SSKKT)` fails at $x^0$ for $u$ (`not_holdsSSKKT_errata`), because stationarity $\lambda_1 \nabla f_1(x^0) + \lambda_2 \nabla f_2(x^0) + \mu_1 \nabla g_1(x^0) + \mu_2 \nabla g_2(x^0) = (0, \lambda_1 + \mu_1) = (0, 0)$ is impossible for $\lambda_1 > 0$ and $\mu_1 \geq 0$.
+   - **Amended statements (`NecessaryConditions.lean`)**: Theorem 4.3 (and Remark 4.1(ii)) becomes valid under either of the two sharp additional hypotheses:
+     1. `(GAFORC)` holds at $x^0$ (`holdsSSKKT_of_isGeoffrionProperlyEfficient_of_holdsGAFORC`, and under `ASORC` + `AFORC` in `holdsSSKKT_of_isGeoffrionProperlyEfficient_of_holdsASORC_of_holdsAFORC`), matching the proof's invocation of Theorem 4.1 at line 639 (and automatically holding when $u = 0$, so Remark 4.1(i) requires no extra assumption); or
+     2. $L^2(Q; x^0, u)$ is nonempty (`holdsSSKKT_of_isGeoffrionProperlyEfficient_of_nonempty`, and under `ASORC` in `holdsSSKKT_of_isGeoffrionProperlyEfficient_of_holdsASORC_of_nonempty`), which rules out the $\bar{\varepsilon} = 0$ Tucker branch directly without requiring `(GAFORC)`.
+   - **Note on Example 4.1 (`main.tex`, line 689)**: At $x^0 = (0, 0)$ and $u = (1, 0)$, Example 4.1 lies in the $L^2(Q; x^0, u) = \emptyset$ regime and in fact does not satisfy `(GAFORC)` at $x^0$ (since $M^1 = \{(0, 0)\}$ whereas $(1, 0) \in L(Q; x^0) \setminus T(M^1; x^0)$), so the prose invocation of Theorem 4.3 at line 689 relies on the unguarded statement. Nevertheless, `(SSKKT)` holds directly with $\lambda = (1, 1)$ and $\mu = 0$, which `Examples.lean` verifies directly in `holdsSSKKT_ex41`.
+
+2. **Remark 3.1 (`main.tex`, lines 276–288), Remark 3.2(i) (`main.tex`, lines 360–362), and Remark 4.1(ii) (`main.tex`, line 695)**:
+   - **Clarified hypothesis (`[Nontrivial ι]`, i.e., $l \geq 2$)**: At `main.tex`, line 276, Maeda's auxiliary sublevel set is defined by $Q^i := Q_0$ when $I = \{1\}$ ($l = 1$), whereas Rizvi--Nasser's sublevel set is $M^1 := Q_0 \cap \{x \in \mathbb{R}^n : f_1(x) \leq f_1(x^0)\}$. In the single-objective boundary case $l = 1$, $Q^1 = Q_0$ can strictly contain $M^1$ — for example, on $\mathbb{R}$ with $f_1(x) = x^2$ and $g_1(x) = 0$ at $x^0 = 0$, one has $Q^1 = \mathbb{R}$ and $M^1 = \{0\}$, so $Q = M^1 \neq Q^1$, $T(Q^1; 0) = \mathbb{R} \not\subseteq \{0\} = T(M^1; 0)$, and `(AFORC)` holds while `(GAFORC)` fails. Accordingly, the set identity $Q = \bigcap_{i \in I} Q^i$ (`optSublevelSet_eq_iInter_maedaSet`), Remark 3.1 (`iInter_posTangentConeAt_maedaSet_subset`, `iInter_secondOrderTangentSet_maedaSet_subset`), Remark 3.2(i) (`HoldsASORC.holdsGASORC`, `HoldsAFORC.holdsGAFORC`), and the `(AFORC)`/`(ASORC)` corollaries of Remark 4.1(ii) (`NecessaryConditions.lean`) require `[Nontrivial ι]` ($l \geq 2$), while the singleton convention $Q^i = Q_0$ is recorded in `maedaSet_eq_feasibleSet_of_subsingleton` (`Defs.lean`).
+
+## Source & Attribution
+
+- **Title**: *Strong Second-Order Karush--Kuhn--Tucker Optimality Conditions for Vector Optimization*
+- **Author(s)**: Nguyen Quang Huy, Do Sang Kim, Nguyen Van Tuyen
+- **Copyright**: Copyright © 2016 Nguyen Quang Huy, Do Sang Kim, Nguyen Van Tuyen (retained under CC BY 4.0).
+- **Source**: https://arxiv.org/abs/1612.00142 (`arXiv:1612.00142`); arXiv math.OC (2016)
+- **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
+- **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
+- **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
+
+## Scope & Overview
+
+This formalization covers all definitions, propositions, theorems, remarks, and worked examples from Sections 1–4 of `arXiv:1612.00142`, generalized to finite-dimensional real inner product spaces `H` (`EuclideanSpace ℝ (Fin n)` in the concrete examples) and arbitrary finite objective and constraint index sets `ι` and `κ`:
+
+- **Variational foundations**: Outer second-order tangent sets `T²(S; x, u)` (`VariationalAnalysis.secondOrderTangentSet`), primal $\varepsilon$-normals, hypographs, upper and symmetric subdifferentials (`VariationalAnalysis.innerSymmetricSubdiff`), $C^{1,1}$ second-order symmetric subdifferentials (`VariationalAnalysis.secondOrderSymmetricSubdiff`), directional support maxima (`VariationalAnalysis.secondOrderSymmMax`), and nonsmooth second-order Taylor expansions (`VariationalAnalysis.IsC11On.exists_mem_openSegment_secondOrderSymmetricSubdiff_taylor`), alongside Geoffrion proper efficiency (`Multiobjective.IsGeoffrionProperlyEfficient`) and Tucker's theorem of the alternative (`TauCeti.exists_nonneg_sum_smul_eq_zero_and_forall_coeff_add_dual_pos`).
+- **Second-order Abadie regularity & SSKKT conditions**: Lexicographic orders, Maeda and Rizvi--Nasser sublevel sets, linearizing cones and second-order linearizing sets, `(ASORC)`, `(GASORC)`, `(AFORC)`, `(GAFORC)`, sufficient regularity criteria (Propositions 3.1 and 3.2), first-order necessary conditions (Theorem 4.1), second-order lexicographic alternatives (Theorem 4.2), sharp repaired strong second-order Karush--Kuhn--Tucker necessary optimality conditions (Theorem 4.3 and Remark 4.1(ii); see `## Formalization Notes`), and all three worked examples (Examples 3.1, 4.1, and 4.2).
+
+## Section-to-Module Mapping
+
+| Paper Item (`arXiv:1612.00142`) | Lean Module | Key Declarations (`Papers.arxiv_1612_00142`) |
+|:--- |:--- |:--- |
+| Section 1, `(VP)` (`Q₀`) | [`Defs.lean`](Papers/arxiv_1612_00142/Defs.lean) | `feasibleSet` |
+| Section 2, Proposition 2.1 & Theorem 2.1 | Re-exported via [`Defs.lean`](Papers/arxiv_1612_00142/Defs.lean) | `VariationalAnalysis.secondOrderSymmetricSubdiff_*`, `VariationalAnalysis.IsC11.exists_mem_openSegment_secondOrderSymmetricSubdiff_taylor` |
+| Section 3, Lexicographic orders (`≦_lex`, `<_lex`) | [`Defs.lean`](Papers/arxiv_1612_00142/Defs.lean) | `lexLe`, `lexLt`, `lexLt.lexLe` |
+| Section 3, Active, critical, Maeda (`Qⁱ`), `Q`, and Rizvi--Nasser (`Mⁱ`) sets | [`Defs.lean`](Papers/arxiv_1612_00142/Defs.lean) | `activeSet`, `dirActiveSet`, `criticalCone`, `maedaSet`, `optSublevelSet`, `rnSet`, `optSublevelSet_eq_iInter_rnSet`, `optSublevelSet_eq_iInter_maedaSet` |
+| Remark 3.1 (`l ≥ 2`) | [`Defs.lean`](Papers/arxiv_1612_00142/Defs.lean) | `iInter_posTangentConeAt_maedaSet_subset`, `iInter_secondOrderTangentSet_maedaSet_subset` |
+| Example 3.1 | [`Examples.lean`](Papers/arxiv_1612_00142/Examples.lean) | `ex31Obj`, `ex31Con`, `iInter_posTangentConeAt_maedaSet_ex31_ssubset`, `iInter_secondOrderTangentSet_maedaSet_ex31_ssubset` |
+| Definition 3.1 (`L(Q; x⁰)`, `L²(Q; x⁰, u)`) | [`Defs.lean`](Papers/arxiv_1612_00142/Defs.lean) | `secondOrderObjPair`, `secondOrderConPair`, `linearizingCone`, `secondOrderLinearizingSet`, `secondOrderLinearizingSet_zero_eq_linearizingCone` |
+| Definitions 3.2 & 3.3 (`ASORC`, `GASORC`, `AFORC`, `GAFORC`) | [`Defs.lean`](Papers/arxiv_1612_00142/Defs.lean) | `HoldsASORC`, `HoldsGASORC`, `HoldsAFORC`, `HoldsGAFORC` |
+| Remark 3.2(i)–(iii) | [`Defs.lean`](Papers/arxiv_1612_00142/Defs.lean) | `HoldsASORC.holdsGASORC`, `secondOrderObjPair_eq_hessianOperator_of_contDiffAt`, `secondOrderSymmMax_eq_clarkeDirDeriv_inner_gradient` |
+| Proposition 3.1 | [`Regularity.lean`](Papers/arxiv_1612_00142/Regularity.lean) | `holdsGASORC_of_exists_strict_system`, `holdsGAFORC_of_exists_strict_system` |
+| Proposition 3.2 | [`Regularity.lean`](Papers/arxiv_1612_00142/Regularity.lean) | `holdsASORC_of_exists_strict_system`, `holdsAFORC_of_exists_strict_system` |
+| Definition 4.1 (Efficient & Geoffrion properly efficient) | Shared carrier | `Multiobjective.IsEfficient`, `Multiobjective.IsGeoffrionProperlyEfficient` |
+| Theorem 4.1 | [`NecessaryConditions.lean`](Papers/arxiv_1612_00142/NecessaryConditions.lean) | `not_exists_firstOrder_descent_of_isGeoffrionProperlyEfficient` |
+| Definition 4.2 (`SSKKT`, Eqs. (13)–(16)) | [`Defs.lean`](Papers/arxiv_1612_00142/Defs.lean) | `HoldsSSKKT`, `HoldsSFKKT` |
+| Theorem 4.2 | [`NecessaryConditions.lean`](Papers/arxiv_1612_00142/NecessaryConditions.lean) | `not_exists_secondOrder_lex_descent_of_isGeoffrionProperlyEfficient` |
+| Theorem 4.3 (repaired) | [`NecessaryConditions.lean`](Papers/arxiv_1612_00142/NecessaryConditions.lean) | `holdsSSKKT_of_isGeoffrionProperlyEfficient_of_holdsGAFORC`, `holdsSSKKT_of_isGeoffrionProperlyEfficient_of_nonempty` |
+| Example 4.1 ($x_1^2 \sin(\ln \lvert x_1 \rvert)$) | [`Examples.lean`](Papers/arxiv_1612_00142/Examples.lean) | `ex41Obj`, `ex41Con`, `isC11_ex41Obj`, `isGeoffrionProperlyEfficient_ex41`, `secondOrderSymmetricSubdiff_ex41Obj_zero`, `holdsGASORC_ex41`, `holdsSSKKT_ex41` |
+| Remark 4.1(i)–(ii) | [`Defs.lean`](Papers/arxiv_1612_00142/Defs.lean), [`NecessaryConditions.lean`](Papers/arxiv_1612_00142/NecessaryConditions.lean) | `HoldsSSKKT.holdsSFKKT_of_zero`, `holdsSSKKT_of_isGeoffrionProperlyEfficient_of_holdsASORC_of_holdsAFORC`, `holdsSSKKT_of_isGeoffrionProperlyEfficient_of_holdsASORC_of_nonempty` |
+| Example 4.2 | [`Examples.lean`](Papers/arxiv_1612_00142/Examples.lean) | `isEfficient_ex31`, `not_isGeoffrionProperlyEfficient_ex31`, `holdsGASORC_ex31_zero`, `not_holdsASORC_ex31_zero`, `not_holdsSSKKT_ex31_zero`, `exists_strict_lex_descent_ex31_zero` |
+| Theorem 4.3 & Remark 4.1(ii) counterexample | [`Examples.lean`](Papers/arxiv_1612_00142/Examples.lean) | `errataObj`, `errataCon`, `isGeoffrionProperlyEfficient_errata`, `holdsASORC_errata`, `holdsGASORC_errata`, `not_holdsSSKKT_errata` |

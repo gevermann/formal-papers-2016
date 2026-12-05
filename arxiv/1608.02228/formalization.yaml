@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Papers.arxiv-1608.02228"
+  description: "Lean 4 formalization of \"Further investigations on a question of Zhang and Lü\" (arXiv:1608.02228v2)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Further investigations on a question of Zhang and Lü"
+    authors:
+      - "Abhijit Banerjee"
+      - "Bikash Chakraborty"
+    id: "arxiv:1608.02228"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "not-contacted"
+    year: 2016
+    url: "https://arxiv.org/abs/1608.02228"
+    source_category: "arxiv"
+    arxiv: "1608.02228"
+    arxiv_version: "v2"
+    submitted_date: "2016-08-07"
+    updated_date: "2022-09-13"
+    doi: "10.1515/aupcsm-2015-0008"
+    venue: "Ann. Univ. Paedagog. Crac. Stud. Math., 14 (2015), pp 105 to 119"
+    note: "source_tarball_sha256=03f4013ffd40c09736ad3c851ee97d27f6c3a3aceea00f87be803929fc848f90"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md#formalization-notes"
+
+review:
+  status: "agent-reviewed"

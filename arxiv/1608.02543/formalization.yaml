@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "arxiv-1608.02543"
+  description: "Lean 4 formalization of \"On the Generalizations of Br\\\"{u}ck Conjecture\" (arXiv:1608.02543)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "On the Generalizations of Br\\\"{u}ck Conjecture"
+    authors:
+      - "Abhijit Banerjee"
+      - "Bikash Chakraborty"
+    id: "https://arxiv.org/abs/1608.02543"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "not-contacted"
+    year: 2016
+    url: "https://arxiv.org/abs/1608.02543"
+    source_category: "arxiv"
+    arxiv: "1608.02543"
+    arxiv_version: "v2"
+    updated_date: "2022-09-13"
+    doi: "10.4134/CKMS.2016.31.2.311"
+    venue: "Communications of the Korean Mathematical Society, 31 (2016), No. 2, pp. 311 to 327"
+    note: "source_tarball_sha256=37842017d962c894492c6f6ffd0dd2a5c5b9dc4415fc6a63e8e4b774b75a04b6"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md#formalization-notes"
+
+review:
+  status: "agent-reviewed"

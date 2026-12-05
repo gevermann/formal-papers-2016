@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-1608.01185"
+  description: "Lean 4 formalization of \"Stable Galerkin Finite Element Scheme for the Simulation of Problems Involving Conductors Moving Rectilinearly in Magnetic Fields\" (arXiv:1608.01185)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Stable Galerkin Finite Element Scheme for the Simulation of Problems Involving Conductors Moving Rectilinearly in Magnetic Fields"
+    authors:
+      - "Sethupathy Subramanian"
+      - "Udaya Kumar"
+    id: "https://arxiv.org/abs/1608.01185"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "not-contacted"
+    year: 2016
+    url: "https://arxiv.org/abs/1608.01185"
+    source_category: "arxiv"
+    arxiv: "1608.01185"
+    arxiv_version: "v2"
+    submitted_date: "2016-08-19"
+    updated_date: "2026-06-04"
+    doi: "10.1049/iet-smt.2016.0162"
+    note: "source_tarball_sha256=d2b6af32fd74e36953ad7ea2b9e271f47394a29c8db99a46d888bbf59d98d6b2"
+
+classification:
+  arxiv:
+    - "math.NA"
+    - "cs.NA"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md#formalization-notes"
+
+review:
+  status: "agent-reviewed"

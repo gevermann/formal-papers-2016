@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-1602.08800"
+  description: "Lean 4 formalization of \"Iterative Aggregation Method for Solving Principal Component Analysis Problems\" (arXiv:1602.08800v1)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Iterative Aggregation Method for Solving Principal Component Analysis Problems"
+    authors:
+      - "Vitaly Bulgakov"
+    id: "https://arxiv.org/abs/1602.08800"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC0-1.0"
+    license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
+    author_endorsement: "not-contacted"
+    year: 2016
+    url: "https://arxiv.org/abs/1602.08800"
+    source_category: "arxiv"
+    arxiv: "1602.08800"
+    arxiv_version: "v1"
+    submitted_date: "2016-02-29"
+    updated_date: "2016-02-29"
+    note: "source_tarball_sha256=9b5cbe507981904b82e467402cfb16f250184ac979a306bbf3b36540b1f4675a"
+
+classification:
+  arxiv:
+    - "math.NA"
+    - "cs.IR"
+    - "cs.LG"
+    - "cs.NA"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md (## Formalization Notes)"
+
+review:
+  status: "agent-reviewed"

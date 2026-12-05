@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-1605.00724"
+  description: "Lean 4 formalization of \"An Effective Limited Feedback Scheme for FD-MIMO Based on Noncoherent Detection and Kronecker Product Codebook\" (arXiv:1605.00724)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "An Effective Limited Feedback Scheme for FD-MIMO Based on Noncoherent Detection and Kronecker Product Codebook"
+    authors:
+      - "Lisi Jiang"
+      - "Juling Zeng"
+    id: "https://arxiv.org/abs/1605.00724"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "not-contacted"
+    year: 2016
+    url: "https://arxiv.org/abs/1605.00724"
+    source_category: "arxiv"
+    arxiv: "1605.00724"
+    arxiv_version: "v1"
+    submitted_date: "2016-05-02"
+
+classification:
+  arxiv:
+    - "cs.IT"
+    - "math.IT"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "Minor source clarifications (Section III normalization factor, Eq. (9) and Eqs. (12)-(13) conjugate transpose, and Section V Corollary 1 constellation-size boundary) are documented in README.md under Formalization Notes."
+
+review:
+  status: "agent-reviewed"

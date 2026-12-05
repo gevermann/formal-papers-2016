@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-1610.01845"
+  description: "Lean 4 formalization of \"A phase transition in a Curie-Weiss system with binary interactions\" (arXiv:1610.01845)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A phase transition in a Curie-Weiss system with binary interactions"
+    authors:
+      - "Yu. V. Kozitsky"
+      - "M. P. Kozlovskii"
+      - "O. A. Dobush"
+    id: "https://arxiv.org/abs/1610.01845"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "not-contacted"
+    year: 2016
+    url: "https://arxiv.org/abs/1610.01845"
+    source_category: "arxiv"
+    arxiv: "1610.01845"
+    arxiv_version: "v4"
+    submitted_date: "2016-10-06"
+    updated_date: "2020-05-28"
+    doi: "10.5488/CMP.23.23502"
+    venue: "Condens. Matter Phys., 2020, vol. 23, No. 2, 23502"
+    note: "source_tarball_sha256=a7ce830edb65244b04cebb55c14ced9dff3e1043cde818022ed47f2a91025b75"
+
+classification:
+  arxiv:
+    - "math-ph"
+    - "math.MP"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md#formalization-notes"
+
+review:
+  status: "agent-reviewed"

@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-1606.05039"
+  description: "Lean 4 formalization of \"A characterization of arithmetic functions satisfying $f(u^{2}+kv^{2})=f^{2}(u)+kf^{2}(v)$\" (arXiv:1606.05039v1)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A characterization of arithmetic functions satisfying $f(u^{2}+kv^{2})=f^{2}(u)+kf^{2}(v)$"
+    authors:
+      - "Lihua You"
+      - "Yafei Chen"
+      - "Pingzhi Yuan"
+      - "Jieqin Shen"
+    id: "https://arxiv.org/abs/1606.05039"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "not-contacted"
+    year: 2016
+    url: "https://arxiv.org/abs/1606.05039"
+    source_category: "arxiv"
+    arxiv: "1606.05039"
+    arxiv_version: "v1"
+    submitted_date: "2016-06-15"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11A25"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "None in theorem, lemma, or corollary statements; three minor proof-step and editorial notes in arXiv:1606.05039v1 are documented in README.md under Formalization Notes."
+
+review:
+  status: "agent-reviewed"

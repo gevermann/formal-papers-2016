@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-1611.07386"
+  description: "Lean 4 formalization of \"Generalized Radon--Nikodym Spectral Approach. Application to Relaxation Dynamics Study\" (arXiv:1611.07386v5)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Generalized Radon--Nikodym Spectral Approach. Application to Relaxation Dynamics Study"
+    authors:
+      - "Aleksandr Vasilievich Bobyl"
+      - "Andrei Georgievich Zabrodskii"
+      - "Mikhail Evgenievich Kompan"
+      - "Vladislav Gennadievich Malyshkin"
+      - "Olga Valentinovna Novikova"
+      - "Ekaterina Evgenievna Terukova"
+      - "Dmitry Valentinovich Agafonov"
+    id: "https://arxiv.org/abs/1611.07386"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "not-contacted"
+    year: 2016
+    url: "https://arxiv.org/abs/1611.07386"
+    source_category: "arxiv"
+    arxiv: "1611.07386"
+    arxiv_version: "v5"
+    submitted_date: "2018-07-18"
+    updated_date: "2018-07-18"
+    note: "source_tarball_sha256=7a18a06ac7689004662b74119e1d9ed927f63598e9ebab19c7916490d005c522"
+
+classification:
+  arxiv:
+    - "math.NA"
+    - "cs.NA"
+    - "physics.chem-ph"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md#formalization-notes"
+
+review:
+  status: "agent-reviewed"

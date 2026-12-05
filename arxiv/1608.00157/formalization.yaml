@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "arxiv-1608.00157"
+  description: "Lean 4 formalization of \"$\\tau$-Norm-Perfect and $\\tau$-Perfect Eisenstein Integers for $\\tau=\\omega+2$ and $2$\" (arXiv:1608.00157)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "$\\tau$-Norm-Perfect and $\\tau$-Perfect Eisenstein Integers for $\\tau=\\omega+2$ and $2$"
+    authors:
+      - "Carlos Rojas Mena"
+    id: "https://arxiv.org/abs/1608.00157"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC0-1.0"
+    license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
+    author_endorsement: "not-contacted"
+    year: 2016
+    url: "https://arxiv.org/abs/1608.00157"
+    source_category: "arxiv"
+    arxiv: "1608.00157"
+    arxiv_version: "v1"
+    submitted_date: "2016-07-30"
+    updated_date: "2016-08-04"
+
+classification:
+  arxiv:
+    - "math.NT"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md (Formalization Notes): Remark 2.15 counterexample and sharp iff repair; Section 2 inline examples tau=omega+3 misprint counterexample and intended tau=omega+2 witnesses; Corollary 3.6 standing tau nmid mu condition."
+
+review:
+  status: "agent-reviewed"

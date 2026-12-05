@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-1609.08821"
+  description: "Lean 4 formalization of \"Model Reduction from Partial Observations\" (arXiv:1609.08821v3)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Model Reduction from Partial Observations"
+    authors:
+      - "Cédric Herzet"
+      - "Patrick Héas"
+      - "Angélique Drémeau"
+    id: "https://arxiv.org/abs/1609.08821"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "not-contacted"
+    year: 2017
+    url: "https://arxiv.org/abs/1609.08821"
+    source_category: "arxiv"
+    arxiv: "1609.08821"
+    arxiv_version: "v3"
+    submitted_date: "2017-07-03"
+    note: "source_tarball_sha256=7a7654e63afe98c78ebd969d36c9ddadc19a52349a08c3050cc7f971db20bb69"
+
+classification:
+  arxiv:
+    - "math.NA"
+    - "cs.NA"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md (Formalization Notes)."
+
+review:
+  status: "agent-reviewed"

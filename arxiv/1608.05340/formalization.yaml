@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "arxiv-1608.05340"
+  description: "Lean 4 formalization of \"Relativistic Kinematics of Two-Parametric Riemann Surface in Genus Two\" (arXiv:1608.05340)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Relativistic Kinematics of Two-Parametric Riemann Surface in Genus Two"
+    authors:
+      - "A. V. Nazarenko"
+      - "Yu. A. Kulinich"
+    id: "https://arxiv.org/abs/1608.05340"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC0-1.0"
+    license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
+    author_endorsement: "not-contacted"
+    year: 2016
+    url: "https://arxiv.org/abs/1608.05340"
+    source_category: "arxiv"
+    arxiv: "1608.05340"
+    arxiv_version: "v1"
+    venue: "Hadronic J. 39 (2), 2016"
+
+related_formalizations:
+  - id: "PaperLib"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md#formalization-notes"
+
+review:
+  status: "agent-reviewed"
