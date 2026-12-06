@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-1606.02868"
+  description: "Lean 4 formalization of Fici, Restivo, Silva and Zamboni, Anti-Powers in Infinite Words (arXiv:1606.02868v3): Lemma 3.1, Theorem 3.2 (per exponent for any alphabet; uniform for finite alphabets), the main Theorem 1.1 (every infinite word contains powers of every order or anti-powers of every order), Theorem 3.4 (for finite alphabets), an ω-power-freeness proof for the Thue-Morse word, Proposition 4.5 (aperiodic words avoiding 4-anti-powers), and Theorem 5.1 with both bounds k^2-1 <= N(k,k) <= k^3 (k choose 2)."
+  authors:
+    - "Formal Papers Contributor"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Anti-Powers in Infinite Words"
+    authors:
+      - "Gabriele Fici"
+      - "Antonio Restivo"
+      - "Manuel Silva"
+      - "Luca Q. Zamboni"
+    id: "arxiv:1606.02868"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "not-contacted"
+    year: 2016
+    url: "https://arxiv.org/abs/1606.02868"
+    source_category: "arxiv"
+    arxiv: "1606.02868"
+    arxiv_version: "v3"
+    submitted_date: "2016-06-09"
+    updated_date: "2018-02-12"
+    doi: "10.1016/j.jcta.2018.02.009"
+    venue: "Journal of Combinatorial Theory, Series A Volume 157, July 2018, Pages 109-119"
+
+classification:
+  arxiv:
+    - "cs.DM"
+    - "cs.FL"
+    - "math.CO"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+review:
+  status: "agent-reviewed"
