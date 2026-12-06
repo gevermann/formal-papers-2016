@@ -1,0 +1,25 @@
+✔ [8276/8298] Built Papers.arxiv_1608_05787.ModelCompleteness (6.9s)
+✔ [8278/8298] Built Papers.arxiv_1608_05787.TupleCoordGen (8.3s)
+✔ [8280/8298] Built Papers.arxiv_1608_05787.Trisection (14s)
+✔ [8282/8298] Built Papers.arxiv_1608_05787.PivotProgram (16s)
+✔ [8284/8298] Built Papers.arxiv_1608_05787.SpecExpansions (7.0s)
+✔ [8286/8298] Built Papers.arxiv_1608_05787.ExpPrograms (19s)
+✔ [8288/8298] Built Papers.arxiv_1608_05787.BackwardCompleteness (14s)
+✔ [8290/8298] Built Papers.arxiv_1608_05787.LogicAndUndecidability (14s)
+✔ [8292/8298] Built Papers.arxiv_1608_05787.GaussianElimination (28s)
+✔ [8294/8298] Built Papers.arxiv_1608_05787.ComputabilityAndCompleteness (3.6s)
+✖ [8296/8298] Building Papers.arxiv_1608_05787.Errata (3.0s)
+trace: .> LEAN_PATH=/paperlib/.lake/packages/Cli/.lake/build/lib/lean:/paperlib/.lake/packages/batteries/.lake/build/lib/lean:/paperlib/.lake/packages/Qq/.lake/build/lib/lean:/paperlib/.lake/packages/aesop/.lake/build/lib/lean:/paperlib/.lake/packages/proofwidgets/.lake/build/lib/lean:/paperlib/.lake/packages/importGraph/.lake/build/lib/lean:/paperlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/paperlib/.lake/packages/plausible/.lake/build/lib/lean:/paperlib/.lake/packages/mathlib/.lake/build/lib/lean:/paperlib/.lake/packages/TauCeti/.lake/build/lib/lean:/paperlib/.lake/packages/cslib/.lake/build/lib/lean:/paperlib/.lake/packages/cslib-frontier/.lake/build/lib/lean:/paperlib/.lake/build/lib/lean:/work/paper/.lake/build/lib/lean /opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /work/paper/Papers/arxiv_1608_05787/Errata.lean -o /work/paper/.lake/build/lib/lean/Papers/arxiv_1608_05787/Errata.olean -i /work/paper/.lake/build/lib/lean/Papers/arxiv_1608_05787/Errata.ilean -c /work/paper/.lake/build/ir/Papers/arxiv_1608_05787/Errata.c --setup /work/paper/.lake/build/ir/Papers/arxiv_1608_05787/Errata.setup.json --json
+error: Papers/arxiv_1608_05787/Errata.lean:71:29: Unknown constant `Papers.arxiv_1608_05787.errataMatrixA.rank`
+error: Papers/arxiv_1608_05787/Errata.lean:72:17: Unknown constant `Papers.arxiv_1608_05787.errataMatrixA.rank`
+error: Papers/arxiv_1608_05787/Errata.lean:85:51: Unknown constant `Papers.arxiv_1608_05787.errataMatrixA.mulVecLin`
+error: Papers/arxiv_1608_05787/Errata.lean:93:13: Unknown constant `Papers.arxiv_1608_05787.errataMatrixA.rank`
+error: Papers/arxiv_1608_05787/Errata.lean:97:24: Unknown constant `Papers.arxiv_1608_05787.errataMatrixA.mulVecLin`
+error: Papers/arxiv_1608_05787/Errata.lean:125:13: Unknown identifier `gaussBackSubAux`
+
+Note: It is not possible to treat `gaussBackSubAux` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: Papers/arxiv_1608_05787/Errata.lean:139:12: Unknown identifier `gaussBackSubAux`
+Some required targets logged failures:
+- Papers.arxiv_1608_05787.IntervalSemantics
+- Papers.arxiv_1608_05787.Errata
+error: build failed

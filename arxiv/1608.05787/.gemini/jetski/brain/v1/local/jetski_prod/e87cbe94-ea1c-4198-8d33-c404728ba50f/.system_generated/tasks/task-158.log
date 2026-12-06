@@ -1,0 +1,263 @@
+✔ [39/72] Built Batteries.Tactic.Lint:c.o (256ms)
+✔ [40/72] Built Batteries.Lean.TagAttribute:c.o (262ms)
+✔ [45/72] Built Batteries.Tactic.Unreachable:c.o (370ms)
+✔ [46/72] Built Batteries.Linter:c.o (142ms)
+✔ [49/72] Built Batteries.Util.LibraryNote:c.o (619ms)
+✔ [52/72] Built Batteries.Lean.AttributeExtra:c.o (501ms)
+✔ [53/72] Built Batteries.Tactic.Basic:c.o (147ms)
+✔ [54/72] Built Batteries.Classes.Order:c.o (160ms)
+✔ [55/72] Built Batteries.Data.UInt:c.o (162ms)
+✔ [56/72] Built Batteries.Tactic.Lint.TypeClass:c.o (880ms)
+✔ [57/72] Built Batteries.Tactic.Init:c.o (681ms)
+✔ [58/72] Built Batteries.Tactic.SeqFocus:c.o (765ms)
+✔ [59/72] Built Batteries.CodeAction.Deprecated:c.o (1.1s)
+✔ [60/72] Built Batteries.Linter.UnnecessarySeqFocus:c.o (1.1s)
+✔ [61/72] Built Batteries.Tactic.Lint.Misc:c.o (1.6s)
+✔ [62/72] Built Batteries.Tactic.Lint.Basic:c.o (1.8s)
+✔ [63/72] Built Batteries.Data.Array.Basic:c.o (1.3s)
+✔ [64/72] Built Batteries.Linter.UnreachableTactic:c.o (1.8s)
+✔ [65/72] Built Batteries.Tactic.Lint.Simp:c.o (2.8s)
+✔ [66/72] Built Batteries.Tactic.Lint.Frontend:c.o (3.8s)
+✔ [67/72] Built Batteries.Tactic.Alias:c.o (4.3s)
+✔ [68/72] Built runLinter (4.3s)
+✔ [70/72] Built Batteries.Util.ProofWanted:c.o (5.1s)
+✔ [71/72] Built runLinter:c.o (5.2s)
+✔ [72/72] Built runLinter:exe (2.7s)
+[«arxiv-1608-05787»/Papers_arxiv_1608_05787:default] Axiom audit: 16855 declarations checked; axioms used: [Quot.sound, Classical.choice, propext]
+DOCSCAN FirstOrder.Language.BoundedFormula.substLast /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.CtxSub /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.ExtInterp.evalF /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.ExtInterp.evalG /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.IntProgram.body /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.IntProgram.inputs /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.IntProgram.ret /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.PlotkinRel /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.RealPow2Formula.le /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.RealPow2Formula.lt /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.RealProgram.body /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.RealProgram.inputs /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.RealProgram.precVar /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.RealProgram.ret /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.SpecEnv.intVar /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.SpecEnv.kleeneVar /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.SpecEnv.realVar /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.SpecEnv.setKleeneBlock /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.SpecFormula.falsum /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.SpecFormula.forallInt /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.SpecFormula.forallKleene /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.SpecFormula.forallReal /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.SpecFormula.iff /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.SpecFormula.imp /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.SpecFormula.intLt /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.SpecFormula.or /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.SpecFormula.realLe /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.StatesAgreeOn /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.decodeNatList /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.forallKleeneBlock /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.setRealNatBlock /- definition missing documentation string -/
+[«arxiv-1608-05787»/Papers_arxiv_1608_05787:default] error: DOCSCAN found 31 undocumented public declaration(s)
+-- Found 34 errors in 7077 declarations (plus 9778 automatically generated ones) in «arxiv-1608-05787»/Papers_arxiv_1608_05787:default with 15 linters
+
+/- The `docBlame` linter reports:
+DEFINITIONS ARE MISSING DOCUMENTATION STRINGS:
+This linter can be disabled with `@[nolint docBlame]`. -/
+-- PaperLib.ModelTheory.Decidability.ProofSystem
+/paperlib/PaperLib/ModelTheory/Decidability/ProofSystem.lean:86:1: error: @FirstOrder.Language.BoundedFormula.substLast definition missing documentation string
+
+-- Papers.arxiv_1608_05787.HoareSubst
+/work/paper/Papers/arxiv_1608_05787/HoareSubst.lean:605:1: error: @Papers.arxiv_1608_05787.PlotkinRel definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/HoareSubst.lean:719:1: error: Papers.arxiv_1608_05787.CtxSub definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/HoareSubst.lean:722:1: error: @Papers.arxiv_1608_05787.StatesAgreeOn definition missing documentation string
+
+-- Papers.arxiv_1608_05787.Language
+/work/paper/Papers/arxiv_1608_05787/Language.lean:334:3: error: @Papers.arxiv_1608_05787.IntProgram.inputs definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/Language.lean:335:3: error: @Papers.arxiv_1608_05787.IntProgram.body definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/Language.lean:336:3: error: @Papers.arxiv_1608_05787.IntProgram.ret definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/Language.lean:340:3: error: @Papers.arxiv_1608_05787.RealProgram.precVar definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/Language.lean:341:3: error: @Papers.arxiv_1608_05787.RealProgram.inputs definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/Language.lean:342:3: error: @Papers.arxiv_1608_05787.RealProgram.body definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/Language.lean:343:3: error: @Papers.arxiv_1608_05787.RealProgram.ret definition missing documentation string
+
+-- Papers.arxiv_1608_05787.SpecExpansions
+/work/paper/Papers/arxiv_1608_05787/SpecExpansions.lean:402:1: error: Papers.arxiv_1608_05787.setRealNatBlock definition missing documentation string
+
+-- Papers.arxiv_1608_05787.SpecSyntax
+/work/paper/Papers/arxiv_1608_05787/SpecSyntax.lean:87:3: error: Papers.arxiv_1608_05787.SpecEnv.intVar definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/SpecSyntax.lean:88:3: error: Papers.arxiv_1608_05787.SpecEnv.realVar definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/SpecSyntax.lean:89:3: error: Papers.arxiv_1608_05787.SpecEnv.kleeneVar definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/SpecSyntax.lean:279:1: error: @Papers.arxiv_1608_05787.SpecFormula.falsum definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/SpecSyntax.lean:280:1: error: @Papers.arxiv_1608_05787.SpecFormula.or definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/SpecSyntax.lean:282:1: error: @Papers.arxiv_1608_05787.SpecFormula.imp definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/SpecSyntax.lean:284:1: error: @Papers.arxiv_1608_05787.SpecFormula.iff definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/SpecSyntax.lean:286:1: error: @Papers.arxiv_1608_05787.SpecFormula.forallKleene definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/SpecSyntax.lean:288:1: error: @Papers.arxiv_1608_05787.SpecFormula.forallInt definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/SpecSyntax.lean:290:1: error: @Papers.arxiv_1608_05787.SpecFormula.forallReal definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/SpecSyntax.lean:292:1: error: @Papers.arxiv_1608_05787.SpecFormula.realLe definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/SpecSyntax.lean:294:1: error: @Papers.arxiv_1608_05787.SpecFormula.intLt definition missing documentation string
+
+-- Papers.arxiv_1608_05787.SpecValBlocks
+/work/paper/Papers/arxiv_1608_05787/SpecValBlocks.lean:688:1: error: @Papers.arxiv_1608_05787.forallKleeneBlock definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/SpecValBlocks.lean:691:1: error: Papers.arxiv_1608_05787.SpecEnv.setKleeneBlock definition missing documentation string
+
+-- Papers.arxiv_1608_05787.StateTyping
+/work/paper/Papers/arxiv_1608_05787/StateTyping.lean:538:3: error: @Papers.arxiv_1608_05787.ExtInterp.evalF definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/StateTyping.lean:539:3: error: @Papers.arxiv_1608_05787.ExtInterp.evalG definition missing documentation string
+
+-- Papers.arxiv_1608_05787.SyntaxCoding
+/work/paper/Papers/arxiv_1608_05787/SyntaxCoding.lean:401:1: error: Papers.arxiv_1608_05787.RealPow2Formula.le definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/SyntaxCoding.lean:404:1: error: Papers.arxiv_1608_05787.RealPow2Formula.lt definition missing documentation string
+
+-- Papers.arxiv_1608_05787.TupleCoordGen
+/work/paper/Papers/arxiv_1608_05787/TupleCoordGen.lean:734:1: error: Papers.arxiv_1608_05787.decodeNatList definition missing documentation string
+
+/- The `simpNF` linter reports:
+SOME SIMP LEMMAS ARE NOT IN SIMP-NORMAL FORM.
+Please change the lemma to make sure their left-hand sides are in simp normal form.
+To learn about simp normal forms, see
+https://leanprover-community.github.io/extras/simp.html#simp-normal-form
+and https://lean-lang.org/doc/reference/latest/The-Simplifier/Simp-Normal-Forms/.
+This linter can be disabled with `@[nolint simpNF]`. -/
+-- Papers.arxiv_1608_05787.PlotkinPowerdomain
+/work/paper/Papers/arxiv_1608_05787/PlotkinPowerdomain.lean:191:1: error: @Papers.arxiv_1608_05787.Flat.val_le_iff Left-hand side simplifies from
+  Papers.arxiv_1608_05787.Flat.val x ≤ b
+to
+  Papers.arxiv_1608_05787.Flat.val x = Papers.arxiv_1608_05787.Flat.bot ∨ Papers.arxiv_1608_05787.Flat.val x = b
+using
+  simp only [*, @Papers.arxiv_1608_05787.Flat.le_iff]
+Try to change the left-hand side to the simplified term!
+/work/paper/Papers/arxiv_1608_05787/PlotkinPowerdomain.lean:195:1: error: @Papers.arxiv_1608_05787.Flat.val_le_val_iff Left-hand side simplifies from
+  Papers.arxiv_1608_05787.Flat.val x ≤ Papers.arxiv_1608_05787.Flat.val y
+to
+  Papers.arxiv_1608_05787.Flat.val x = Papers.arxiv_1608_05787.Flat.bot ∨ x = y
+using
+  simp only [*, @Papers.arxiv_1608_05787.Flat.le_iff, @Papers.arxiv_1608_05787.Flat.val.injEq]
+Try to change the left-hand side to the simplified term!
+
+-- Papers.arxiv_1608_05787.Representations
+/work/paper/Papers/arxiv_1608_05787/Representations.lean:73:1: error: Papers.arxiv_1608_05787.ofNat_encodeRat Left-hand side simplifies from
+  Denumerable.ofNat ℚ (Papers.arxiv_1608_05787.encodeRat q)
+to
+  (Encodable.equivRangeEncode ℚ).symm
+    (Nat.Subtype.ofNat (Set.range Encodable.encode) (Papers.arxiv_1608_05787.encodeRat q))
+using
+  simp only [*, Denumerable.ofEquiv_ofNat, @Equiv.symm_mk, Denumerable.ofNat_nat, @Equiv.coe_fn_mk]
+Try to change the left-hand side to the simplified term!
+[«arxiv-1608-05787»/Papers_arxiv_1608_05787:default] Axiom audit: 16855 declarations checked; axioms used: [Quot.sound, Classical.choice, propext]
+DOCSCAN FirstOrder.Language.BoundedFormula.substLast /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.CtxSub /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.ExtInterp.evalF /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.ExtInterp.evalG /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.IntProgram.body /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.IntProgram.inputs /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.IntProgram.ret /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.PlotkinRel /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.RealPow2Formula.le /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.RealPow2Formula.lt /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.RealProgram.body /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.RealProgram.inputs /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.RealProgram.precVar /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.RealProgram.ret /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.SpecEnv.intVar /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.SpecEnv.kleeneVar /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.SpecEnv.realVar /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.SpecEnv.setKleeneBlock /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.SpecFormula.falsum /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.SpecFormula.forallInt /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.SpecFormula.forallKleene /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.SpecFormula.forallReal /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.SpecFormula.iff /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.SpecFormula.imp /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.SpecFormula.intLt /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.SpecFormula.or /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.SpecFormula.realLe /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.StatesAgreeOn /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.decodeNatList /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.forallKleeneBlock /- definition missing documentation string -/
+DOCSCAN Papers.arxiv_1608_05787.setRealNatBlock /- definition missing documentation string -/
+[«arxiv-1608-05787»/Papers_arxiv_1608_05787:default] error: DOCSCAN found 31 undocumented public declaration(s)
+-- Found 34 errors in 7077 declarations (plus 9778 automatically generated ones) in «arxiv-1608-05787»/Papers_arxiv_1608_05787:default with 15 linters
+
+/- The `docBlame` linter reports:
+DEFINITIONS ARE MISSING DOCUMENTATION STRINGS:
+This linter can be disabled with `@[nolint docBlame]`. -/
+-- PaperLib.ModelTheory.Decidability.ProofSystem
+/paperlib/PaperLib/ModelTheory/Decidability/ProofSystem.lean:86:1: error: @FirstOrder.Language.BoundedFormula.substLast definition missing documentation string
+
+-- Papers.arxiv_1608_05787.HoareSubst
+/work/paper/Papers/arxiv_1608_05787/HoareSubst.lean:605:1: error: @Papers.arxiv_1608_05787.PlotkinRel definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/HoareSubst.lean:719:1: error: Papers.arxiv_1608_05787.CtxSub definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/HoareSubst.lean:722:1: error: @Papers.arxiv_1608_05787.StatesAgreeOn definition missing documentation string
+
+-- Papers.arxiv_1608_05787.Language
+/work/paper/Papers/arxiv_1608_05787/Language.lean:334:3: error: @Papers.arxiv_1608_05787.IntProgram.inputs definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/Language.lean:335:3: error: @Papers.arxiv_1608_05787.IntProgram.body definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/Language.lean:336:3: error: @Papers.arxiv_1608_05787.IntProgram.ret definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/Language.lean:340:3: error: @Papers.arxiv_1608_05787.RealProgram.precVar definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/Language.lean:341:3: error: @Papers.arxiv_1608_05787.RealProgram.inputs definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/Language.lean:342:3: error: @Papers.arxiv_1608_05787.RealProgram.body definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/Language.lean:343:3: error: @Papers.arxiv_1608_05787.RealProgram.ret definition missing documentation string
+
+-- Papers.arxiv_1608_05787.SpecExpansions
+/work/paper/Papers/arxiv_1608_05787/SpecExpansions.lean:402:1: error: Papers.arxiv_1608_05787.setRealNatBlock definition missing documentation string
+
+-- Papers.arxiv_1608_05787.SpecSyntax
+/work/paper/Papers/arxiv_1608_05787/SpecSyntax.lean:87:3: error: Papers.arxiv_1608_05787.SpecEnv.intVar definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/SpecSyntax.lean:88:3: error: Papers.arxiv_1608_05787.SpecEnv.realVar definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/SpecSyntax.lean:89:3: error: Papers.arxiv_1608_05787.SpecEnv.kleeneVar definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/SpecSyntax.lean:279:1: error: @Papers.arxiv_1608_05787.SpecFormula.falsum definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/SpecSyntax.lean:280:1: error: @Papers.arxiv_1608_05787.SpecFormula.or definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/SpecSyntax.lean:282:1: error: @Papers.arxiv_1608_05787.SpecFormula.imp definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/SpecSyntax.lean:284:1: error: @Papers.arxiv_1608_05787.SpecFormula.iff definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/SpecSyntax.lean:286:1: error: @Papers.arxiv_1608_05787.SpecFormula.forallKleene definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/SpecSyntax.lean:288:1: error: @Papers.arxiv_1608_05787.SpecFormula.forallInt definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/SpecSyntax.lean:290:1: error: @Papers.arxiv_1608_05787.SpecFormula.forallReal definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/SpecSyntax.lean:292:1: error: @Papers.arxiv_1608_05787.SpecFormula.realLe definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/SpecSyntax.lean:294:1: error: @Papers.arxiv_1608_05787.SpecFormula.intLt definition missing documentation string
+
+-- Papers.arxiv_1608_05787.SpecValBlocks
+/work/paper/Papers/arxiv_1608_05787/SpecValBlocks.lean:688:1: error: @Papers.arxiv_1608_05787.forallKleeneBlock definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/SpecValBlocks.lean:691:1: error: Papers.arxiv_1608_05787.SpecEnv.setKleeneBlock definition missing documentation string
+
+-- Papers.arxiv_1608_05787.StateTyping
+/work/paper/Papers/arxiv_1608_05787/StateTyping.lean:538:3: error: @Papers.arxiv_1608_05787.ExtInterp.evalF definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/StateTyping.lean:539:3: error: @Papers.arxiv_1608_05787.ExtInterp.evalG definition missing documentation string
+
+-- Papers.arxiv_1608_05787.SyntaxCoding
+/work/paper/Papers/arxiv_1608_05787/SyntaxCoding.lean:401:1: error: Papers.arxiv_1608_05787.RealPow2Formula.le definition missing documentation string
+/work/paper/Papers/arxiv_1608_05787/SyntaxCoding.lean:404:1: error: Papers.arxiv_1608_05787.RealPow2Formula.lt definition missing documentation string
+
+-- Papers.arxiv_1608_05787.TupleCoordGen
+/work/paper/Papers/arxiv_1608_05787/TupleCoordGen.lean:734:1: error: Papers.arxiv_1608_05787.decodeNatList definition missing documentation string
+
+/- The `simpNF` linter reports:
+SOME SIMP LEMMAS ARE NOT IN SIMP-NORMAL FORM.
+Please change the lemma to make sure their left-hand sides are in simp normal form.
+To learn about simp normal forms, see
+https://leanprover-community.github.io/extras/simp.html#simp-normal-form
+and https://lean-lang.org/doc/reference/latest/The-Simplifier/Simp-Normal-Forms/.
+This linter can be disabled with `@[nolint simpNF]`. -/
+-- Papers.arxiv_1608_05787.PlotkinPowerdomain
+/work/paper/Papers/arxiv_1608_05787/PlotkinPowerdomain.lean:191:1: error: @Papers.arxiv_1608_05787.Flat.val_le_iff Left-hand side simplifies from
+  Papers.arxiv_1608_05787.Flat.val x ≤ b
+to
+  Papers.arxiv_1608_05787.Flat.val x = Papers.arxiv_1608_05787.Flat.bot ∨ Papers.arxiv_1608_05787.Flat.val x = b
+using
+  simp only [*, @Papers.arxiv_1608_05787.Flat.le_iff]
+Try to change the left-hand side to the simplified term!
+/work/paper/Papers/arxiv_1608_05787/PlotkinPowerdomain.lean:195:1: error: @Papers.arxiv_1608_05787.Flat.val_le_val_iff Left-hand side simplifies from
+  Papers.arxiv_1608_05787.Flat.val x ≤ Papers.arxiv_1608_05787.Flat.val y
+to
+  Papers.arxiv_1608_05787.Flat.val x = Papers.arxiv_1608_05787.Flat.bot ∨ x = y
+using
+  simp only [*, @Papers.arxiv_1608_05787.Flat.le_iff, @Papers.arxiv_1608_05787.Flat.val.injEq]
+Try to change the left-hand side to the simplified term!
+
+-- Papers.arxiv_1608_05787.Representations
+/work/paper/Papers/arxiv_1608_05787/Representations.lean:73:1: error: Papers.arxiv_1608_05787.ofNat_encodeRat Left-hand side simplifies from
+  Denumerable.ofNat ℚ (Papers.arxiv_1608_05787.encodeRat q)
+to
+  (Encodable.equivRangeEncode ℚ).symm
+    (Nat.Subtype.ofNat (Set.range Encodable.encode) (Papers.arxiv_1608_05787.encodeRat q))
+using
+  simp only [*, Denumerable.ofEquiv_ofNat, @Equiv.symm_mk, Denumerable.ofNat_nat, @Equiv.coe_fn_mk]
+Try to change the left-hand side to the simplified term!

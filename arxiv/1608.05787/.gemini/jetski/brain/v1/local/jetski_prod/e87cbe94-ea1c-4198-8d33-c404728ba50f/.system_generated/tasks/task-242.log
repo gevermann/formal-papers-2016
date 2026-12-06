@@ -1,0 +1,26 @@
+✔ [8290/8294] Built Papers.arxiv_1608_05787.SpecExpansions (6.1s)
+✔ [8292/8294] Built Papers.arxiv_1608_05787.LogicAndUndecidability (12s)
+Build completed successfully (8294 jobs).
+duplicate-declarations: checked 35 local modules and 5827 dependency modules; no duplicate declarations.
+axioms: audited 8026 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).
+axioms-used: ["propext","Classical.choice","Quot.sound"]
+[«arxiv-1608-05787»/Papers_arxiv_1608_05787:default] Axiom audit: 16853 declarations checked; axioms used: [Quot.sound, Classical.choice, propext]
+DOCSCAN FirstOrder.Language.BoundedFormula.substLast /- definition missing documentation string -/
+[«arxiv-1608-05787»/Papers_arxiv_1608_05787:default] error: DOCSCAN found 1 undocumented public declaration(s)
+-- Found 1 error in 7077 declarations (plus 9776 automatically generated ones) in «arxiv-1608-05787»/Papers_arxiv_1608_05787:default with 15 linters
+
+/- The `docBlame` linter reports:
+DEFINITIONS ARE MISSING DOCUMENTATION STRINGS:
+This linter can be disabled with `@[nolint docBlame]`. -/
+-- PaperLib.ModelTheory.Decidability.ProofSystem
+/paperlib/PaperLib/ModelTheory/Decidability/ProofSystem.lean:86:1: error: @FirstOrder.Language.BoundedFormula.substLast definition missing documentation string
+[«arxiv-1608-05787»/Papers_arxiv_1608_05787:default] Axiom audit: 16853 declarations checked; axioms used: [Quot.sound, Classical.choice, propext]
+DOCSCAN FirstOrder.Language.BoundedFormula.substLast /- definition missing documentation string -/
+[«arxiv-1608-05787»/Papers_arxiv_1608_05787:default] error: DOCSCAN found 1 undocumented public declaration(s)
+-- Found 1 error in 7077 declarations (plus 9776 automatically generated ones) in «arxiv-1608-05787»/Papers_arxiv_1608_05787:default with 15 linters
+
+/- The `docBlame` linter reports:
+DEFINITIONS ARE MISSING DOCUMENTATION STRINGS:
+This linter can be disabled with `@[nolint docBlame]`. -/
+-- PaperLib.ModelTheory.Decidability.ProofSystem
+/paperlib/PaperLib/ModelTheory/Decidability/ProofSystem.lean:86:1: error: @FirstOrder.Language.BoundedFormula.substLast definition missing documentation string

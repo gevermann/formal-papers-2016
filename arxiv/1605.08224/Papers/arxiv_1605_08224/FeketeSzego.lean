@@ -228,8 +228,8 @@ end ChebyshevFeketeWeight
 
 section MuEqOne
 
-/-- Unconditional Fekete–Szegő inequality at `μ = 1` for `f ∈ H_Σ(lam, t)`:
-`‖a₃ - a₂ ^ 2‖ ≤ t / (1 + 2 * lam)`. -/
+/-- **Corollary 4** (`__ahsene-Chebyshev-Tamsui.tex:443-448`), unconditional Fekete–Szegő
+inequality at `μ = 1` for `f ∈ H_Σ(lam, t)`: `‖a₃ - a₂ ^ 2‖ ≤ t / (1 + 2 * lam)`. -/
 theorem IsChebyshevBiMocanu.norm_taylorCoeffZero_three_sub_sq_le {lam t : ℝ} {f : ℂ → ℂ}
     (hf : IsChebyshevBiMocanu lam t f) :
     ‖taylorCoeffZero f 3 - taylorCoeffZero f 2 ^ 2‖ ≤ t / (1 + 2 * lam) := by
@@ -438,7 +438,8 @@ end SchwarzFeketeSzego
 
 section FeketeSzegoInequalities
 
-/-- Unconditional first-branch Fekete–Szegő inequality for `f ∈ H_Σ(lam, t)`: whenever
+/-- **Theorem 3** (`__ahsene-Chebyshev-Tamsui.tex:384-408`), unconditional first-branch
+Fekete–Szegő inequality for `f ∈ H_Σ(lam, t)`: whenever
 `|μ - 1| ≤ 1 / (8 * (1 + 2 * lam)) * |(1 + lam) ^ 2 / t ^ 2 - 4 * lam * (1 + lam)|`, one has
 `‖a₃ - μ * a₂ ^ 2‖ ≤ t / (1 + 2 * lam)` across all `lam ≥ 0` and `t ∈ (√2 / 2, 1]` (including the
 resonant locus where the right-hand side of `hμ` vanishes and forces `μ = 1`). -/
@@ -454,8 +455,9 @@ theorem IsChebyshevBiMocanu.norm_feketeSzego_le_of_abs_sub_one_le {lam t : ℝ} 
   · exact hf.norm_feketeSzego_le_of_abs_chebyshevFeketeWeight_le hden
       ((abs_chebyshevFeketeWeight_le_iff hf.nonneg hf.pos_right hden).mpr hμ)
 
-/-- Unconditional cleared-denominator second-branch Fekete–Szegő inequality for `f ∈ H_Σ(lam, t)`:
-whenever `1 / (8 * (1 + 2 * lam)) * |(1 + lam) ^ 2 / t ^ 2 - 4 * lam * (1 + lam)| ≤ |μ - 1|`,
+/-- **Theorem 3** (`__ahsene-Chebyshev-Tamsui.tex:384-408`), unconditional cleared-denominator
+second-branch Fekete–Szegő inequality for `f ∈ H_Σ(lam, t)`: whenever
+`1 / (8 * (1 + 2 * lam)) * |(1 + lam) ^ 2 / t ^ 2 - 4 * lam * (1 + lam)| ≤ |μ - 1|`,
 one has `|4 * (1 + lam) * t ^ 2 - (1 + lam) ^ 2 * (4 * t ^ 2 - 1)| * ‖a₃ - μ * a₂ ^ 2‖ ≤
 8 * |1 - μ| * t ^ 3`. -/
 theorem IsChebyshevBiMocanu.abs_mul_norm_feketeSzego_le_of_abs_sub_one_ge {lam t : ℝ} {f : ℂ → ℂ}
@@ -486,7 +488,8 @@ theorem IsChebyshevBiMocanu.abs_mul_norm_feketeSzego_le_of_abs_sub_one_ge {lam t
           rw [mul_div_cancel₀ _ hden_pos.ne']
           ring
 
-/-- Divided second-branch Fekete–Szegő inequality for `f ∈ H_Σ(lam, t)` away from
+/-- **Theorem 3** (`__ahsene-Chebyshev-Tamsui.tex:384-408`), divided second-branch Fekete–Szegő
+inequality for `f ∈ H_Σ(lam, t)` away from
 `4 * (1 + lam) * t ^ 2 - (1 + lam) ^ 2 * (4 * t ^ 2 - 1) = 0`: whenever
 `1 / (8 * (1 + 2 * lam)) * |(1 + lam) ^ 2 / t ^ 2 - 4 * lam * (1 + lam)| ≤ |μ - 1|`,
 `‖a₃ - μ * a₂ ^ 2‖ ≤ 8 * |1 - μ| * t ^ 3 /
@@ -500,7 +503,8 @@ theorem IsChebyshevBiMocanu.norm_feketeSzego_le_of_abs_sub_one_ge {lam t : ℝ} 
   rw [le_div_iff₀ (abs_pos.mpr hden), mul_comm]
   exact hf.abs_mul_norm_feketeSzego_le_of_abs_sub_one_ge hμ
 
-/-- Combined piecewise Fekete–Szegő inequality for `f ∈ H_Σ(lam, t)` and `μ : ℝ` away from
+/-- **Theorem 3** (`__ahsene-Chebyshev-Tamsui.tex:384-408`), combined piecewise Fekete–Szegő
+inequality for `f ∈ H_Σ(lam, t)` and `μ : ℝ` away from
 `4 * (1 + lam) * t ^ 2 - (1 + lam) ^ 2 * (4 * t ^ 2 - 1) = 0`. -/
 theorem IsChebyshevBiMocanu.norm_feketeSzego_le {lam t : ℝ} {f : ℂ → ℂ}
     (hf : IsChebyshevBiMocanu lam t f) (μ : ℝ)
@@ -514,7 +518,8 @@ theorem IsChebyshevBiMocanu.norm_feketeSzego_le {lam t : ℝ} {f : ℂ → ℂ}
   · exact hf.norm_feketeSzego_le_of_abs_sub_one_le hμ
   · exact hf.norm_feketeSzego_le_of_abs_sub_one_ge hden (le_of_not_ge hμ)
 
-/-- Combined `max`-form Fekete–Szegő inequality for `f ∈ H_Σ(lam, t)` and `μ : ℝ` away from
+/-- **Theorem 3** (`__ahsene-Chebyshev-Tamsui.tex:384-408`), combined `max`-form Fekete–Szegő
+inequality for `f ∈ H_Σ(lam, t)` and `μ : ℝ` away from
 `4 * (1 + lam) * t ^ 2 - (1 + lam) ^ 2 * (4 * t ^ 2 - 1) = 0`. -/
 theorem IsChebyshevBiMocanu.norm_feketeSzego_le_max {lam t : ℝ} {f : ℂ → ℂ}
     (hf : IsChebyshevBiMocanu lam t f) (μ : ℝ)

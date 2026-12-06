@@ -92,7 +92,7 @@ All declarations below live in `namespace Papers.arxiv_1601_01399`:
 None.
 -/
 
-@[expose] public section
+public section
 
 open scoped Matrix
 open CubicTensor
@@ -181,7 +181,7 @@ private def gePairFinEquiv (m : ℕ) (hm : Even m) : Fin (m / 2) × Fin 2 ≃ Fi
 section L2Norm
 
 /-- The Euclidean `ℓ₂` norm on `Fin n → ℝ`, defined canonically via `EuclideanSpace ℝ (Fin n)`. -/
-noncomputable def l2Norm {n : ℕ} (x : Fin n → ℝ) : ℝ := ‖WithLp.toLp 2 x‖
+@[expose] noncomputable def l2Norm {n : ℕ} (x : Fin n → ℝ) : ℝ := ‖WithLp.toLp 2 x‖
 
 theorem l2Norm_def {n : ℕ} (x : Fin n → ℝ) : l2Norm x = ‖WithLp.toLp 2 x‖ := rfl
 
@@ -324,7 +324,7 @@ end L2Norm
 section ZEigenTensor
 
 /-- Raw unsymmetrized Kronecker product tensor `∏ j, δ_{i_{2j}, i_{2j+1}}` for even `m`. -/
-def zEigenRaw (m n : ℕ) : CubicTensor m n ℝ :=
+@[expose] def zEigenRaw (m n : ℕ) : CubicTensor m n ℝ :=
   fun idx ↦ if Even m then
     ∏ j : Fin (m / 2), if idx ⟨2 * j.1, by omega⟩ = idx ⟨2 * j.1 + 1, by omega⟩ then 1 else 0
   else 0
@@ -341,7 +341,7 @@ theorem zEigenRaw_def (m n : ℕ) :
 
 /-- The symmetric Z-identity tensor `E` of even order `m` and dimension `n`, satisfying
 `E.homogForm x = (x ⬝ᵥ x) ^ (m / 2)` and `E.vecContract x = (x ⬝ᵥ x) ^ (m / 2 - 1) • x`. -/
-noncomputable def zEigenTensor (m n : ℕ) : CubicTensor m n ℝ :=
+@[expose] noncomputable def zEigenTensor (m n : ℕ) : CubicTensor m n ℝ :=
   fun idx ↦ (Nat.factorial m : ℝ)⁻¹ * ∑ π : Equiv.Perm (Fin m), zEigenRaw m n (idx ∘ π)
 
 theorem zEigenTensor_def (m n : ℕ) :
@@ -502,7 +502,7 @@ end ZEigenTensor
 section RayleighCalculus
 
 /-- Bundled continuous linear functional `v ↦ g ⬝ᵥ v` on `Fin n → ℝ`. -/
-noncomputable def dotCLM {n : ℕ} (g : Fin n → ℝ) : (Fin n → ℝ) →L[ℝ] ℝ :=
+@[expose] noncomputable def dotCLM {n : ℕ} (g : Fin n → ℝ) : (Fin n → ℝ) →L[ℝ] ℝ :=
   ∑ i : Fin n, g i • ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin n ↦ ℝ) i
 
 theorem dotCLM_def {n : ℕ} (g : Fin n → ℝ) :
@@ -515,7 +515,7 @@ theorem dotCLM_def {n : ℕ} (g : Fin n → ℝ) :
     smul_eq_mul, dotProduct]
 
 /-- Bundled continuous linear map `v ↦ M *ᵥ v` on `Fin n → ℝ`. -/
-noncomputable def matrixCLM {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) :
+@[expose] noncomputable def matrixCLM {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) :
     (Fin n → ℝ) →L[ℝ] (Fin n → ℝ) :=
   ContinuousLinearMap.pi fun i ↦ ∑ j : Fin n,
     M i j • ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin n ↦ ℝ) j
@@ -531,7 +531,7 @@ theorem matrixCLM_def {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) :
     ContinuousLinearMap.proj_apply, smul_eq_mul, Matrix.mulVec, dotProduct]
 
 /-- Symmetrized outer product `u ∘ v := u v^T + v u^T`. -/
-def symmOuterProd {n : ℕ} (u v : Fin n → ℝ) : Matrix (Fin n) (Fin n) ℝ :=
+@[expose] def symmOuterProd {n : ℕ} (u v : Fin n → ℝ) : Matrix (Fin n) (Fin n) ℝ :=
   Matrix.of fun i j ↦ u i * v j + v i * u j
 
 theorem symmOuterProd_def {n : ℕ} (u v : Fin n → ℝ) :
@@ -562,7 +562,7 @@ theorem mulVec_symmOuterProd {n : ℕ} (u v w : Fin n → ℝ) :
   congr 1 <;> refine Finset.sum_congr rfl fun j _ ↦ by ring
 
 /-- The generalized Rayleigh quotient objective `f(x) = A.homogForm x / B.homogForm x`. -/
-noncomputable def rayleighQuot {m n : ℕ} (A B : CubicTensor m n ℝ) (x : Fin n → ℝ) : ℝ :=
+@[expose] noncomputable def rayleighQuot {m n : ℕ} (A B : CubicTensor m n ℝ) (x : Fin n → ℝ) : ℝ :=
   A.homogForm x / B.homogForm x
 
 theorem rayleighQuot_def {m n : ℕ} (A B : CubicTensor m n ℝ) (x : Fin n → ℝ) :
@@ -595,7 +595,8 @@ theorem continuousOn_rayleighQuot {m n : ℕ} (A B : CubicTensor m n ℝ) :
   (contDiffOn_rayleighQuot A B).continuousOn
 
 /-- Gradient map `g(x) = (m / B.homogForm x) • (A.vecContract x - f(x) • B.vecContract x)`. -/
-noncomputable def rayleighGrad {m n : ℕ} (A B : CubicTensor m n ℝ) (x : Fin n → ℝ) : Fin n → ℝ :=
+@[expose] noncomputable def rayleighGrad {m n : ℕ} (A B : CubicTensor m n ℝ)
+    (x : Fin n → ℝ) : Fin n → ℝ :=
   ((m : ℝ) / B.homogForm x) • (A.vecContract x - rayleighQuot A B x • B.vecContract x)
 
 theorem rayleighGrad_def {m n : ℕ} (A B : CubicTensor m n ℝ) (x : Fin n → ℝ) :
@@ -702,7 +703,7 @@ theorem gradient_rayleighQuot_eq {m n : ℕ} (hm : 1 ≤ m) {A B : CubicTensor m
   (hasGradientAt_rayleighQuot hm hA hB hx).gradient
 
 /-- The Hessian matrix `H(x) = ∇² f(x)` of the generalized Rayleigh quotient `rayleighQuot A B`. -/
-noncomputable def rayleighHessian {m n : ℕ} (A B : CubicTensor m n ℝ)
+@[expose] noncomputable def rayleighHessian {m n : ℕ} (A B : CubicTensor m n ℝ)
     (x : Fin n → ℝ) : Matrix (Fin n) (Fin n) ℝ :=
   (((m : ℝ) * ((m : ℝ) - 1)) / B.homogForm x) • A.matContract x -
     ((((m : ℝ) * ((m : ℝ) - 1)) * A.homogForm x / B.homogForm x ^ 2) • B.matContract x +
@@ -865,7 +866,7 @@ section GeneralizedEigenpair
 
 /-- `(lam, x)` is a generalized eigenpair of `(A, B)` if `x ≠ 0` and
 `A.vecContract x = lam • B.vecContract x`. -/
-def IsGenEigenpair {m n : ℕ} (A B : CubicTensor m n ℝ) (lam : ℝ) (x : Fin n → ℝ) : Prop :=
+@[expose] def IsGenEigenpair {m n : ℕ} (A B : CubicTensor m n ℝ) (lam : ℝ) (x : Fin n → ℝ) : Prop :=
   x ≠ 0 ∧ A.vecContract x = lam • B.vecContract x
 
 theorem isGenEigenpair_def {m n : ℕ} (A B : CubicTensor m n ℝ) (lam : ℝ) (x : Fin n → ℝ) :
@@ -918,7 +919,7 @@ theorem IsGenEigenpair.rayleighQuot_eq_of_isPosDef {m n : ℕ} (hm : 0 < m)
 
 /-- `lam` is a generalized eigenvalue of `(A, B)` if there exists a generalized eigenvector `x`
 with eigenvalue `lam`. -/
-def IsGenEigenvalue {m n : ℕ} (A B : CubicTensor m n ℝ) (lam : ℝ) : Prop :=
+@[expose] def IsGenEigenvalue {m n : ℕ} (A B : CubicTensor m n ℝ) (lam : ℝ) : Prop :=
   ∃ x : Fin n → ℝ, IsGenEigenpair A B lam x
 
 theorem isGenEigenvalue_def {m n : ℕ} (A B : CubicTensor m n ℝ) (lam : ℝ) :
@@ -987,7 +988,7 @@ theorem dotProduct_rayleighGrad_self {m n : ℕ} (hm : 0 < m)
 
 /-- Constrained stationarity condition at `x` for vector `g`:
 `g ⬝ᵥ (y - x) ≤ 0` for all `y ∈ l2UnitSphere n`. -/
-def IsConstrainedStationary {n : ℕ} (g x : Fin n → ℝ) : Prop :=
+@[expose] def IsConstrainedStationary {n : ℕ} (g x : Fin n → ℝ) : Prop :=
   ∀ y ∈ l2UnitSphere n, g ⬝ᵥ (y - x) ≤ 0
 
 theorem isConstrainedStationary_def {n : ℕ} (g x : Fin n → ℝ) :

@@ -58,7 +58,9 @@ regularization for image restoration"* (`arXiv:1605.09113v1`,
 * `Papers.arxiv_1605_09113.imageMin`, `Papers.arxiv_1605_09113.imageMax`,
   `Papers.arxiv_1605_09113.linearStretch`, `Papers.arxiv_1605_09113.linearStretch_mem_Icc`,
   `Papers.arxiv_1605_09113.exists_linearStretch_eq_zero_and_255`,
-  `Papers.arxiv_1605_09113.SatisfiesRelativeStop`, `Papers.arxiv_1605_09113.signalToNoiseRatio`,
+  `Papers.arxiv_1605_09113.SatisfiesRelativeStop`,
+  `Papers.arxiv_1605_09113.satisfiesRelativeStop_nonvacuity_witness`,
+  `Papers.arxiv_1605_09113.signalToNoiseRatio`,
   `Papers.arxiv_1605_09113.signalToNoiseRatio_mono_error`
 * `Papers.arxiv_1605_09113.discreteFlux`, `Papers.arxiv_1605_09113.discreteEulerLagrangeOp`,
   `Papers.arxiv_1605_09113.hasGradientAt_discreteRestorationEnergy`,
@@ -112,7 +114,7 @@ standard schemes (`Papers.arxiv_1605_09113.timeMarchingStep` and
 see `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Optimization Set Topology
 open scoped BigOperators Gradient InnerProductSpace
@@ -131,11 +133,11 @@ noncomputable def imageMax {N : ℕ} [NeZero N] (u : ImageSpace N) : ℝ :=
 
 /-- Definitional formula for `Papers.arxiv_1605_09113.imageMin`. -/
 theorem imageMin_def {N : ℕ} [NeZero N] (u : ImageSpace N) :
-    imageMin u = Finset.univ.inf' Finset.univ_nonempty (fun q ↦ u.ofLp q) := rfl
+    imageMin u = Finset.univ.inf' Finset.univ_nonempty (fun q ↦ u.ofLp q) := by rfl
 
 /-- Definitional formula for `Papers.arxiv_1605_09113.imageMax`. -/
 theorem imageMax_def {N : ℕ} [NeZero N] (u : ImageSpace N) :
-    imageMax u = Finset.univ.sup' Finset.univ_nonempty (fun q ↦ u.ofLp q) := rfl
+    imageMax u = Finset.univ.sup' Finset.univ_nonempty (fun q ↦ u.ofLp q) := by rfl
 
 /-- Every pixel intensity lies between `imageMin u` and `imageMax u`. -/
 theorem imageMin_le_and_le_imageMax {N : ℕ} [NeZero N] (u : ImageSpace N) (q : Grid2D N) :
@@ -167,11 +169,11 @@ noncomputable def linearStretch {N : ℕ} [NeZero N] (u : ImageSpace N) : ImageS
 /-- Definitional formula for `Papers.arxiv_1605_09113.linearStretch`. -/
 theorem linearStretch_def {N : ℕ} [NeZero N] (u : ImageSpace N) :
     linearStretch u =
-      WithLp.toLp 2 fun q ↦ 255 * (u.ofLp q - imageMin u) / (imageMax u - imageMin u) := rfl
+      WithLp.toLp 2 fun q ↦ 255 * (u.ofLp q - imageMin u) / (imageMax u - imageMin u) := by rfl
 
 @[simp, grind =]
 theorem linearStretch_apply {N : ℕ} [NeZero N] (u : ImageSpace N) (q : Grid2D N) :
-    (linearStretch u).ofLp q = 255 * (u.ofLp q - imageMin u) / (imageMax u - imageMin u) := rfl
+    (linearStretch u).ofLp q = 255 * (u.ofLp q - imageMin u) / (imageMax u - imageMin u) := by rfl
 
 /-- For any image with `imageMin u < imageMax u`, `linearStretch u` maps every pixel into
 `[0, 255]`. -/
@@ -215,15 +217,83 @@ theorem satisfiesRelativeStop_def {N : ℕ} (E : ImageSpace N → ℝ) (tol : �
     SatisfiesRelativeStop E tol maxIter iter uCurr uNext =
       (maxIter ≤ iter ∨
         (uCurr ≠ 0 ∧ E uCurr ≠ 0 ∧
-          max (‖uNext - uCurr‖ / ‖uCurr‖) (|E uNext - E uCurr| / |E uCurr|) ≤ tol)) := rfl
+          max (‖uNext - uCurr‖ / ‖uCurr‖) (|E uNext - E uCurr| / |E uCurr|) ≤ tol)) := by rfl
 
-@[simp, grind =]
+@[grind =]
 theorem satisfiesRelativeStop_iff {N : ℕ} {E : ImageSpace N → ℝ} {tol : ℝ} {maxIter iter : ℕ}
     {uCurr uNext : ImageSpace N} :
     SatisfiesRelativeStop E tol maxIter iter uCurr uNext ↔
       maxIter ≤ iter ∨
         (uCurr ≠ 0 ∧ E uCurr ≠ 0 ∧
-          max (‖uNext - uCurr‖ / ‖uCurr‖) (|E uNext - E uCurr| / |E uCurr|) ≤ tol) := Iff.rfl
+          max (‖uNext - uCurr‖ / ‖uCurr‖) (|E uNext - E uCurr| / |E uCurr|) ≤ tol) := by rfl
+
+/-- **Non-vacuity witness for `SatisfiesRelativeStop`**: on the $2 \times 2$ periodic grid (`N = 2`)
+with `discreteRestorationEnergy 1 1 δ₀ 0`, `tol = 1 / 10`, `maxIter = 10`, and distinct nonzero
+iterates `uCurr ≠ uNext`, the relative-error stopping condition holds at `iter = 1 < maxIter`
+(without hitting the iteration cap), while the iteration-cap branch holds at `iter = 10`. -/
+theorem satisfiesRelativeStop_nonvacuity_witness :
+    let k : Grid2D 2 → ℝ := fun q ↦ if q = (0, 0) then 1 else 0
+    let E : ImageSpace 2 → ℝ := discreteRestorationEnergy 1 1 k 0
+    let uCurr : ImageSpace 2 := WithLp.toLp 2 fun _ ↦ (1 : ℝ)
+    let uNext : ImageSpace 2 := WithLp.toLp 2 fun _ ↦ (11 / 10 : ℝ)
+    uCurr ≠ 0 ∧ uNext ≠ uCurr ∧ E uCurr ≠ 0 ∧
+      SatisfiesRelativeStop E (1 / 10) 10 1 uCurr uNext ∧
+      SatisfiesRelativeStop E (1 / 10) 10 10 uCurr uNext := by
+  intro k E uCurr uNext
+  have hK_const : ∀ (c : ℝ),
+      bccbBlurCLM k (WithLp.toLp 2 fun _ ↦ c) = WithLp.toLp 2 fun _ ↦ c := by
+    intro c
+    ext ⟨i, j⟩
+    have hsub01 : (0 : Fin 2) - 1 = 1 := by decide
+    have hsub10 : (1 : Fin 2) - 0 = 1 := by decide
+    simp only [bccbBlurCLM_apply, Matrix.mulVec, dotProduct, Matrix.bccb2D_apply,
+      Fintype.sum_prod_type, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [k, hsub01, hsub10]
+  have hgrad_const : ∀ (c : ℝ), discreteGrad 2 (WithLp.toLp 2 fun _ ↦ c) = 0 := by
+    intro c
+    rw [discreteGrad_eq_zero_iff_const]
+    intro _ _
+    rfl
+  have huCurr_sq : ‖uCurr‖ ^ 2 = 4 := by
+    rw [norm_sq_imageSpace_eq_sum, Fintype.sum_prod_type, Fin.sum_univ_two, Fin.sum_univ_two]
+    norm_num [uCurr]
+  have huCurr_norm : ‖uCurr‖ = 2 := by
+    have hnn : 0 ≤ ‖uCurr‖ := norm_nonneg _
+    nlinarith
+  have hdiff_sq : ‖uNext - uCurr‖ ^ 2 = 1 / 25 := by
+    rw [norm_sq_imageSpace_eq_sum, Fintype.sum_prod_type, Fin.sum_univ_two, Fin.sum_univ_two]
+    norm_num [uCurr, uNext]
+  have hdiff_norm : ‖uNext - uCurr‖ = 1 / 5 := by
+    have hnn : 0 ≤ ‖uNext - uCurr‖ := norm_nonneg _
+    nlinarith
+  have huCurr_ne : uCurr ≠ 0 := by
+    intro h
+    rw [h, norm_zero] at huCurr_norm
+    norm_num at huCurr_norm
+  have hne : uNext ≠ uCurr := by
+    intro h
+    rw [h, sub_self, norm_zero] at hdiff_norm
+    norm_num at hdiff_norm
+  have hEcurr : E uCurr = 6 := by
+    dsimp only [E]
+    rw [discreteRestorationEnergy_def, discreteDataFidelity_def, hK_const 1, sub_zero,
+      huCurr_sq, discreteSmoothedTV_def, hgrad_const 1]
+    simp [smoothedNorm]
+    norm_num
+  have hEnext : E uNext = 642 / 100 := by
+    dsimp only [E]
+    rw [discreteRestorationEnergy_def, discreteDataFidelity_def, hK_const (11 / 10), sub_zero,
+      discreteSmoothedTV_def, hgrad_const (11 / 10)]
+    have hsq : ‖(WithLp.toLp 2 fun _ : Grid2D 2 ↦ (11 / 10 : ℝ))‖ ^ 2 = 484 / 100 := by
+      rw [norm_sq_imageSpace_eq_sum, Fintype.sum_prod_type, Fin.sum_univ_two, Fin.sum_univ_two]
+      norm_num
+    rw [hsq]
+    simp [smoothedNorm]
+    norm_num
+  have hEcurr_ne : E uCurr ≠ 0 := by rw [hEcurr]; norm_num
+  refine ⟨huCurr_ne, hne, hEcurr_ne, Or.inr ⟨huCurr_ne, hEcurr_ne, ?_⟩, Or.inl (le_refl 10)⟩
+  rw [huCurr_norm, hdiff_norm, hEcurr, hEnext]
+  norm_num
 
 /-- Signal-to-noise ratio (in decibels):
 $$\mathrm{SNR}(u_{\mathrm{clean}}, u) =
@@ -233,7 +303,7 @@ noncomputable def signalToNoiseRatio {N : ℕ} (uClean u : ImageSpace N) : ℝ :
 
 /-- Definitional formula for `Papers.arxiv_1605_09113.signalToNoiseRatio`. -/
 theorem signalToNoiseRatio_def {N : ℕ} (uClean u : ImageSpace N) :
-    signalToNoiseRatio uClean u = 10 * Real.logb 10 (‖uClean‖ ^ 2 / ‖u - uClean‖ ^ 2) := rfl
+    signalToNoiseRatio uClean u = 10 * Real.logb 10 (‖uClean‖ ^ 2 / ‖u - uClean‖ ^ 2) := by rfl
 
 /-- Higher SNR corresponds strictly to smaller restoration error `‖u - uClean‖` whenever the clean
 signal is nonzero (`uClean ≠ 0`) and both reconstructions have positive error (`u₁ ≠ uClean`,
@@ -268,12 +338,12 @@ noncomputable def discreteFlux {N : ℕ} (α : ℝ) (u : ImageSpace N) : GradFie
 theorem discreteFlux_def {N : ℕ} (α : ℝ) (u : ImageSpace N) :
     discreteFlux α u =
       WithLp.toLp 2 fun q ↦
-        (Real.sqrt (‖(discreteGrad N u).ofLp q‖ ^ 2 + α))⁻¹ • (discreteGrad N u).ofLp q := rfl
+        (Real.sqrt (‖(discreteGrad N u).ofLp q‖ ^ 2 + α))⁻¹ • (discreteGrad N u).ofLp q := by rfl
 
 @[simp, grind =]
 theorem discreteFlux_apply {N : ℕ} (α : ℝ) (u : ImageSpace N) (q : Grid2D N) :
     (discreteFlux α u).ofLp q =
-      (Real.sqrt (‖(discreteGrad N u).ofLp q‖ ^ 2 + α))⁻¹ • (discreteGrad N u).ofLp q := rfl
+      (Real.sqrt (‖(discreteGrad N u).ofLp q‖ ^ 2 + α))⁻¹ • (discreteGrad N u).ofLp q := by rfl
 
 /-- Discrete minimized-surface Euler–Lagrange divergence operator:
 $$E_\alpha^{\mathrm{disc}}(u) =
@@ -284,7 +354,7 @@ noncomputable def discreteEulerLagrangeOp {N : ℕ} (α : ℝ) (u : ImageSpace N
 
 /-- Definitional formula for `Papers.arxiv_1605_09113.discreteEulerLagrangeOp`. -/
 theorem discreteEulerLagrangeOp_def {N : ℕ} (α : ℝ) (u : ImageSpace N) :
-    discreteEulerLagrangeOp α u = discreteDiv N (discreteFlux α u) := rfl
+    discreteEulerLagrangeOp α u = discreteDiv N (discreteFlux α u) := by rfl
 
 private noncomputable def gradFieldProjCLM {N : ℕ} (q : Grid2D N) :
     GradFieldSpace N →L[ℝ] EuclideanSpace ℝ (Fin 2) :=
@@ -524,7 +594,7 @@ theorem timeMarchingStep_def {N : ℕ} (α lam dt : ℝ) (k : Grid2D N → ℝ)
     (f u : ImageSpace N) :
     timeMarchingStep α lam dt k f u =
       u - dt • (lam • (bccbBlurCLM k).adjoint (bccbBlurCLM k u - f) -
-        discreteEulerLagrangeOp α u) := rfl
+        discreteEulerLagrangeOp α u) := by rfl
 
 /-- Iterate sequence of the gradient-descent Time Marching Method. -/
 noncomputable def timeMarchingIter {N : ℕ} (α lam dt : ℝ) (k : Grid2D N → ℝ)
@@ -534,12 +604,12 @@ noncomputable def timeMarchingIter {N : ℕ} (α lam dt : ℝ) (k : Grid2D N →
 /-- Definitional formula for `Papers.arxiv_1605_09113.timeMarchingIter`. -/
 theorem timeMarchingIter_def {N : ℕ} (α lam dt : ℝ) (k : Grid2D N → ℝ)
     (f u₀ : ImageSpace N) (n : ℕ) :
-    timeMarchingIter α lam dt k f u₀ n = (timeMarchingStep α lam dt k f)^[n] u₀ := rfl
+    timeMarchingIter α lam dt k f u₀ n = (timeMarchingStep α lam dt k f)^[n] u₀ := by rfl
 
 @[simp, grind =]
 theorem timeMarchingIter_zero {N : ℕ} (α lam dt : ℝ) (k : Grid2D N → ℝ)
     (f u₀ : ImageSpace N) :
-    timeMarchingIter α lam dt k f u₀ 0 = u₀ := rfl
+    timeMarchingIter α lam dt k f u₀ 0 = u₀ := by rfl
 
 @[simp, grind =]
 theorem timeMarchingIter_succ {N : ℕ} (α lam dt : ℝ) (k : Grid2D N → ℝ)
@@ -669,7 +739,7 @@ theorem literalTimeMarchingStep_def {N : ℕ} (α lam dt : ℝ) (k : Grid2D N �
     (f u : ImageSpace N) :
     literalTimeMarchingStep α lam dt k f u =
       u + dt • (lam • (bccbBlurCLM k).adjoint (bccbBlurCLM k u - f) -
-        discreteEulerLagrangeOp α u) := rfl
+        discreteEulerLagrangeOp α u) := by rfl
 
 /-- **Blow-up counterexample for `literalTimeMarchingStep`**:
 on the $2 \times 2$ periodic grid (`N = 2`) with $\alpha = 1/100 > 0$, $\lambda = 1 > 0$,
@@ -755,13 +825,13 @@ noncomputable def diffusivityWeightCLM {N : ℕ} (α : ℝ) (u : ImageSpace N) :
 /-- Definitional formula for `Papers.arxiv_1605_09113.diffusivityWeightCLM`. -/
 theorem diffusivityWeightCLM_def {N : ℕ} (α : ℝ) (u : ImageSpace N) (p : GradFieldSpace N) :
     diffusivityWeightCLM α u p = WithLp.toLp 2 fun q ↦
-      (Real.sqrt (‖(discreteGrad N u).ofLp q‖ ^ 2 + α))⁻¹ • p.ofLp q := rfl
+      (Real.sqrt (‖(discreteGrad N u).ofLp q‖ ^ 2 + α))⁻¹ • p.ofLp q := by rfl
 
 @[simp, grind =]
 theorem diffusivityWeightCLM_apply {N : ℕ} (α : ℝ) (u : ImageSpace N) (p : GradFieldSpace N)
     (q : Grid2D N) :
     (diffusivityWeightCLM α u p).ofLp q =
-      (Real.sqrt (‖(discreteGrad N u).ofLp q‖ ^ 2 + α))⁻¹ • p.ofLp q := rfl
+      (Real.sqrt (‖(discreteGrad N u).ofLp q‖ ^ 2 + α))⁻¹ • p.ofLp q := by rfl
 
 /-- Lagged-diffusivity elliptic operator $L_\alpha(u^k) : X \toL[\mathbb{R}] X$ for the Fixed
 Point Method:
@@ -776,7 +846,7 @@ noncomputable def laggedDiffusivityOp {N : ℕ} (α : ℝ) (u : ImageSpace N) :
 /-- Definitional formula for `Papers.arxiv_1605_09113.laggedDiffusivityOp`. -/
 theorem laggedDiffusivityOp_def {N : ℕ} (α : ℝ) (u : ImageSpace N) :
     laggedDiffusivityOp α u =
-      -(discreteDiv N).comp ((diffusivityWeightCLM α u).comp (discreteGrad N)) := rfl
+      -(discreteDiv N).comp ((diffusivityWeightCLM α u).comp (discreteGrad N)) := by rfl
 
 /-- Evaluating `laggedDiffusivityOp α u` at `u` itself yields `-discreteEulerLagrangeOp α u`. -/
 @[simp]
@@ -809,7 +879,7 @@ noncomputable def fpmSystemCLM {N : ℕ} (α lam : ℝ) (k : Grid2D N → ℝ) (
 /-- Definitional formula for `Papers.arxiv_1605_09113.fpmSystemCLM`. -/
 theorem fpmSystemCLM_def {N : ℕ} (α lam : ℝ) (k : Grid2D N → ℝ) (u : ImageSpace N) :
     fpmSystemCLM α lam k u =
-      lam • ((bccbBlurCLM k).adjoint.comp (bccbBlurCLM k)) + laggedDiffusivityOp α u := rfl
+      lam • ((bccbBlurCLM k).adjoint.comp (bccbBlurCLM k)) + laggedDiffusivityOp α u := by rfl
 
 /-- Exact quadratic-form expansion of `fpmSystemCLM`:
 $$\langle v, A_\alpha(u)\,v \rangle_X =
@@ -944,8 +1014,8 @@ theorem literal_fpm_sign_not_posDef_counterexample :
   have hv_ne : v ≠ 0 := by
     intro h0; rw [h0, norm_zero] at hv_sq; norm_num at hv_sq
   have hgrad_sq : ∑ q : Grid2D 2, ‖(discreteGrad 2 v).ofLp q‖ ^ 2 = 32 := by
-    have hnext0 : periodicNext (0 : Fin 2) = 1 := by decide
-    have hnext1 : periodicNext (1 : Fin 2) = 0 := by decide
+    have hnext0 : periodicNext (0 : Fin 2) = 1 := by rw [periodicNext_def]; decide
+    have hnext1 : periodicNext (1 : Fin 2) = 0 := by rw [periodicNext_def]; decide
     rw [Fintype.sum_prod_type, Fin.sum_univ_two, Fin.sum_univ_two, Fin.sum_univ_two]
     simp only [norm_sq_discreteGrad_pixel, fwdDiffX_apply, fwdDiffY_apply, hnext0, hnext1]
     norm_num [v, checkerboardImage_apply]
@@ -974,7 +1044,7 @@ noncomputable def diffusivityDenom {N : ℕ} (α : ℝ) (u : ImageSpace N) (q : 
 
 /-- Definitional formula for `Papers.arxiv_1605_09113.diffusivityDenom`. -/
 theorem diffusivityDenom_def {N : ℕ} (α : ℝ) (u : ImageSpace N) (q : Grid2D N) :
-    diffusivityDenom α u q = Real.sqrt (‖(discreteGrad N u).ofLp q‖ ^ 2 + α) := rfl
+    diffusivityDenom α u q = Real.sqrt (‖(discreteGrad N u).ofLp q‖ ^ 2 + α) := by rfl
 
 /-- **Degeneracy at $\alpha = 0$ (ROF limit)**: at $\alpha = 0$, the TMM/FPM denominator
 `diffusivityDenom 0 u q` vanishes if and only if $(\nabla u)_q = 0$ (in particular, everywhere on

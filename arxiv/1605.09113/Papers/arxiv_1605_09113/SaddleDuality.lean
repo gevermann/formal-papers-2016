@@ -95,7 +95,7 @@ $\|\cdot\|_X$ expression is established in
 `Papers/arxiv_1605_09113/PrimalDual.lean` and documented in `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
 open Bornology Optimization Set VariationalAnalysis
 open scoped BigOperators InnerProductSpace NNReal
@@ -151,7 +151,7 @@ noncomputable def discreteSmoothedTV {N : ℕ} (α : ℝ) (w : GradFieldSpace N)
 
 /-- Definitional formula for `Papers.arxiv_1605_09113.discreteSmoothedTV`. -/
 theorem discreteSmoothedTV_def {N : ℕ} (α : ℝ) (w : GradFieldSpace N) :
-    discreteSmoothedTV α w = ∑ q : Grid2D N, smoothedNorm α (w.ofLp q) := rfl
+    discreteSmoothedTV α w = ∑ q : Grid2D N, smoothedNorm α (w.ofLp q) := by rfl
 
 @[simp, grind =]
 theorem discreteSmoothedTV_zero_alpha {N : ℕ} (w : GradFieldSpace N) :
@@ -218,7 +218,7 @@ noncomputable def discreteSmoothedTVDual {N : ℕ} (α : ℝ) (p : GradFieldSpac
 theorem discreteSmoothedTVDual_def {N : ℕ} (α : ℝ) (p : GradFieldSpace N) :
     discreteSmoothedTVDual α p =
       (by classical exact if p ∈ dualUnitBall N then
-        ((-∑ q : Grid2D N, Real.sqrt (α * (1 - ‖p.ofLp q‖ ^ 2)) : ℝ) : EReal) else ⊤) := rfl
+        ((-∑ q : Grid2D N, Real.sqrt (α * (1 - ‖p.ofLp q‖ ^ 2)) : ℝ) : EReal) else ⊤) := by rfl
 
 @[simp, grind =]
 theorem discreteSmoothedTVDual_of_mem {N : ℕ} {α : ℝ} {p : GradFieldSpace N}
@@ -239,7 +239,7 @@ theorem discreteSmoothedTVDual_eq_sum {N : ℕ} (α : ℝ) (p : GradFieldSpace N
   by_cases hp : p ∈ dualUnitBall N
   · rw [discreteSmoothedTVDual_of_mem hp, ← Finset.sum_neg_distrib, ereal_coe_finset_sum]
     exact Finset.sum_congr rfl fun q _ ↦ by
-      rw [smoothedNormDual_of_norm_le (hp q), EReal.coe_neg]
+      rw [smoothedNormDual_of_norm_le (mem_dualUnitBall_iff.mp hp q), EReal.coe_neg]
   · rw [discreteSmoothedTVDual_of_notMem hp]
     rw [mem_dualUnitBall_iff, not_forall] at hp
     obtain ⟨q₀, hq₀⟩ := hp
@@ -262,7 +262,8 @@ theorem fenchelConjugate_discreteSmoothedTV {N : ℕ} {α : ℝ} (hα : 0 ≤ α
       refine Finset.sum_le_sum fun q _ ↦ ?_
       have hle := TauCeti.sub_le_fenchelConjugate (innerₗ (EuclideanSpace ℝ (Fin 2)))
         (fun t ↦ (smoothedNorm α t : EReal)) (w.ofLp q) (p.ofLp q)
-      rw [fenchelConjugate_smoothedNorm_eq hα, smoothedNormDual_of_norm_le (hp q),
+      rw [fenchelConjugate_smoothedNorm_eq hα,
+        smoothedNormDual_of_norm_le (mem_dualUnitBall_iff.mp hp q),
         innerₗ_apply_apply, ← EReal.coe_sub, ← EReal.coe_neg, EReal.coe_le_coe_iff] at hle
       exact hle
     · by_contra! hlt
@@ -285,7 +286,7 @@ theorem fenchelConjugate_discreteSmoothedTV {N : ℕ} {α : ℝ} (hα : 0 ≤ α
       have hex (q : Grid2D N) : ∃ t : EuclideanSpace ℝ (Fin 2),
           -Real.sqrt (α * (1 - ‖p.ofLp q‖ ^ 2)) - ε < ⟪t, p.ofLp q⟫_ℝ - smoothedNorm α t := by
         have hconj := fenchelConjugate_smoothedNorm_eq hα (p.ofLp q)
-        rw [smoothedNormDual_of_norm_le (hp q)] at hconj
+        rw [smoothedNormDual_of_norm_le (mem_dualUnitBall_iff.mp hp q)] at hconj
         by_contra! hall
         have hbd : TauCeti.fenchelConjugate (innerₗ (EuclideanSpace ℝ (Fin 2)))
             (fun t ↦ (smoothedNorm α t : EReal)) (p.ofLp q) ≤
@@ -385,7 +386,7 @@ noncomputable def discreteDataFidelity {N : ℕ} (lam : ℝ) (k : Grid2D N → �
 
 /-- Definitional formula for `Papers.arxiv_1605_09113.discreteDataFidelity`. -/
 theorem discreteDataFidelity_def {N : ℕ} (lam : ℝ) (k : Grid2D N → ℝ) (f u : ImageSpace N) :
-    discreteDataFidelity lam k f u = (lam / 2) * ‖bccbBlurCLM k u - f‖ ^ 2 := rfl
+    discreteDataFidelity lam k f u = (lam / 2) * ‖bccbBlurCLM k u - f‖ ^ 2 := by rfl
 
 /-- Convexity of `discreteDataFidelity lam k f` for `0 ≤ lam`. -/
 theorem convexOn_discreteDataFidelity {N : ℕ} {lam : ℝ} (hlam : 0 ≤ lam) (k : Grid2D N → ℝ)
@@ -429,7 +430,7 @@ noncomputable def discreteDataFidelityEReal {N : ℕ} (lam : ℝ) (k : Grid2D N 
 /-- Definitional formula for `Papers.arxiv_1605_09113.discreteDataFidelityEReal`. -/
 theorem discreteDataFidelityEReal_def {N : ℕ} (lam : ℝ) (k : Grid2D N → ℝ)
     (f u : ImageSpace N) :
-    discreteDataFidelityEReal lam k f u = (discreteDataFidelity lam k f u : EReal) := rfl
+    discreteDataFidelityEReal lam k f u = (discreteDataFidelity lam k f u : EReal) := by rfl
 
 /-- Regularity of `discreteDataFidelityEReal` (`0 ≤ lam`). -/
 theorem regularity_discreteDataFidelityEReal {N : ℕ} {lam : ℝ} (hlam : 0 ≤ lam)
@@ -452,7 +453,7 @@ theorem subdifferential_discreteDataFidelityEReal {N : ℕ} {lam : ℝ} (hlam : 
   let K := bccbBlurCLM k
   let g₀ : ImageSpace N := lam • K.adjoint (K u - f)
   have hfun : discreteDataFidelityEReal lam k f =
-      fun v ↦ (discreteDataFidelity lam k f v : EReal) := rfl
+      fun v ↦ (discreteDataFidelity lam k f v : EReal) := by rfl
   have hmem : g₀ ∈ TauCeti.subdifferential (innerₗ (ImageSpace N))
       (discreteDataFidelityEReal lam k f) u := by
     rw [hfun, TauCeti.mem_subdifferential_coe_iff]
@@ -537,7 +538,7 @@ noncomputable def discreteRestorationEnergy {N : ℕ} (α lam : ℝ) (k : Grid2D
 theorem discreteRestorationEnergy_def {N : ℕ} (α lam : ℝ) (k : Grid2D N → ℝ)
     (f u : ImageSpace N) :
     discreteRestorationEnergy α lam k f u =
-      discreteDataFidelity lam k f u + discreteSmoothedTV α (discreteGrad N u) := rfl
+      discreteDataFidelity lam k f u + discreteSmoothedTV α (discreteGrad N u) := by rfl
 
 /-- Primal–dual saddle Lagrangian associated with `discreteRestorationEnergy`:
 $$\mathcal{L}_{\alpha, \lambda}(u, \mathbf{p}) =
@@ -553,7 +554,7 @@ theorem discreteSaddleLagrangian_def {N : ℕ} (α lam : ℝ) (k : Grid2D N → 
     (f u : ImageSpace N) (p : GradFieldSpace N) :
     discreteSaddleLagrangian α lam k f u p =
       discreteDataFidelity lam k f u - ⟪u, discreteDiv N p⟫_ℝ +
-        ∑ q : Grid2D N, Real.sqrt (α * (1 - ‖p.ofLp q‖ ^ 2)) := rfl
+        ∑ q : Grid2D N, Real.sqrt (α * (1 - ‖p.ofLp q‖ ^ 2)) := by rfl
 
 /-- Rewrite of `discreteSaddleLagrangian` via summation by parts
 $-\langle u, \mathrm{div}\,\mathbf{p}\rangle_X = \langle \nabla u, \mathbf{p}\rangle_Y$. -/
@@ -590,9 +591,9 @@ theorem isDiscreteSaddlePoint_def {N : ℕ} (α lam : ℝ) (k : Grid2D N → ℝ
             discreteSaddleLagrangian α lam k f uStar pStar) ∧
         (∀ u : ImageSpace N,
           discreteSaddleLagrangian α lam k f uStar pStar ≤
-            discreteSaddleLagrangian α lam k f u pStar)) := rfl
+            discreteSaddleLagrangian α lam k f u pStar)) := by rfl
 
-@[simp, grind =]
+@[grind =]
 theorem isDiscreteSaddlePoint_iff {N : ℕ} {α lam : ℝ} {k : Grid2D N → ℝ}
     {f uStar : ImageSpace N} {pStar : GradFieldSpace N} :
     IsDiscreteSaddlePoint α lam k f uStar pStar ↔
@@ -602,7 +603,7 @@ theorem isDiscreteSaddlePoint_iff {N : ℕ} {α lam : ℝ} {k : Grid2D N → ℝ
             discreteSaddleLagrangian α lam k f uStar pStar) ∧
         (∀ u : ImageSpace N,
           discreteSaddleLagrangian α lam k f uStar pStar ≤
-            discreteSaddleLagrangian α lam k f u pStar) := Iff.rfl
+            discreteSaddleLagrangian α lam k f u pStar) := by rfl
 
 /-- Compactness of the dual feasible ball $\mathcal{K} = \mathrm{dualUnitBall}\;N$. -/
 theorem isCompact_dualUnitBall (N : ℕ) : IsCompact (dualUnitBall N) := by
@@ -620,7 +621,7 @@ theorem isCompact_dualUnitBall (N : ℕ) : IsCompact (dualUnitBall N) := by
       rw [norm_sq_gradFieldSpace_eq_sum]
       calc ∑ q : Grid2D N, ‖p.ofLp q‖ ^ 2
           ≤ ∑ _q : Grid2D N, (1 : ℝ) := Finset.sum_le_sum fun q _ ↦ by
-            nlinarith [hp q, norm_nonneg (p.ofLp q)]
+            nlinarith [mem_dualUnitBall_iff.mp hp q, norm_nonneg (p.ofLp q)]
         _ = Fintype.card (Grid2D N) := by simp
     exact Real.le_sqrt_of_sq_le (by simpa [Real.sq_sqrt (Nat.cast_nonneg _)] using hsq)
 
@@ -665,7 +666,7 @@ theorem discreteRestorationEnergy_eq_sSup_saddle {N : ℕ} {α : ℝ} (hα : 0 �
   classical
   choose s hs_norm hs_eq hs_le using hex_pixel
   let pMax : GradFieldSpace N := WithLp.toLp 2 s
-  have hpMax_mem : pMax ∈ dualUnitBall N := fun q ↦ hs_norm q
+  have hpMax_mem : pMax ∈ dualUnitBall N := mem_dualUnitBall_iff.mpr fun q ↦ hs_norm q
   have hpMax_val : discreteSaddleLagrangian α lam k f u pMax =
       discreteRestorationEnergy α lam k f u := by
     rw [discreteSaddleLagrangian_eq_inner_grad, discreteRestorationEnergy_def,
@@ -681,7 +682,8 @@ theorem discreteRestorationEnergy_eq_sSup_saddle {N : ℕ} {α : ℝ} (hα : 0 �
       discreteSmoothedTV_def, show ⟪discreteGrad N u, p⟫_ℝ =
         ∑ q : Grid2D N, ⟪(discreteGrad N u).ofLp q, p.ofLp q⟫_ℝ by rw [PiLp.inner_apply],
       add_assoc, ← Finset.sum_add_distrib]
-    exact add_le_add (le_refl _) (Finset.sum_le_sum fun q _ ↦ hs_le q (p.ofLp q) (hp q))
+    exact add_le_add (le_refl _)
+      (Finset.sum_le_sum fun q _ ↦ hs_le q (p.ofLp q) (mem_dualUnitBall_iff.mp hp q))
   refine ⟨⟨pMax, hpMax_mem, hpMax_val, fun p hp ↦ (hpMax_ub p hp).trans_eq hpMax_val.symm⟩, ?_⟩
   exact le_antisymm
     (le_csSup ⟨discreteRestorationEnergy α lam k f u,
@@ -774,10 +776,10 @@ theorem discreteGrad_eq_zero_iff_const {N : ℕ} (u : ImageSpace N) :
     rw [hq_eq q₁, hq_eq q₂]
   · ext q r
     fin_cases r
-    · change (fwdDiffX N u).ofLp q = 0
-      rw [fwdDiffX_apply, hconst _ _, sub_self]
-    · change (fwdDiffY N u).ofLp q = 0
-      rw [fwdDiffY_apply, hconst _ _, sub_self]
+    · change ((discreteGrad N u).ofLp q).ofLp 0 = 0
+      rw [discreteGrad_coord0, fwdDiffX_apply, hconst _ _, sub_self]
+    · change ((discreteGrad N u).ofLp q).ofLp 1 = 0
+      rw [discreteGrad_coord1, fwdDiffY_apply, hconst _ _, sub_self]
 
 private lemma bccbBlurCLM_apply_of_mem_ker_grad {N : ℕ} (k : Grid2D N → ℝ) {z : ImageSpace N}
     (hz : z ∈ LinearMap.ker (discreteGrad N).toLinearMap) :

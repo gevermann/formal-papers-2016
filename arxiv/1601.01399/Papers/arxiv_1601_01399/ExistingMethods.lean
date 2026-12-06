@@ -78,7 +78,7 @@ documented and verified here:
    (`curvilinearCurve_eq_sphereProj_add_smul`, `add_smul_not_mem_l2UnitSphere_of_ne_zero`).
 -/
 
-@[expose] public section
+public section
 
 open scoped Matrix
 open CubicTensor
@@ -125,7 +125,7 @@ section SphereProj
 variable {n : ℕ}
 
 /-- Projection of a vector onto the Euclidean unit sphere `l2UnitSphere n` (yielding `0` at `0`). -/
-noncomputable def sphereProj (x : Fin n → ℝ) : Fin n → ℝ :=
+@[expose] noncomputable def sphereProj (x : Fin n → ℝ) : Fin n → ℝ :=
   (Real.sqrt (x ⬝ᵥ x))⁻¹ • x
 
 theorem sphereProj_def (x : Fin n → ℝ) :
@@ -183,7 +183,7 @@ section SHOPM
 variable {m n : ℕ}
 
 /-- One iteration of the symmetric higher-order power method (S-HOPM): normalize `A x^{m-1}`. -/
-noncomputable def shopmStep (A : CubicTensor m n ℝ) (x : Fin n → ℝ) : Fin n → ℝ :=
+@[expose] noncomputable def shopmStep (A : CubicTensor m n ℝ) (x : Fin n → ℝ) : Fin n → ℝ :=
   sphereProj (A.vecContract x)
 
 theorem shopmStep_def (A : CubicTensor m n ℝ) (x : Fin n → ℝ) :
@@ -193,7 +193,8 @@ theorem shopmStep_def (A : CubicTensor m n ℝ) (x : Fin n → ℝ) :
     shopmStep A x i = sphereProj (A.vecContract x) i := rfl
 
 /-- The `k`-th iterate of S-HOPM starting from `x₀`. -/
-noncomputable def shopmIter (A : CubicTensor m n ℝ) (x₀ : Fin n → ℝ) (k : ℕ) : Fin n → ℝ :=
+@[expose] noncomputable def shopmIter (A : CubicTensor m n ℝ) (x₀ : Fin n → ℝ)
+    (k : ℕ) : Fin n → ℝ :=
   (shopmStep A)^[k] x₀
 
 theorem shopmIter_def (A : CubicTensor m n ℝ) (x₀ : Fin n → ℝ) (k : ℕ) :
@@ -207,7 +208,7 @@ theorem shopmIter_def (A : CubicTensor m n ℝ) (x₀ : Fin n → ℝ) (k : ℕ)
   Function.iterate_succ_apply' (shopmStep A) k x₀
 
 /-- The Rayleigh-value estimate `A x_k^m` at step `k` of S-HOPM. -/
-noncomputable def shopmEigenvalue (A : CubicTensor m n ℝ) (x₀ : Fin n → ℝ) (k : ℕ) : ℝ :=
+@[expose] noncomputable def shopmEigenvalue (A : CubicTensor m n ℝ) (x₀ : Fin n → ℝ) (k : ℕ) : ℝ :=
   A.homogForm (shopmIter A x₀ k)
 
 theorem shopmEigenvalue_def (A : CubicTensor m n ℝ) (x₀ : Fin n → ℝ) (k : ℕ) :
@@ -335,7 +336,7 @@ section GEAP
 variable {n : ℕ}
 
 /-- Symmetric outer product `u ∘ v = u vᵀ + v uᵀ` entering the Rayleigh-quotient Hessian. -/
-def geapSymmOuterProd (u v : Fin n → ℝ) : Matrix (Fin n) (Fin n) ℝ :=
+@[expose] def geapSymmOuterProd (u v : Fin n → ℝ) : Matrix (Fin n) (Fin n) ℝ :=
   Matrix.of fun i j ↦ u i * v j + v i * u j
 
 theorem geapSymmOuterProd_def (u v : Fin n → ℝ) :
@@ -354,7 +355,7 @@ theorem isHermitian_geapSymmOuterProd (u v : Fin n → ℝ) :
   Matrix.isHermitian_iff_isSymm.mpr (isSymm_geapSymmOuterProd u v)
 
 /-- Hessian matrix `H(x)` of the generalized Rayleigh quotient `f(x) = A x^m / B x^m`. -/
-noncomputable def geapHessian (m : ℕ) (A B : CubicTensor m n ℝ) (x : Fin n → ℝ) :
+@[expose] noncomputable def geapHessian (m : ℕ) (A B : CubicTensor m n ℝ) (x : Fin n → ℝ) :
     Matrix (Fin n) (Fin n) ℝ :=
   ((m : ℝ) * ((m : ℝ) - 1) / B.homogForm x) • A.matContract x -
     (1 / (B.homogForm x) ^ 2) •
@@ -398,8 +399,8 @@ theorem isHermitian_geapHessian (m : ℕ) {A B : CubicTensor m n ℝ} (hA : A.Is
   Matrix.isHermitian_iff_isSymm.mpr (isSymm_geapHessian m hA hB x)
 
 /-- Adaptive shift `α_k = β max(0, (τ - λ_min(β H)) / m)` in Algorithm 2 (GEAP). -/
-noncomputable def geapShift [Nonempty (Fin n)] (m : ℕ) (β τ : ℝ) (H : Matrix (Fin n) (Fin n) ℝ)
-    (hH : H.IsHermitian) : ℝ :=
+@[expose] noncomputable def geapShift [Nonempty (Fin n)] (m : ℕ) (β τ : ℝ)
+    (H : Matrix (Fin n) (Fin n) ℝ) (hH : H.IsHermitian) : ℝ :=
   β * max 0 ((τ - (hH.smul (IsSelfAdjoint.all β)).minEigenvalue) / (m : ℝ))
 
 theorem geapShift_def [Nonempty (Fin n)] (m : ℕ) (β τ : ℝ) (H : Matrix (Fin n) (Fin n) ℝ)
@@ -457,7 +458,7 @@ theorem geapShift_add_smul_one_posDef [Nonempty (Fin n)] {m : ℕ} (hm : 0 < m) 
     (hτ.trans_le (le_minEigenvalue_geapShift_add_smul_one hm hβ τ hH))
 
 /-- Unnormalized GEAP update vector `β (A x^{m-1} - λ B x^{m-1} + (α + λ) (B x^m) x)`. -/
-def geapRawStep {m : ℕ} (A B : CubicTensor m n ℝ) (β α lam : ℝ) (x : Fin n → ℝ) :
+@[expose] def geapRawStep {m : ℕ} (A B : CubicTensor m n ℝ) (β α lam : ℝ) (x : Fin n → ℝ) :
     Fin n → ℝ :=
   β • (A.vecContract x - lam • B.vecContract x + ((α + lam) * B.homogForm x) • x)
 
@@ -483,7 +484,7 @@ theorem dotProduct_geapRawStep {m : ℕ} (hm : 0 < m) (A B : CubicTensor m n ℝ
   field_simp [hBx]; ring
 
 /-- One normalized step of Algorithm 2 (GEAP). -/
-noncomputable def geapStep (m : ℕ) (A B : CubicTensor m n ℝ) (hA : A.IsSymmetric)
+@[expose] noncomputable def geapStep (m : ℕ) (A B : CubicTensor m n ℝ) (hA : A.IsSymmetric)
     (hB : B.IsSymmetric) (β τ : ℝ) (hn : 0 < n) (x : Fin n → ℝ) : Fin n → ℝ :=
   sphereProj (geapRawStep A B β
     (@geapShift n (Fin.pos_iff_nonempty.mp hn) m β τ (geapHessian m A B x)
@@ -507,7 +508,7 @@ theorem geapStep_def (m : ℕ) (A B : CubicTensor m n ℝ) (hA : A.IsSymmetric)
         (A.homogForm x / B.homogForm x) x) i := rfl
 
 /-- The `k`-th iterate of GEAP starting from `x₀`. -/
-noncomputable def geapIter (m : ℕ) (A B : CubicTensor m n ℝ) (hA : A.IsSymmetric)
+@[expose] noncomputable def geapIter (m : ℕ) (A B : CubicTensor m n ℝ) (hA : A.IsSymmetric)
     (hB : B.IsSymmetric) (β τ : ℝ) (hn : 0 < n) (x₀ : Fin n → ℝ) (k : ℕ) : Fin n → ℝ :=
   (geapStep m A B hA hB β τ hn)^[k] x₀
 
@@ -526,7 +527,7 @@ theorem geapIter_def (m : ℕ) (A B : CubicTensor m n ℝ) (hA : A.IsSymmetric)
   Function.iterate_succ_apply' (geapStep m A B hA hB β τ hn) k x₀
 
 /-- The generalized Rayleigh quotient `A x_k^m / B x_k^m` at step `k` of GEAP. -/
-noncomputable def geapEigenvalue (m : ℕ) (A B : CubicTensor m n ℝ) (hA : A.IsSymmetric)
+@[expose] noncomputable def geapEigenvalue (m : ℕ) (A B : CubicTensor m n ℝ) (hA : A.IsSymmetric)
     (hB : B.IsSymmetric) (β τ : ℝ) (hn : 0 < n) (x₀ : Fin n → ℝ) (k : ℕ) : ℝ :=
   A.homogForm (geapIter m A B hA hB β τ hn x₀ k) /
     B.homogForm (geapIter m A B hA hB β τ hn x₀ k)
@@ -611,7 +612,7 @@ section Curvilinear
 variable {n : ℕ}
 
 /-- Curvilinear arc `x(α) = √(1 - α² ‖g‖²) x + α g` on `span {x, g}`. -/
-noncomputable def curvilinearCurve (x g : Fin n → ℝ) (α : ℝ) : Fin n → ℝ :=
+@[expose] noncomputable def curvilinearCurve (x g : Fin n → ℝ) (α : ℝ) : Fin n → ℝ :=
   Real.sqrt (1 - α ^ 2 * (g ⬝ᵥ g)) • x + α • g
 
 theorem curvilinearCurve_def (x g : Fin n → ℝ) (α : ℝ) :

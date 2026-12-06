@@ -1,0 +1,435 @@
+✔ [3937/4055] Built PaperLib.Order.Frame.Nucleus (4.6s)
+✔ [4129/4259] Built PaperLib.Computability.Weihrauch.Multifunction (2.9s)
+✔ [4191/4335] Built TauCeti.Data.Set.Prod (2.6s)
+✔ [4289/4465] Built TauCeti.Computability.Enumeration.Stage (3.0s)
+✔ [4291/4465] Built TauCeti.Logic.Function.Fiber (2.8s)
+✔ [4357/4549] Built PaperLib.Order.Filter.Tukey.Basic (3.8s)
+✔ [4359/4549] Built TauCeti.Computability.Primrec.List (3.2s)
+✔ [4420/4589] Built TauCeti.Computability.Enumeration.Domain (3.3s)
+✔ [4586/4717] Built TauCeti.Data.Nat.BitIndices (3.5s)
+✔ [4782/4963] Built TauCeti.Topology.Instances.CantorSpace (5.1s)
+✔ [4881/5007] Built PaperLib.Computability.Weihrauch.Representation (6.2s)
+✔ [4882/5015] Built PaperLib.Topology.Order.Nachbin (6.2s)
+✔ [4885/5015] Built TauCeti.Data.Set.Card (3.7s)
+✔ [4899/5049] Built TauCeti.Computability.Simple.Basic (3.6s)
+✔ [4952/5099] Built PaperLib.Order.Filter.Tukey.DedekindComplete (4.3s)
+✔ [4992/5137] Built PaperLib.Order.Frame.Regular (6.9s)
+✔ [4994/5137] Built TauCeti.Computability.Primrec.Bitwise (3.7s)
+✔ [5025/5183] Built TauCeti.Data.PFun.Basic (2.2s)
+✔ [5083/5233] Built TauCeti.ModelTheory.Semantics (3.2s)
+✔ [5453/5625] Built TauCeti.ModelTheory.Order (4.6s)
+✔ [5463/5627] Built PaperLib.Computability.Primrec.Arithmetic (7.8s)
+✔ [5486/5659] Built TauCeti.Computability.Simple.Post (4.7s)
+✔ [5494/5679] Built PaperLib.Computability.Weihrauch.Admissibility (6.2s)
+✔ [5496/5679] Built PaperLib.ModelTheory.Arithmetic.GalaxyOrder (8.2s)
+✔ [5577/5793] Built TauCeti.Computability.Primrec.FiniteSet (5.6s)
+✔ [5607/5803] Built PaperLib.NumberTheory.Diophantine.BoundedQuantifier (7.9s)
+✔ [5655/5857] Built PaperLib.NumberTheory.Diophantine.QFArith (8.5s)
+✔ [5736/5911] Built TauCeti.Computability.RecursiveIn (8.4s)
+✔ [5790/5957] Built PaperLib.Topology.Order.ScottLawson (7.4s)
+✔ [5813/5979] Built TauCeti.ModelTheory.Complexity (4.3s)
+✔ [5840/6007] Built PaperLib.ModelTheory.Arithmetic.SemiringLanguage (10s)
+✔ [5871/6037] Built PaperLib.ModelTheory.Saturation.TupleEquivalence (4.9s)
+✔ [5909/6127] Built PaperLib.ModelTheory.Semantics.Diagram.Basic (5.2s)
+✔ [6069/6277] Built PaperLib.ModelTheory.Interpretation.PrenexHierarchy (7.1s)
+✔ [6203/6405] Built PaperLib.ModelTheory.Semantics.Lindenbaum.Basic (7.9s)
+✔ [6294/6489] Built PaperLib.ModelTheory.Arithmetic.EndExtension (8.4s)
+✔ [6327/6541] Built TauCeti.Computability.Enumeration.Code (6.3s)
+✔ [6358/6553] Built TauCeti.Computability.TuringDegree (5.7s)
+✔ [6377/6563] Built PaperLib.ModelTheory.UniversalAlgebra.Product (7.9s)
+✔ [6396/6571] Built TauCeti.Computability.RE (6.5s)
+✔ [6515/6671] Built TauCeti.Algebra.Order.Ring.Ordering.Basic (5.1s)
+✔ [6528/6681] Built PaperLib.ModelTheory.Saturation.Defs (5.0s)
+✔ [6535/6683] Built PaperLib.NumberTheory.Diophantine.AdditiveFlattening (8.6s)
+✔ [6538/6683] Built TauCeti.Computability.SingleOracle.Code (8.8s)
+✔ [6541/6685] Built PaperLib.ModelTheory.Semantics.Diagram.LosTarski (6.4s)
+✔ [6543/6689] Built TauCeti.Computability.Hierarchy.Basic (3.8s)
+✔ [6545/6691] Built PaperLib.ModelTheory.Semantics.Lindenbaum.StoneDuality (5.0s)
+✔ [6547/6693] Built TauCeti.Algebra.Order.Ring.Square (3.1s)
+✔ [6551/6693] Built TauCeti.Algebra.Ring.Semireal (3.1s)
+✔ [6552/6699] Built TauCeti.Algebra.Order.Ring.Ordering.Extension (3.9s)
+✔ [6558/6703] Built PaperLib.Computability.Primrec.NormalForm (4.9s)
+✔ [6593/6751] Built TauCeti.FieldTheory.RealClosure.FiniteExtension (4.8s)
+✔ [6633/6791] Built TauCeti.Algebra.Polynomial.Eval.Infinity (5.8s)
+✔ [6681/6875] Built TauCeti.Computability.Enumeration.Serialization (6.8s)
+✔ [6711/6893] Built PaperLib.ModelTheory.Saturation.GeneratedSubstructure (4.6s)
+✔ [6729/6907] Built TauCeti.Algebra.Polynomial.LinearFactor (4.6s)
+✔ [6904/7075] Built TauCeti.Data.Int.Round (3.0s)
+✔ [7147/7319] Built TauCeti.Algebra.Order.Ring.Ordering.Semireal (3.0s)
+✔ [7149/7319] Built TauCeti.Data.Int.Progression (5.0s)
+✔ [7249/7459] Built TauCeti.FieldTheory.RealClosure.Sqrt (5.2s)
+✔ [7315/7533] Built PaperLib.Order.Domain.ChainComplete (14s)
+✔ [7482/7673] Built TauCeti.Computability.SingleOracle.Evaln (6.9s)
+✔ [7597/7773] Built PaperLib.ModelTheory.Semantics.Diagram.Examples (7.2s)
+✔ [7625/7785] Built TauCeti.FieldTheory.RealClosure.Galois (5.1s)
+✔ [7631/7787] Built TauCeti.Algebra.QuadraticAlgebra.Square (6.7s)
+✔ [7635/7797] Built PaperLib.ModelTheory.Arithmetic.RobinsonSemiring (12s)
+✔ [7639/7797] Built PaperLib.Computability.ComputableAnalysis.WordMachine (27s)
+✔ [7641/7797] Built PaperLib.ModelTheory.LinearOrder.QuantifierElimination (5.9s)
+✔ [7646/7799] Built PaperLib.Computability.ComputableAnalysis.EffectiveEncoding (6.0s)
+✔ [7651/7799] Built TauCeti.Data.Nat.Factorial.NatCast (3.7s)
+✔ [7657/7809] Built TauCeti.Data.Finset.Jumps (4.0s)
+✔ [7658/7809] Built TauCeti.Algebra.Polynomial.Degree.Operations (4.9s)
+✔ [7663/7809] Built TauCeti.Algebra.Polynomial.Eval.Sign (5.3s)
+✔ [7665/7815] Built TauCeti.Data.Fintype.Fiber (5.3s)
+✔ [7667/7815] Built TauCeti.RingTheory.Polynomial.ScaleRoots (5.1s)
+✔ [7669/7819] Built TauCeti.Computability.SingleOracle.Primrec (6.2s)
+✔ [7673/7819] Built TauCeti.Algebra.QuadraticDiscriminant (7.5s)
+✔ [7675/7819] Built TauCeti.RingTheory.Polynomial.Monic.OfCoeff (5.5s)
+✔ [7677/7823] Built TauCeti.Algebra.Polynomial.Rolle (6.1s)
+✔ [7680/7827] Built PaperLib.Order.Domain.FixedPoint (9.7s)
+✔ [7683/7827] Built PaperLib.Computability.ComputableAnalysis.RepresentedSpace (6.4s)
+✔ [7685/7835] Built PaperLib.ModelTheory.LinearOrder.EffectiveQE (6.4s)
+✔ [7687/7835] Built PaperLib.ModelTheory.Arithmetic.PeanoTheory (7.7s)
+✔ [7689/7835] Built TauCeti.Algebra.Polynomial.OddDegreeFactor (5.3s)
+✔ [7690/7835] Built TauCeti.Computability.SingleOracle.Relative (4.7s)
+✔ [7693/7835] Built TauCeti.FieldTheory.RealClosure.Hom (5.3s)
+✔ [7695/7837] Built TauCeti.Algebra.Field.Subfield.Quadratic (5.2s)
+✔ [7696/7843] Built TauCeti.Algebra.Polynomial.Derivative (7.1s)
+✔ [7698/7843] Built TauCeti.FieldTheory.RealClosure.OrderExtension (6.6s)
+✔ [7701/7843] Built TauCeti.FieldTheory.RealClosure.Complexification (10s)
+✔ [7705/7843] Built TauCeti.Computability.SingleOracle.Universal (5.1s)
+✔ [7707/7843] Built TauCeti.FieldTheory.IntermediateField.Adjoin.Basic (6.4s)
+✔ [7709/7843] Built TauCeti.RingTheory.Polynomial.Monic.Normalization (5.9s)
+✔ [7711/7843] Built TauCeti.Algebra.Field.Basic (3.4s)
+✔ [7713/7845] Built TauCeti.Algebra.Group.Subgroup.ZPowers (4.3s)
+✔ [7715/7851] Built TauCeti.FieldTheory.Minpoly (4.6s)
+✔ [7723/7871] Built TauCeti.FieldTheory.RealClosure.OrderedIntermediateField (11s)
+✔ [7725/7871] Built TauCeti.ModelTheory.LanguageMap (4.7s)
+✔ [7727/7873] Built TauCeti.Algebra.Polynomial.QuadraticDiscriminant (9.6s)
+✔ [7729/7883] Built TauCeti.FieldTheory.IsAlgClosed.OddDegreeRoot (5.1s)
+✔ [7730/7889] Built PaperLib.Computability.ComputableAnalysis.Continuity (6.0s)
+✔ [7733/7889] Built Papers.arxiv_1608_05787.PlotkinPowerdomain (7.8s)
+✔ [7736/7889] Built TauCeti.Computability.Jump.Basic (5.1s)
+✔ [7739/7893] Built TauCeti.Algebra.BigOperators.Finset.Filter (5.3s)
+✔ [7740/7893] Built TauCeti.FieldTheory.RealClosure.PolynomialCone (7.0s)
+✔ [7743/7897] Built TauCeti.Algebra.Polynomial.Thom.Basic (7.3s)
+✔ [7745/7899] Built TauCeti.Geometry.RealAlgebraic.SignDetermination.Defs (6.8s)
+✔ [7747/7899] Built TauCeti.FieldTheory.RealClosure.AlgebraicClosed (7.8s)
+✔ [7748/7899] Built PaperLib.ModelTheory.Arithmetic.GodelCoding (8.4s)
+✔ [7749/7899] Built PaperLib.ModelTheory.Algebra.Ring (9.7s)
+✔ [7771/7929] Built TauCeti.Data.List.SignVariations (6.3s)
+✔ [7773/7929] Built TauCeti.Data.Matrix.OccCount (4.7s)
+✔ [7777/7929] Built TauCeti.Algebra.Polynomial.Sturm.Sequence (6.1s)
+✔ [7779/7937] Built TauCeti.Computability.Hierarchy.One (3.4s)
+✔ [7781/7937] Built TauCeti.Data.SignType.Lagrange (5.0s)
+✔ [7784/7937] Built TauCeti.ModelTheory.Algebra.Group.Basic (8.3s)
+✔ [7786/7937] Built PaperLib.ModelTheory.Classification.Basic (5.0s)
+✔ [7789/7945] Built TauCeti.Algebra.Polynomial.RealClosed.Quadratic (8.4s)
+✔ [7791/7945] Built TauCeti.FieldTheory.RealClosure.OddExtension (5.9s)
+✔ [7793/7945] Built Papers.arxiv_1608_05787.Language (8.0s)
+✔ [7796/7945] Built TauCeti.Algebra.Polynomial.Thom.Roots (6.7s)
+✔ [7799/7945] Built TauCeti.Algebra.Polynomial.Eval.OneSided (7.6s)
+✔ [7801/7945] Built TauCeti.FieldTheory.Galois.FixedField (13s)
+✔ [7805/7947] Built TauCeti.Data.Set.Lattice (6.9s)
+✔ [7829/7987] Built TauCeti.Topology.Connected.Prod (6.9s)
+✔ [7865/8007] Built TauCeti.Data.List.PermanencesMinusVariations (8.6s)
+✔ [7867/8007] Built TauCeti.Topology.LocallyConstant.Preconnected (8.4s)
+✔ [7869/8013] Built PaperLib.Computability.Halting.Completeness (8.3s)
+✔ [7871/8015] Built PaperLib.ModelTheory.Decidability.ProofSystem (10s)
+✔ [7874/8021] Built TauCeti.MeasureTheory.SetAlgebra (9.2s)
+✔ [7879/8021] Built TauCeti.Geometry.RealAlgebraic.SignDetermination.Moments (7.0s)
+✔ [7881/8027] Built TauCeti.Data.Finsupp.Fin (5.3s)
+✔ [7885/8027] Built TauCeti.FieldTheory.RealClosure.IVT (7.1s)
+✔ [7886/8027] Built TauCeti.Algebra.Polynomial.Coeff.Basic (4.3s)
+✔ [7888/8029] Built TauCeti.RingTheory.Polynomial.Reductum (6.4s)
+✔ [7892/8029] Built TauCeti.Geometry.RealAlgebraic.Stack.Basic (7.5s)
+✔ [7895/8029] Built TauCeti.FieldTheory.RealClosure.Basic (11s)
+✔ [7896/8031] Built TauCeti.Data.Finset.Inversions (7.1s)
+✔ [7898/8039] Built TauCeti.FieldTheory.IntermediateField.Quadratic (9.6s)
+✔ [7900/8039] Built PaperLib.ModelTheory.Algebra.ModelCompleteness (12s)
+✔ [7903/8039] Built PaperLib.ModelTheory.Decidability.EffectiveSyntax (12s)
+✔ [7905/8039] Built TauCeti.Geometry.RealAlgebraic.SignInvariant (7.6s)
+✔ [7907/8039] Built PaperLib.Computability.ComputableAnalysis.CauchyReal (20s)
+✔ [7909/8039] Built TauCeti.Algebra.Polynomial.FieldDivision (6.6s)
+✔ [7911/8053] Built TauCeti.Geometry.RealAlgebraic.SignDetermination.Polynomial (7.0s)
+✔ [7917/8061] Built Papers.arxiv_1608_05787.SyntaxCoding (13s)
+✔ [7923/8069] Built TauCeti.Algebra.Ring.Parity (3.7s)
+✔ [7927/8079] Built TauCeti.Geometry.RealAlgebraic.Semialgebraic.Basic (9.7s)
+✔ [7931/8087] Built TauCeti.Algebra.Polynomial.Degree.Map (5.4s)
+✔ [7937/8091] Built TauCeti.Data.Multiset.Rel (4.3s)
+✔ [7939/8103] Built TauCeti.Algebra.MvPolynomial.Equiv (8.4s)
+✔ [7941/8103] Built TauCeti.Algebra.Polynomial.OfFn (5.0s)
+✔ [7943/8105] Built PaperLib.NumberTheory.Diophantine.ExistentialSet (11s)
+✔ [7945/8105] Built TauCeti.Data.Fin.Basic (12s)
+✔ [7947/8107] Built TauCeti.Algebra.Polynomial.RealClosed.Sign (5.9s)
+✔ [7949/8107] Built TauCeti.FieldTheory.RealClosure.AbstractRolle (7.2s)
+✔ [7950/8107] Built TauCeti.Data.Finsupp.Multiset (4.0s)
+✔ [7952/8107] Built TauCeti.RingTheory.MvPolynomial.Symmetric.Substitution (3.4s)
+✔ [7953/8111] Built TauCeti.Geometry.RealAlgebraic.SignDetermination.Roots (4.8s)
+✔ [7957/8111] Built TauCeti.Topology.MetricSpace.SeparatedBalls (3.8s)
+✔ [7961/8119] Built TauCeti.FieldTheory.RealClosure.QuadraticExtension (8.0s)
+✔ [7963/8119] Built TauCeti.RingTheory.Polynomial.Vieta (5.0s)
+✔ [7965/8127] Built TauCeti.Geometry.RealAlgebraic.Stack.RootCount (4.5s)
+✔ [7967/8135] Built TauCeti.Geometry.RealAlgebraic.Stack.Sign (4.9s)
+✔ [7969/8147] Built TauCeti.Algebra.Polynomial.Taylor (5.3s)
+✔ [7971/8147] Built TauCeti.Topology.Algebra.Polynomial.Basic (5.6s)
+✔ [7973/8147] Built TauCeti.Geometry.RealAlgebraic.CAD.Basic (7.5s)
+✔ [7975/8159] Built PaperLib.NumberTheory.Diophantine.DPRM (7.1s)
+✔ [7977/8159] Built TauCeti.Data.Sym.Basic (5.2s)
+✔ [7979/8159] Built TauCeti.Data.List.Range (3.5s)
+✔ [7980/8159] Built TauCeti.GroupTheory.Perm.Inversion (7.9s)
+✔ [7981/8181] Built Papers.arxiv_1608_05787.Representations (12s)
+✔ [7985/8181] Built TauCeti.Data.SignType.Parity (5.2s)
+✔ [7986/8181] Built TauCeti.Algebra.Polynomial.RealClosed.RootsBelow (7.0s)
+✔ [7987/8181] Built TauCeti.Algebra.MvPolynomial.Rename (5.9s)
+✔ [7989/8189] Built TauCeti.Algebra.Polynomial.Sturm.Signs (7.0s)
+✔ [7993/8191] Built TauCeti.Data.Nat.Choose.Basic (5.1s)
+✔ [7995/8191] Built TauCeti.Data.SignType.Basic (4.9s)
+✔ [8001/8201] Built TauCeti.LinearAlgebra.Matrix.Congruence (5.9s)
+✔ [8003/8201] Built TauCeti.Algebra.Polynomial.Sturm.CauchyIndex.Basic (9.2s)
+✔ [8004/8201] Built TauCeti.RingTheory.Polynomial.Roots (6.9s)
+✔ [8007/8205] Built TauCeti.Topology.Algebra.Polynomial.Root.Multiplicity (4.0s)
+✔ [8009/8205] Built TauCeti.Topology.Sym.Basic (4.2s)
+✔ [8010/8205] Built TauCeti.Data.Sym.Disjoint (3.8s)
+✔ [8013/8205] Built TauCeti.ModelTheory.Algebra.Ring.MvPolynomial (5.1s)
+✔ [8017/8205] Built TauCeti.FieldTheory.IntermediateField.Adjoin.Defs (3.3s)
+✔ [8019/8213] Built TauCeti.Algebra.Polynomial.Sturm.Variation (5.0s)
+✔ [8027/8221] Built PaperLib.ModelTheory.Saturation.SaturatedUltrapower (5.6s)
+✔ [8043/8241] Built TauCeti.Algebra.Polynomial.Sturm.Local (5.3s)
+✔ [8045/8241] Built TauCeti.NumberTheory.Transcendental.AlgebraicLogs (4.0s)
+✔ [8063/8257] Built TauCeti.RingTheory.Polynomial.SymmetricPower (6.8s)
+✔ [8093/8298] Built TauCeti.FieldTheory.IntermediateField.Adjoin.Embeddings (5.2s)
+✔ [8094/8298] Built TauCeti.RingTheory.Polynomial.Subresultant.Basic (8.0s)
+✔ [8101/8298] Built TauCeti.LinearAlgebra.Matrix.CornerMinor (6.3s)
+✔ [8102/8298] Built TauCeti.Topology.Sym.Disjoint (5.4s)
+✔ [8104/8298] Built TauCeti.Algebra.Polynomial.Sturm.CauchyIndex.Inversion (7.1s)
+✔ [8109/8298] Built PaperLib.ModelTheory.Saturation.UltrapowerEquivalence (4.9s)
+✔ [8113/8298] Built TauCeti.ModelTheory.Algebra.OrderedRing.SignCondition (6.6s)
+✔ [8117/8298] Built TauCeti.Algebra.Polynomial.RealClosed.Map (8.9s)
+✔ [8120/8298] Built TauCeti.NumberTheory.Transcendental.Lindemann.ExpSum (10s)
+✔ [8122/8298] Built TauCeti.NumberTheory.Transcendental.Lindemann.HermiteIntegral (6.8s)
+✔ [8124/8298] Built TauCeti.Algebra.Polynomial.Sturm.Sum (7.3s)
+✔ [8126/8298] Built TauCeti.Algebra.Polynomial.Sturm.SignedRemainders (7.8s)
+✔ [8128/8298] Built TauCeti.NumberTheory.Transcendental.Lindemann.AuxPoly (7.4s)
+✔ [8130/8298] Built TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic (7.0s)
+✔ [8132/8298] Built TauCeti.RingTheory.Polynomial.Subresultant.GCD (5.8s)
+✔ [8134/8298] Built TauCeti.FieldTheory.Normal.Closure (7.6s)
+✖ [8136/8298] Building Papers.arxiv_1608_05787.IntervalSemantics (15s)
+trace: .> LEAN_PATH=/paperlib/.lake/packages/Cli/.lake/build/lib/lean:/paperlib/.lake/packages/batteries/.lake/build/lib/lean:/paperlib/.lake/packages/Qq/.lake/build/lib/lean:/paperlib/.lake/packages/aesop/.lake/build/lib/lean:/paperlib/.lake/packages/proofwidgets/.lake/build/lib/lean:/paperlib/.lake/packages/importGraph/.lake/build/lib/lean:/paperlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/paperlib/.lake/packages/plausible/.lake/build/lib/lean:/paperlib/.lake/packages/mathlib/.lake/build/lib/lean:/paperlib/.lake/packages/TauCeti/.lake/build/lib/lean:/paperlib/.lake/packages/cslib/.lake/build/lib/lean:/paperlib/.lake/packages/cslib-frontier/.lake/build/lib/lean:/paperlib/.lake/build/lib/lean:/work/paper/.lake/build/lib/lean /opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /work/paper/Papers/arxiv_1608_05787/IntervalSemantics.lean -o /work/paper/.lake/build/lib/lean/Papers/arxiv_1608_05787/IntervalSemantics.olean -i /work/paper/.lake/build/lib/lean/Papers/arxiv_1608_05787/IntervalSemantics.ilean -c /work/paper/.lake/build/ir/Papers/arxiv_1608_05787/IntervalSemantics.c --setup /work/paper/.lake/build/ir/Papers/arxiv_1608_05787/IntervalSemantics.setup.json --json
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:52:15: a non-private declaration `Papers.arxiv_1608_05787.encodeRat` has already been declared
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:54:14: a non-private declaration `Papers.arxiv_1608_05787.ofNat_encodeRat` has already been declared
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:198:32: Unknown identifier `IntExpr`
+
+Note: It is not possible to treat `IntExpr` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:205:42: Unknown identifier `IntExpr`
+
+Note: It is not possible to treat `IntExpr` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:216:44: Unknown identifier `RealExpr`
+
+Note: It is not possible to treat `RealExpr` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:232:47: Unknown identifier `RealExpr`
+
+Note: It is not possible to treat `RealExpr` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:265:39: Unknown identifier `BoolTest`
+
+Note: It is not possible to treat `BoolTest` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:287:42: Unknown identifier `BoolTest`
+
+Note: It is not possible to treat `BoolTest` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:344:74: Unknown identifier `BoolTest`
+
+Note: It is not possible to treat `BoolTest` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:360:26: type expected, got
+  (Cmd : ExtSig → Type)
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:375:89: Unknown identifier `BoolTest`
+
+Note: It is not possible to treat `BoolTest` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:379:50: declaration uses `sorry`
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:379:50: declaration uses `sorry`
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:379:50: declaration uses `sorry`
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:381:89: Unknown identifier `BoolTest`
+
+Note: It is not possible to treat `BoolTest` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:386:50: declaration uses `sorry`
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:386:50: declaration uses `sorry`
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:386:50: declaration uses `sorry`
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:389:9: Unknown identifier `BoolTest`
+
+Note: It is not possible to treat `BoolTest` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:406:40: type expected, got
+  (Cmd : ExtSig → Type)
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:452:46: type expected, got
+  (Cmd : ExtSig → Type)
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:549:23: Unknown identifier `ERCState`
+
+Note: It is not possible to treat `ERCState` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:554:21: Unknown identifier `ERCState`
+
+Note: It is not possible to treat `ERCState` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:558:36: Unknown identifier `ERCState`
+
+Note: It is not possible to treat `ERCState` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:562:39: Unknown identifier `ERCState`
+
+Note: It is not possible to treat `ERCState` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:563:54: Unknown identifier `IntExpr`
+
+Note: It is not possible to treat `IntExpr` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:638:42: Unknown identifier `ERCState`
+
+Note: It is not possible to treat `ERCState` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:639:36: Unknown identifier `RealExpr`
+
+Note: It is not possible to treat `RealExpr` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:787:45: Unknown identifier `ERCState`
+
+Note: It is not possible to treat `ERCState` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:787:60: Unknown identifier `RealExpr`
+
+Note: It is not possible to treat `RealExpr` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:845:47: Unknown identifier `BoolTest`
+
+Note: It is not possible to treat `BoolTest` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:848:37: Unknown identifier `ERCState`
+
+Note: It is not possible to treat `ERCState` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:849:9: Unknown identifier `BoolTest`
+
+Note: It is not possible to treat `BoolTest` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:850:4: Unknown identifier `EvalTest`
+
+Note: It is not possible to treat `EvalTest` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:921:40: Unknown identifier `ERCState`
+
+Note: It is not possible to treat `ERCState` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:921:55: Unknown identifier `BoolTest`
+
+Note: It is not possible to treat `BoolTest` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:922:11: Unknown identifier `EvalTest`
+
+Note: It is not possible to treat `EvalTest` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:989:41: type expected, got
+  (Cmd : ExtSig → Type)
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:1061:44: type expected, got
+  (Cmd : ExtSig → Type)
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:1198:42: type expected, got
+  (Cmd : ExtSig → Type)
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:1208:55: type expected, got
+  (Cmd : ExtSig → Type)
+error: Papers/arxiv_1608_05787/IntervalSemantics.lean:1290:63: type expected, got
+  (Cmd : ExtSig → Type)
+✔ [8138/8298] Built TauCeti.RingTheory.Polynomial.Subresultant.Polynomial (8.2s)
+✔ [8140/8298] Built TauCeti.Geometry.RealAlgebraic.Semialgebraic.Formula (5.7s)
+✔ [8142/8298] Built PaperLib.ModelTheory.Saturation.Basic (6.5s)
+✔ [8144/8298] Built TauCeti.Analysis.Polynomial.SymmetricPower (7.6s)
+✔ [8146/8298] Built Papers.arxiv_1608_05787.PrimitiveOps (17s)
+✔ [8148/8298] Built TauCeti.Geometry.RealAlgebraic.Projection.Collins (4.8s)
+✔ [8150/8298] Built TauCeti.Algebra.Polynomial.Sturm.Tarski (6.0s)
+✔ [8152/8298] Built PaperLib.ModelTheory.Decidability.EffectiveProof (33s)
+✔ [8154/8298] Built PaperLib.FieldTheory.IsRealClosed.Basic (8.2s)
+✔ [8156/8298] Built TauCeti.NumberTheory.Transcendental.Lindemann.AuxValue (6.3s)
+✔ [8158/8298] Built TauCeti.Geometry.RealAlgebraic.Semialgebraic.QuantifierElimination (4.3s)
+✔ [8160/8298] Built PaperLib.ModelTheory.Saturation.ElementaryChain (4.2s)
+✔ [8162/8298] Built TauCeti.RingTheory.Polynomial.Subresultant.Bezout (5.1s)
+✔ [8164/8298] Built TauCeti.RingTheory.Polynomial.Subresultant.DegreeDrop.Basic (5.1s)
+✔ [8166/8298] Built TauCeti.Analysis.Polynomial.ContinuityOfRoots.Basic (5.0s)
+✔ [8168/8298] Built TauCeti.Algebra.Polynomial.Sturm.OneSided (5.0s)
+✔ [8170/8298] Built TauCeti.RingTheory.Polynomial.Subresultant.FirstNonzero (3.7s)
+✔ [8172/8298] Built TauCeti.NumberTheory.Transcendental.Lindemann.Galois (4.8s)
+✔ [8174/8298] Built TauCeti.RingTheory.Polynomial.Subresultant.DegreeDrop.Polynomial (4.0s)
+✔ [8176/8298] Built TauCeti.RingTheory.Polynomial.Subresultant.Signed (4.7s)
+✔ [8178/8298] Built PaperLib.ModelTheory.Algebra.IsRealClosed.Defs (7.4s)
+✔ [8180/8298] Built PaperLib.ModelTheory.Saturation.KappaOneStep (6.6s)
+✔ [8182/8298] Built PaperLib.FieldTheory.IsRealClosed.Polynomial (8.1s)
+✔ [8184/8298] Built TauCeti.Analysis.Polynomial.RealRoots.Basic (5.2s)
+✔ [8186/8298] Built TauCeti.Analysis.Polynomial.GCD (3.9s)
+✔ [8188/8298] Built TauCeti.Algebra.Polynomial.Sturm.Infinity (4.3s)
+✔ [8190/8298] Built TauCeti.NumberTheory.Transcendental.Lindemann.Theorem (4.4s)
+✔ [8192/8298] Built Papers.arxiv_1608_05787.PowerdomainComputability (12s)
+✔ [8194/8298] Built TauCeti.Analysis.Polynomial.RealRoots.Ordered (3.7s)
+✔ [8196/8298] Built TauCeti.Analysis.Polynomial.CommonRoots (4.1s)
+✔ [8198/8298] Built PaperLib.ModelTheory.Saturation.KappaSaturatedExtension (5.4s)
+✔ [8200/8298] Built TauCeti.RingTheory.Polynomial.Subresultant.Euclidean (7.3s)
+✔ [8202/8298] Built TauCeti.Analysis.Polynomial.RealRoots.Common (3.9s)
+✔ [8204/8298] Built Papers.arxiv_1608_05787.WhileLimitComputability (7.7s)
+✔ [8206/8298] Built TauCeti.Algebra.Polynomial.Sturm.CauchyIndex.Sequence (9.5s)
+✔ [8208/8298] Built PaperLib.NumberTheory.SiegelShidlovsky.Defs (9.2s)
+✔ [8210/8298] Built PaperLib.FieldTheory.IsRealClosed.RealClosure (10s)
+✔ [8212/8298] Built TauCeti.Geometry.RealAlgebraic.Stack.Delineation (4.1s)
+✔ [8214/8298] Built TauCeti.RingTheory.Polynomial.Subresultant.CauchyIndex (4.2s)
+✔ [8216/8298] Built TauCeti.Geometry.RealAlgebraic.Projection.Delineability (3.4s)
+✔ [8218/8298] Built TauCeti.Geometry.RealAlgebraic.Semialgebraic.RootCount (3.3s)
+✔ [8220/8298] Built PaperLib.ModelTheory.OMinimality.DyadicSubgroup (8.6s)
+✔ [8222/8298] Built TauCeti.Geometry.RealAlgebraic.Semialgebraic.SharedRoots (2.7s)
+✔ [8224/8298] Built Papers.arxiv_1608_05787.StateTyping (12s)
+✔ [8226/8298] Built TauCeti.Geometry.RealAlgebraic.Stack.Semialgebraic (3.1s)
+✔ [8228/8298] Built TauCeti.Geometry.RealAlgebraic.CAD.Existence (2.8s)
+✔ [8230/8298] Built TauCeti.Geometry.RealAlgebraic.Semialgebraic.RingLanguage (3.5s)
+✔ [8232/8298] Built Papers.arxiv_1608_05787.DenotationalSemantics (9.0s)
+✔ [8234/8298] Built PaperLib.ModelTheory.OMinimality.DyadicExtension (14s)
+✔ [8236/8298] Built Papers.arxiv_1608_05787.SemanticsHelpers (6.6s)
+✔ [8238/8298] Built Papers.arxiv_1608_05787.SpecSyntax (6.8s)
+✔ [8240/8298] Built Papers.arxiv_1608_05787.SpecValBlocks (4.0s)
+✔ [8242/8298] Built PaperLib.ModelTheory.Algebra.IsRealClosed.QuantifierElimination (16s)
+✔ [8244/8298] Built Papers.arxiv_1608_05787.SpecCoding (8.7s)
+✔ [8246/8298] Built PaperLib.ModelTheory.Algebra.IsRealClosed.OrderedRingDecidability (17s)
+ℹ [8248/8298] Built Papers.arxiv_1608_05787.CommandAbbrevs (12s)
+info: Papers/arxiv_1608_05787/CommandAbbrevs.lean:185:26: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: Papers/arxiv_1608_05787/CommandAbbrevs.lean:249:26: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: Papers/arxiv_1608_05787/CommandAbbrevs.lean:542:31: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: Papers/arxiv_1608_05787/CommandAbbrevs.lean:805:26: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: Papers/arxiv_1608_05787/CommandAbbrevs.lean:866:26: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [8250/8298] Built Papers.arxiv_1608_05787.DiophantineHalting (5.4s)
+✔ [8252/8298] Built Papers.arxiv_1608_05787.NatPairCmd (8.6s)
+✔ [8254/8298] Built PaperLib.ModelTheory.OMinimality.DyadicModelCompleteness (14s)
+✔ [8256/8298] Built Papers.arxiv_1608_05787.SpecTermTrans (23s)
+✔ [8258/8298] Built Papers.arxiv_1608_05787.RoundingAndTrisection (18s)
+✔ [8260/8298] Built PaperLib.ModelTheory.OMinimality.PowersOfTwo (6.3s)
+✔ [8262/8298] Built Papers.arxiv_1608_05787.HoareSubst (5.2s)
+✔ [8264/8298] Built Papers.arxiv_1608_05787.Pow2SentenceBridge (8.3s)
+✔ [8266/8298] Built Papers.arxiv_1608_05787.PartrecCompiler (18s)
+✔ [8268/8298] Built Papers.arxiv_1608_05787.ExamplePrograms (10s)
+✔ [8270/8298] Built Papers.arxiv_1608_05787.HoareLogic (6.9s)
+✔ [8272/8298] Built Papers.arxiv_1608_05787.SpecDecidability (5.3s)
+✔ [8274/8298] Built Papers.arxiv_1608_05787.PartrecMulti (6.2s)
+✔ [8276/8298] Built Papers.arxiv_1608_05787.ModelCompleteness (6.9s)
+✔ [8278/8298] Built Papers.arxiv_1608_05787.TupleCoordGen (8.3s)
+✔ [8280/8298] Built Papers.arxiv_1608_05787.Trisection (14s)
+✔ [8282/8298] Built Papers.arxiv_1608_05787.PivotProgram (16s)
+✔ [8284/8298] Built Papers.arxiv_1608_05787.SpecExpansions (7.0s)
+✔ [8286/8298] Built Papers.arxiv_1608_05787.ExpPrograms (19s)
+✔ [8288/8298] Built Papers.arxiv_1608_05787.BackwardCompleteness (14s)
+✔ [8290/8298] Built Papers.arxiv_1608_05787.LogicAndUndecidability (14s)
+✔ [8292/8298] Built Papers.arxiv_1608_05787.GaussianElimination (28s)
+✔ [8294/8298] Built Papers.arxiv_1608_05787.ComputabilityAndCompleteness (3.6s)
+✖ [8296/8298] Building Papers.arxiv_1608_05787.Errata (3.0s)
+trace: .> LEAN_PATH=/paperlib/.lake/packages/Cli/.lake/build/lib/lean:/paperlib/.lake/packages/batteries/.lake/build/lib/lean:/paperlib/.lake/packages/Qq/.lake/build/lib/lean:/paperlib/.lake/packages/aesop/.lake/build/lib/lean:/paperlib/.lake/packages/proofwidgets/.lake/build/lib/lean:/paperlib/.lake/packages/importGraph/.lake/build/lib/lean:/paperlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/paperlib/.lake/packages/plausible/.lake/build/lib/lean:/paperlib/.lake/packages/mathlib/.lake/build/lib/lean:/paperlib/.lake/packages/TauCeti/.lake/build/lib/lean:/paperlib/.lake/packages/cslib/.lake/build/lib/lean:/paperlib/.lake/packages/cslib-frontier/.lake/build/lib/lean:/paperlib/.lake/build/lib/lean:/work/paper/.lake/build/lib/lean /opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /work/paper/Papers/arxiv_1608_05787/Errata.lean -o /work/paper/.lake/build/lib/lean/Papers/arxiv_1608_05787/Errata.olean -i /work/paper/.lake/build/lib/lean/Papers/arxiv_1608_05787/Errata.ilean -c /work/paper/.lake/build/ir/Papers/arxiv_1608_05787/Errata.c --setup /work/paper/.lake/build/ir/Papers/arxiv_1608_05787/Errata.setup.json --json
+error: Papers/arxiv_1608_05787/Errata.lean:71:29: Unknown constant `Papers.arxiv_1608_05787.errataMatrixA.rank`
+error: Papers/arxiv_1608_05787/Errata.lean:72:17: Unknown constant `Papers.arxiv_1608_05787.errataMatrixA.rank`
+error: Papers/arxiv_1608_05787/Errata.lean:85:51: Unknown constant `Papers.arxiv_1608_05787.errataMatrixA.mulVecLin`
+error: Papers/arxiv_1608_05787/Errata.lean:93:13: Unknown constant `Papers.arxiv_1608_05787.errataMatrixA.rank`
+error: Papers/arxiv_1608_05787/Errata.lean:97:24: Unknown constant `Papers.arxiv_1608_05787.errataMatrixA.mulVecLin`
+error: Papers/arxiv_1608_05787/Errata.lean:125:13: Unknown identifier `gaussBackSubAux`
+
+Note: It is not possible to treat `gaussBackSubAux` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: Papers/arxiv_1608_05787/Errata.lean:139:12: Unknown identifier `gaussBackSubAux`
+Some required targets logged failures:
+- Papers.arxiv_1608_05787.IntervalSemantics
+- Papers.arxiv_1608_05787.Errata
+error: build failed

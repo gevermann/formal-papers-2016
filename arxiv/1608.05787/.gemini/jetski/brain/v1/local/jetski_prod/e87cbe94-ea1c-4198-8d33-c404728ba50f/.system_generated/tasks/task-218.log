@@ -1,0 +1,41 @@
+✔ [8224/8294] Built Papers.arxiv_1608_05787.PlotkinPowerdomain (5.5s)
+✔ [8226/8294] Built Papers.arxiv_1608_05787.Language (3.9s)
+✔ [8228/8294] Built Papers.arxiv_1608_05787.Representations (6.9s)
+✔ [8230/8294] Built Papers.arxiv_1608_05787.SyntaxCoding (7.6s)
+✔ [8232/8294] Built Papers.arxiv_1608_05787.Pow2SentenceBridge (8.3s)
+✔ [8234/8294] Built Papers.arxiv_1608_05787.PrimitiveOps (12s)
+✔ [8236/8294] Built Papers.arxiv_1608_05787.PowerdomainComputability (10s)
+✔ [8238/8294] Built Papers.arxiv_1608_05787.WhileLimitComputability (7.0s)
+✔ [8240/8294] Built Papers.arxiv_1608_05787.StateTyping (13s)
+✔ [8242/8294] Built Papers.arxiv_1608_05787.DenotationalSemantics (10s)
+✔ [8244/8294] Built Papers.arxiv_1608_05787.SemanticsHelpers (6.0s)
+✔ [8246/8294] Built Papers.arxiv_1608_05787.SpecSyntax (7.4s)
+✔ [8248/8294] Built Papers.arxiv_1608_05787.SpecValBlocks (5.5s)
+✔ [8250/8294] Built Papers.arxiv_1608_05787.SpecCoding (10s)
+✔ [8252/8294] Built Papers.arxiv_1608_05787.CommandAbbrevs (13s)
+✔ [8254/8294] Built Papers.arxiv_1608_05787.SpecDecidability (5.5s)
+✔ [8256/8294] Built Papers.arxiv_1608_05787.DiophantineHalting (6.3s)
+✔ [8258/8294] Built Papers.arxiv_1608_05787.NatPairCmd (8.0s)
+✔ [8260/8294] Built Papers.arxiv_1608_05787.ModelCompleteness (6.6s)
+✖ [8262/8294] Building Papers.arxiv_1608_05787.SpecExpansions (6.3s)
+trace: .> LEAN_PATH=/paperlib/.lake/packages/Cli/.lake/build/lib/lean:/paperlib/.lake/packages/batteries/.lake/build/lib/lean:/paperlib/.lake/packages/Qq/.lake/build/lib/lean:/paperlib/.lake/packages/aesop/.lake/build/lib/lean:/paperlib/.lake/packages/proofwidgets/.lake/build/lib/lean:/paperlib/.lake/packages/importGraph/.lake/build/lib/lean:/paperlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/paperlib/.lake/packages/plausible/.lake/build/lib/lean:/paperlib/.lake/packages/mathlib/.lake/build/lib/lean:/paperlib/.lake/packages/TauCeti/.lake/build/lib/lean:/paperlib/.lake/packages/cslib/.lake/build/lib/lean:/paperlib/.lake/packages/cslib-frontier/.lake/build/lib/lean:/paperlib/.lake/build/lib/lean:/work/paper/.lake/build/lib/lean /opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /work/paper/Papers/arxiv_1608_05787/SpecExpansions.lean -o /work/paper/.lake/build/lib/lean/Papers/arxiv_1608_05787/SpecExpansions.olean -i /work/paper/.lake/build/lib/lean/Papers/arxiv_1608_05787/SpecExpansions.ilean -c /work/paper/.lake/build/ir/Papers/arxiv_1608_05787/SpecExpansions.c --setup /work/paper/.lake/build/ir/Papers/arxiv_1608_05787/SpecExpansions.setup.json --json
+error: Papers/arxiv_1608_05787/SpecExpansions.lean:402:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+✔ [8266/8294] Built Papers.arxiv_1608_05787.SpecTermTrans (25s)
+✔ [8268/8294] Built Papers.arxiv_1608_05787.RoundingAndTrisection (20s)
+✔ [8270/8294] Built Papers.arxiv_1608_05787.HoareSubst (5.9s)
+✔ [8272/8294] Built Papers.arxiv_1608_05787.PartrecCompiler (16s)
+✔ [8274/8294] Built Papers.arxiv_1608_05787.HoareLogic (6.6s)
+✔ [8276/8294] Built Papers.arxiv_1608_05787.ExamplePrograms (9.9s)
+✔ [8278/8294] Built Papers.arxiv_1608_05787.PartrecMulti (5.2s)
+✔ [8280/8294] Built Papers.arxiv_1608_05787.TupleCoordGen (7.5s)
+✔ [8282/8294] Built Papers.arxiv_1608_05787.Trisection (13s)
+✔ [8284/8294] Built Papers.arxiv_1608_05787.PivotProgram (13s)
+✔ [8286/8294] Built Papers.arxiv_1608_05787.ExpPrograms (17s)
+✔ [8288/8294] Built Papers.arxiv_1608_05787.BackwardCompleteness (13s)
+✔ [8290/8294] Built Papers.arxiv_1608_05787.GaussianElimination (26s)
+✔ [8292/8294] Built Papers.arxiv_1608_05787.ComputabilityAndCompleteness (3.1s)
+Some required targets logged failures:
+- Papers.arxiv_1608_05787.SpecExpansions
+error: build failed

@@ -121,7 +121,7 @@ method to the minimized surface regularization for image restoration"* (`arXiv:1
   `Papers.arxiv_1605_09113.fftSymbol` and `Papers.arxiv_1605_09113.fftPrimalStep`.
 -/
 
-@[expose] public section
+public section
 
 open scoped BigOperators InnerProductSpace Matrix
 
@@ -151,15 +151,15 @@ noncomputable def mkGradField {N : ℕ} (p₁ p₂ : ImageSpace N) : GradFieldSp
 
 /-- Definitional formula for `Papers.arxiv_1605_09113.mkGradField`. -/
 theorem mkGradField_def {N : ℕ} (p₁ p₂ : ImageSpace N) :
-    mkGradField p₁ p₂ = WithLp.toLp 2 fun q ↦ WithLp.toLp 2 ![p₁.ofLp q, p₂.ofLp q] := rfl
+    mkGradField p₁ p₂ = WithLp.toLp 2 fun q ↦ WithLp.toLp 2 ![p₁.ofLp q, p₂.ofLp q] := by rfl
 
 @[simp, grind =]
 theorem mkGradField_coord0 {N : ℕ} (p₁ p₂ : ImageSpace N) (q : Grid2D N) :
-    ((mkGradField p₁ p₂).ofLp q).ofLp 0 = p₁.ofLp q := rfl
+    ((mkGradField p₁ p₂).ofLp q).ofLp 0 = p₁.ofLp q := by rfl
 
 @[simp, grind =]
 theorem mkGradField_coord1 {N : ℕ} (p₁ p₂ : ImageSpace N) (q : Grid2D N) :
-    ((mkGradField p₁ p₂).ofLp q).ofLp 1 = p₂.ofLp q := rfl
+    ((mkGradField p₁ p₂).ofLp q).ofLp 1 = p₂.ofLp q := by rfl
 
 /-- First scalar component $p^1 \in X$ of $\mathbf{p} \in Y$. -/
 noncomputable def gradComp1 {N : ℕ} (p : GradFieldSpace N) : ImageSpace N :=
@@ -171,19 +171,19 @@ noncomputable def gradComp2 {N : ℕ} (p : GradFieldSpace N) : ImageSpace N :=
 
 /-- Definitional formula for `Papers.arxiv_1605_09113.gradComp1`. -/
 theorem gradComp1_def {N : ℕ} (p : GradFieldSpace N) :
-    gradComp1 p = WithLp.toLp 2 fun q ↦ (p.ofLp q).ofLp 0 := rfl
+    gradComp1 p = WithLp.toLp 2 fun q ↦ (p.ofLp q).ofLp 0 := by rfl
 
 /-- Definitional formula for `Papers.arxiv_1605_09113.gradComp2`. -/
 theorem gradComp2_def {N : ℕ} (p : GradFieldSpace N) :
-    gradComp2 p = WithLp.toLp 2 fun q ↦ (p.ofLp q).ofLp 1 := rfl
+    gradComp2 p = WithLp.toLp 2 fun q ↦ (p.ofLp q).ofLp 1 := by rfl
 
 @[simp, grind =]
 theorem gradComp1_apply {N : ℕ} (p : GradFieldSpace N) (q : Grid2D N) :
-    (gradComp1 p).ofLp q = (p.ofLp q).ofLp 0 := rfl
+    (gradComp1 p).ofLp q = (p.ofLp q).ofLp 0 := by rfl
 
 @[simp, grind =]
 theorem gradComp2_apply {N : ℕ} (p : GradFieldSpace N) (q : Grid2D N) :
-    (gradComp2 p).ofLp q = (p.ofLp q).ofLp 1 := rfl
+    (gradComp2 p).ofLp q = (p.ofLp q).ofLp 1 := by rfl
 
 /-- Inner product expansion on `ImageSpace N` matching $\langle v, w \rangle_X =
 \sum_{i,j} v_{i,j} w_{i,j}$. -/
@@ -232,11 +232,11 @@ def dualUnitBall (N : ℕ) : Set (GradFieldSpace N) :=
 
 /-- Definitional formula for `Papers.arxiv_1605_09113.dualUnitBall`. -/
 theorem dualUnitBall_def (N : ℕ) :
-    dualUnitBall N = {p : GradFieldSpace N | ∀ q : Grid2D N, ‖p.ofLp q‖ ≤ 1} := rfl
+    dualUnitBall N = {p : GradFieldSpace N | ∀ q : Grid2D N, ‖p.ofLp q‖ ≤ 1} := by rfl
 
-@[simp, grind =]
+@[grind =]
 theorem mem_dualUnitBall_iff {N : ℕ} {p : GradFieldSpace N} :
-    p ∈ dualUnitBall N ↔ ∀ q : Grid2D N, ‖p.ofLp q‖ ≤ 1 := Iff.rfl
+    p ∈ dualUnitBall N ↔ ∀ q : Grid2D N, ‖p.ofLp q‖ ≤ 1 := by rfl
 
 /-! ### 2. Periodic Forward and Backward Difference Operators $D^\pm_x, D^\pm_y$, $\nabla$, and
   $\mathrm{div}$ -/
@@ -247,7 +247,7 @@ def periodicNext {N : ℕ} (i : Fin N) : Fin N :=
 
 /-- Definitional formula for `Papers.arxiv_1605_09113.periodicNext`. -/
 theorem periodicNext_def {N : ℕ} (i : Fin N) :
-    periodicNext i = if h : i.val + 1 < N then ⟨i.val + 1, h⟩ else ⟨0, i.pos⟩ := rfl
+    periodicNext i = if h : i.val + 1 < N then ⟨i.val + 1, h⟩ else ⟨0, i.pos⟩ := by rfl
 
 @[simp, grind =]
 theorem periodicNext_val_of_lt {N : ℕ} {i : Fin N} (h : i.val + 1 < N) :
@@ -268,7 +268,7 @@ def periodicPrev {N : ℕ} (i : Fin N) : Fin N :=
 theorem periodicPrev_def {N : ℕ} (i : Fin N) :
     periodicPrev i =
       if 0 < i.val then ⟨i.val - 1, Nat.sub_lt_of_lt i.isLt⟩
-      else ⟨N - 1, Nat.sub_lt i.pos zero_lt_one⟩ := rfl
+      else ⟨N - 1, Nat.sub_lt i.pos zero_lt_one⟩ := by rfl
 
 @[simp, grind =]
 theorem periodicPrev_val_of_pos {N : ℕ} {i : Fin N} (h : 0 < i.val) :
@@ -320,11 +320,11 @@ def periodicNextEquiv (N : ℕ) : Equiv.Perm (Fin N) where
 
 @[simp, grind =]
 theorem periodicNextEquiv_apply {N : ℕ} (i : Fin N) :
-    periodicNextEquiv N i = periodicNext i := rfl
+    periodicNextEquiv N i = periodicNext i := by rfl
 
 @[simp, grind =]
 theorem periodicNextEquiv_symm_apply {N : ℕ} (i : Fin N) :
-    (periodicNextEquiv N).symm i = periodicPrev i := rfl
+    (periodicNextEquiv N).symm i = periodicPrev i := by rfl
 
 /-- Periodic forward difference $D^+_x$ in the first (`x`) coordinate:
 $(D^+_x u)_{i,j} = u_{i+1, j} - u_{i,j}$ (wrapping $i = N - 1$ to $0$). -/
@@ -360,35 +360,35 @@ noncomputable def bwdDiffY (N : ℕ) : ImageSpace N →L[ℝ] ImageSpace N :=
 
 /-- Definitional formula for `Papers.arxiv_1605_09113.fwdDiffX`. -/
 theorem fwdDiffX_def (N : ℕ) (u : ImageSpace N) :
-    fwdDiffX N u = WithLp.toLp 2 fun q ↦ u.ofLp (periodicNext q.1, q.2) - u.ofLp q := rfl
+    fwdDiffX N u = WithLp.toLp 2 fun q ↦ u.ofLp (periodicNext q.1, q.2) - u.ofLp q := by rfl
 
 /-- Definitional formula for `Papers.arxiv_1605_09113.fwdDiffY`. -/
 theorem fwdDiffY_def (N : ℕ) (u : ImageSpace N) :
-    fwdDiffY N u = WithLp.toLp 2 fun q ↦ u.ofLp (q.1, periodicNext q.2) - u.ofLp q := rfl
+    fwdDiffY N u = WithLp.toLp 2 fun q ↦ u.ofLp (q.1, periodicNext q.2) - u.ofLp q := by rfl
 
 /-- Definitional formula for `Papers.arxiv_1605_09113.bwdDiffX`. -/
 theorem bwdDiffX_def (N : ℕ) (v : ImageSpace N) :
-    bwdDiffX N v = WithLp.toLp 2 fun q ↦ v.ofLp q - v.ofLp (periodicPrev q.1, q.2) := rfl
+    bwdDiffX N v = WithLp.toLp 2 fun q ↦ v.ofLp q - v.ofLp (periodicPrev q.1, q.2) := by rfl
 
 /-- Definitional formula for `Papers.arxiv_1605_09113.bwdDiffY`. -/
 theorem bwdDiffY_def (N : ℕ) (v : ImageSpace N) :
-    bwdDiffY N v = WithLp.toLp 2 fun q ↦ v.ofLp q - v.ofLp (q.1, periodicPrev q.2) := rfl
+    bwdDiffY N v = WithLp.toLp 2 fun q ↦ v.ofLp q - v.ofLp (q.1, periodicPrev q.2) := by rfl
 
 @[simp, grind =]
 theorem fwdDiffX_apply {N : ℕ} (u : ImageSpace N) (q : Grid2D N) :
-    (fwdDiffX N u).ofLp q = u.ofLp (periodicNext q.1, q.2) - u.ofLp q := rfl
+    (fwdDiffX N u).ofLp q = u.ofLp (periodicNext q.1, q.2) - u.ofLp q := by rfl
 
 @[simp, grind =]
 theorem fwdDiffY_apply {N : ℕ} (u : ImageSpace N) (q : Grid2D N) :
-    (fwdDiffY N u).ofLp q = u.ofLp (q.1, periodicNext q.2) - u.ofLp q := rfl
+    (fwdDiffY N u).ofLp q = u.ofLp (q.1, periodicNext q.2) - u.ofLp q := by rfl
 
 @[simp, grind =]
 theorem bwdDiffX_apply {N : ℕ} (v : ImageSpace N) (q : Grid2D N) :
-    (bwdDiffX N v).ofLp q = v.ofLp q - v.ofLp (periodicPrev q.1, q.2) := rfl
+    (bwdDiffX N v).ofLp q = v.ofLp q - v.ofLp (periodicPrev q.1, q.2) := by rfl
 
 @[simp, grind =]
 theorem bwdDiffY_apply {N : ℕ} (v : ImageSpace N) (q : Grid2D N) :
-    (bwdDiffY N v).ofLp q = v.ofLp q - v.ofLp (q.1, periodicPrev q.2) := rfl
+    (bwdDiffY N v).ofLp q = v.ofLp q - v.ofLp (q.1, periodicPrev q.2) := by rfl
 
 /-- Exact piecewise wrap-around formula for `fwdDiffX` on `Fin N`. -/
 theorem fwdDiffX_piecewise {N : ℕ} (u : ImageSpace N) (i j : Fin N) :
@@ -436,15 +436,15 @@ noncomputable def discreteGrad (N : ℕ) : ImageSpace N →L[ℝ] GradFieldSpace
 
 /-- Definitional formula for `Papers.arxiv_1605_09113.discreteGrad`. -/
 theorem discreteGrad_def (N : ℕ) (u : ImageSpace N) :
-    discreteGrad N u = mkGradField (fwdDiffX N u) (fwdDiffY N u) := rfl
+    discreteGrad N u = mkGradField (fwdDiffX N u) (fwdDiffY N u) := by rfl
 
 @[simp, grind =]
 theorem discreteGrad_coord0 {N : ℕ} (u : ImageSpace N) (q : Grid2D N) :
-    ((discreteGrad N u).ofLp q).ofLp 0 = (fwdDiffX N u).ofLp q := rfl
+    ((discreteGrad N u).ofLp q).ofLp 0 = (fwdDiffX N u).ofLp q := by rfl
 
 @[simp, grind =]
 theorem discreteGrad_coord1 {N : ℕ} (u : ImageSpace N) (q : Grid2D N) :
-    ((discreteGrad N u).ofLp q).ofLp 1 = (fwdDiffY N u).ofLp q := rfl
+    ((discreteGrad N u).ofLp q).ofLp 1 = (fwdDiffY N u).ofLp q := by rfl
 
 /-- Pixelwise squared gradient norm $|\nabla u|_{i,j}^2 = (D^+_x u)_{i,j}^2 + (D^+_y u)_{i,j}^2$. -/
 theorem norm_sq_discreteGrad_pixel {N : ℕ} (u : ImageSpace N) (q : Grid2D N) :
@@ -468,13 +468,13 @@ noncomputable def discreteDiv (N : ℕ) : GradFieldSpace N →L[ℝ] ImageSpace 
 
 /-- Definitional formula for `Papers.arxiv_1605_09113.discreteDiv`. -/
 theorem discreteDiv_def (N : ℕ) (p : GradFieldSpace N) :
-    discreteDiv N p = bwdDiffX N (gradComp1 p) + bwdDiffY N (gradComp2 p) := rfl
+    discreteDiv N p = bwdDiffX N (gradComp1 p) + bwdDiffY N (gradComp2 p) := by rfl
 
 @[simp, grind =]
 theorem discreteDiv_apply {N : ℕ} (p : GradFieldSpace N) (q : Grid2D N) :
     (discreteDiv N p).ofLp q =
       ((p.ofLp q).ofLp 0 - (p.ofLp (periodicPrev q.1, q.2)).ofLp 0) +
-        ((p.ofLp q).ofLp 1 - (p.ofLp (q.1, periodicPrev q.2)).ofLp 1) := rfl
+        ((p.ofLp q).ofLp 1 - (p.ofLp (q.1, periodicPrev q.2)).ofLp 1) := by rfl
 
 /-! ### 3. Discrete Integration by Parts and Hilbert Adjointness -/
 
@@ -630,11 +630,11 @@ noncomputable def checkerboardImage (N : ℕ) : ImageSpace N :=
 
 /-- Definitional formula for `Papers.arxiv_1605_09113.checkerboardImage`. -/
 theorem checkerboardImage_def (N : ℕ) :
-    checkerboardImage N = WithLp.toLp 2 fun q ↦ (-1 : ℝ) ^ (q.1.val + q.2.val) := rfl
+    checkerboardImage N = WithLp.toLp 2 fun q ↦ (-1 : ℝ) ^ (q.1.val + q.2.val) := by rfl
 
 @[simp, grind =]
 theorem checkerboardImage_apply {N : ℕ} (q : Grid2D N) :
-    (checkerboardImage N).ofLp q = (-1 : ℝ) ^ (q.1.val + q.2.val) := rfl
+    (checkerboardImage N).ofLp q = (-1 : ℝ) ^ (q.1.val + q.2.val) := by rfl
 
 /-- On any nontrivial even grid $N = 2 m$ ($m \ge 1$), the checkerboard image attains
 $\|\nabla u\|_Y^2 = 8 \|u\|_X^2 > 0$, proving that $\|\nabla\|_{X \to Y} = \sqrt{8} = 2\sqrt{2}$ is
@@ -716,11 +716,11 @@ noncomputable def bccbBlurCLM {N : ℕ} (k : Grid2D N → ℝ) : ImageSpace N �
 
 /-- Definitional formula for `Papers.arxiv_1605_09113.bccbBlurCLM`. -/
 theorem bccbBlurCLM_def {N : ℕ} (k : Grid2D N → ℝ) (u : ImageSpace N) :
-    bccbBlurCLM k u = WithLp.toLp 2 (Matrix.bccb2D k *ᵥ u.ofLp) := rfl
+    bccbBlurCLM k u = WithLp.toLp 2 (Matrix.bccb2D k *ᵥ u.ofLp) := by rfl
 
 @[simp, grind =]
 theorem bccbBlurCLM_apply {N : ℕ} (k : Grid2D N → ℝ) (u : ImageSpace N) (q : Grid2D N) :
-    (bccbBlurCLM k u).ofLp q = (Matrix.bccb2D k *ᵥ u.ofLp) q := rfl
+    (bccbBlurCLM k u).ofLp q = (Matrix.bccb2D k *ᵥ u.ofLp) q := by rfl
 
 /-- Hilbert adjoint of `bccbBlurCLM k`: $(K_k)^* = K_{\mathrm{reflect2D}\,k}$ (convolution with the
 reflected kernel $k(-i, -j)$, corresponding to the matrix transpose $K^\top$). -/
@@ -747,11 +747,11 @@ noncomputable def imageDFT {N : ℕ} (v : ImageSpace N) : Grid2D N → ℂ :=
 
 /-- Definitional formula for `Papers.arxiv_1605_09113.imageDFT`. -/
 theorem imageDFT_def {N : ℕ} (v : ImageSpace N) :
-    imageDFT v = Matrix.unitaryDFT2D N N *ᵥ (fun q ↦ (v.ofLp q : ℂ)) := rfl
+    imageDFT v = Matrix.unitaryDFT2D N N *ᵥ (fun q ↦ (v.ofLp q : ℂ)) := by rfl
 
 @[simp, grind =]
 theorem imageDFT_apply {N : ℕ} (v : ImageSpace N) (ξ : Grid2D N) :
-    imageDFT v ξ = (Matrix.unitaryDFT2D N N *ᵥ (fun q ↦ (v.ofLp q : ℂ))) ξ := rfl
+    imageDFT v ξ = (Matrix.unitaryDFT2D N N *ᵥ (fun q ↦ (v.ofLp q : ℂ))) ξ := by rfl
 
 /-- Inverse 2D unitary DFT back to a real discrete image (taking the real part
 $\mathrm{Re}(F_{N, N}^{\mathrm{H}} \widehat{w})$). -/
@@ -760,11 +760,11 @@ noncomputable def imageIDFT {N : ℕ} (w : Grid2D N → ℂ) : ImageSpace N :=
 
 /-- Definitional formula for `Papers.arxiv_1605_09113.imageIDFT`. -/
 theorem imageIDFT_def {N : ℕ} (w : Grid2D N → ℂ) :
-    imageIDFT w = WithLp.toLp 2 fun q ↦ (((Matrix.unitaryDFT2D N N)ᴴ *ᵥ w) q).re := rfl
+    imageIDFT w = WithLp.toLp 2 fun q ↦ (((Matrix.unitaryDFT2D N N)ᴴ *ᵥ w) q).re := by rfl
 
 @[simp, grind =]
 theorem imageIDFT_apply {N : ℕ} (w : Grid2D N → ℂ) (q : Grid2D N) :
-    (imageIDFT w).ofLp q = (((Matrix.unitaryDFT2D N N)ᴴ *ᵥ w) q).re := rfl
+    (imageIDFT w).ofLp q = (((Matrix.unitaryDFT2D N N)ᴴ *ᵥ w) q).re := by rfl
 
 /-- Exact inversion `imageIDFT (imageDFT v) = v` for every real image $v \in X$. -/
 @[simp]
@@ -782,7 +782,7 @@ noncomputable def fftSymbol {N : ℕ} (k : Grid2D N → ℝ) (ξ : Grid2D N) : �
 /-- Definitional formula for `Papers.arxiv_1605_09113.fftSymbol`. -/
 theorem fftSymbol_def {N : ℕ} (k : Grid2D N → ℝ) (ξ : Grid2D N) :
     fftSymbol k ξ = Real.sqrt ((N * N : ℕ) : ℝ) •
-      (Matrix.unitaryDFT2D N N *ᵥ (fun q ↦ (k q : ℂ))) ξ := rfl
+      (Matrix.unitaryDFT2D N N *ᵥ (fun q ↦ (k q : ℂ))) ξ := by rfl
 
 /-- Fourier multiplier identity for `bccbBlurCLM k`:
 $\mathcal{F}(K_k u)(\xi) = \widehat{k}(\xi)\,\mathcal{F}(u)(\xi)$. -/
@@ -829,7 +829,7 @@ noncomputable def fftPrimalDenom {N : ℕ} (lam τ : ℝ) (k : Grid2D N → ℝ)
 
 /-- Definitional formula for `Papers.arxiv_1605_09113.fftPrimalDenom`. -/
 theorem fftPrimalDenom_def {N : ℕ} (lam τ : ℝ) (k : Grid2D N → ℝ) (ξ : Grid2D N) :
-    fftPrimalDenom lam τ k ξ = 1 + lam * τ * ‖fftSymbol k ξ‖ ^ 2 := rfl
+    fftPrimalDenom lam τ k ξ = 1 + lam * τ * ‖fftSymbol k ξ‖ ^ 2 := by rfl
 
 /-- For $\lambda \ge 0$ and $\tau \ge 0$, the Fourier denominator
 $1 + \lambda \tau |\widehat{k}(\xi)|^2 \ge 1 > 0$ never vanishes at any frequency $\xi$. -/
@@ -857,7 +857,7 @@ theorem fftPrimalStep_def {N : ℕ} (lam τ : ℝ) (k : Grid2D N → ℝ) (f u :
     fftPrimalStep lam τ k f u p =
       imageIDFT fun ξ ↦
         imageDFT (u + (lam * τ) • (bccbBlurCLM k).adjoint f + τ • discreteDiv N p) ξ /
-          (fftPrimalDenom lam τ k ξ : ℂ) := rfl
+          (fftPrimalDenom lam τ k ξ : ℂ) := by rfl
 
 private lemma imageDFT_add {N : ℕ} (u v : ImageSpace N) :
     imageDFT (u + v) = imageDFT u + imageDFT v := by

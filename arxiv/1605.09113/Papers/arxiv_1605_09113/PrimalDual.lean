@@ -41,7 +41,8 @@ for image restoration"* (`arXiv:1605.09113v1`,
      (`Papers.arxiv_1605_09113.proximalOp_discreteSmoothedTVDual`), recovering `(9)` at
      $\alpha = 0, \mathbf{p} = \mathbf{0}$
      (`Papers.arxiv_1605_09113.proximalOp_discreteSmoothedTVDual_zero_alpha_eq_paperDualStep`).
-3. **Global convergence of the Chambolle–Pock primal–dual restoration scheme (repaired `(10)`)**:
+3. **Global convergence of the Chambolle–Pock primal–dual restoration scheme (Theorem 2.1,
+   TeX label `th21`, and repaired Equation `(10)`, TeX label `26`)**:
    - Unconditional convergence (`Papers.arxiv_1605_09113.tendsto_repairedPrimalDual_saddle_and_min`)
      of `Papers.arxiv_1605_09113.repairedPrimalDualIter` for every $N \ge 1$, $\alpha \ge 0$,
      $\lambda > 0$, $\tau, \sigma > 0$ with $\tau \sigma < 1/8$, kernel $k$, image $f$, and
@@ -53,7 +54,7 @@ for image restoration"* (`arXiv:1605.09113v1`,
      (`Papers.arxiv_1605_09113.literal_eq22_norm_ne_saddle_sup_counterexample`), boundary
      subgradients of $\chi_{\mathcal{K}}$
      (`Papers.arxiv_1605_09113.subdifferential_charIndicator_dualUnitBall_nonzero_witness`), and
-     period-2 boundary oscillation / fixed-zero stalling in `(10)`
+     period-2 boundary oscillation / fixed-zero stalling in `(10)` (TeX label `26`)
      (`Papers.arxiv_1605_09113.literal_eq26_oscillation_counterexample`,
      `Papers.arxiv_1605_09113.literal_zero_dual_bar_not_minimizer_counterexample`).
 
@@ -88,7 +89,8 @@ for image restoration"* (`arXiv:1605.09113v1`,
   `Papers.arxiv_1605_09113.paperDualStep`,
   `Papers.arxiv_1605_09113.proximalOp_discreteSmoothedTVDual_zero_alpha_eq_paperDualStep`,
   `Papers.arxiv_1605_09113.subdifferential_charIndicator_dualUnitBall_nonzero_witness`.
-* Theorem 2.1 / Equation `(10)` and Section 4 global minimizer uniqueness (lines 360–374, 517):
+* Theorem 2.1 (TeX label `th21`) / Equation `(10)` (TeX label `26`) and Section 4 global minimizer
+  uniqueness (lines 360–374, 517):
   `Papers.arxiv_1605_09113.tendsto_repairedPrimalDual_saddle_and_min`,
   `Papers.arxiv_1605_09113.unique_minimizer_of_injective_blur`,
   `Papers.arxiv_1605_09113.repairedPrimalDual_nonvacuity_witness`,
@@ -108,7 +110,7 @@ yields unconditional convergence
 `README.md#formalization-notes` for details.
 -/
 
-@[expose] public section
+public section
 
 open Filter Optimization Set Topology VariationalAnalysis
 open scoped BigOperators InnerProductSpace NNReal
@@ -135,25 +137,27 @@ theorem nonempty_zeroSet_discreteKKT {N : ℕ} {α lam : ℝ} (hα : 0 ≤ α) (
   have hG_conv := convex_epigraph_discreteSmoothedTV_ereal (N := N) hα
   have hFG_prop : IsProperPotential (fun u ↦ F u + G (L u)) :=
     ⟨fun u ↦ by
-        change (discreteDataFidelity lam k f u : EReal) + (discreteSmoothedTV α (L u) : EReal) ≠ ⊥
-        rw [← EReal.coe_add]; exact EReal.coe_ne_bot _,
+        dsimp only [F, G]
+        rw [discreteDataFidelityEReal_def, ← EReal.coe_add]
+        exact EReal.coe_ne_bot _,
       0, by
-        change (discreteDataFidelity lam k f 0 : EReal) + (discreteSmoothedTV α (L 0) : EReal) ≠ ⊤
-        rw [← EReal.coe_add]; exact EReal.coe_ne_top _⟩
+        dsimp only [F, G]
+        rw [discreteDataFidelityEReal_def, ← EReal.coe_add]
+        exact EReal.coe_ne_top _⟩
   have hmin_ereal : IsMinOn (fun u ↦ F u + G (L u)) Set.univ uStar := by
     rw [isMinOn_univ_iff] at hmin ⊢
     intro u
-    change (discreteDataFidelity lam k f uStar : EReal) +
-        (discreteSmoothedTV α (L uStar) : EReal) ≤
-      (discreteDataFidelity lam k f u : EReal) + (discreteSmoothedTV α (L u) : EReal)
-    rw [← EReal.coe_add, ← EReal.coe_add, EReal.coe_le_coe_iff]
-    exact hmin u
+    dsimp only [F, G]
+    rw [discreteDataFidelityEReal_def, discreteDataFidelityEReal_def, ← EReal.coe_add,
+      ← EReal.coe_add, EReal.coe_le_coe_iff]
+    simpa [discreteRestorationEnergy_def] using hmin u
   have h0_sub : (0 : ImageSpace N) ∈
       TauCeti.subdifferential (innerₗ (ImageSpace N)) (fun u ↦ F u + G (L u)) uStar :=
     (zero_mem_subdifferential_iff_isMinOn (innerₗ (ImageSpace N)) hFG_prop).mpr hmin_ereal
   have hqual : ∃ x₀ : ImageSpace N, F x₀ ≠ ⊤ ∧ G (L x₀) ≠ ⊤ ∧
       ∃ M : ℝ, ∀ᶠ w in 𝓝 (L x₀), G w ≤ M := by
-    refine ⟨0, EReal.coe_ne_top _, EReal.coe_ne_top _, discreteSmoothedTV α (L 0) + 1, ?_⟩
+    refine ⟨0, by dsimp only [F]; rw [discreteDataFidelityEReal_def]; exact EReal.coe_ne_top _,
+      EReal.coe_ne_top _, discreteSmoothedTV α (L 0) + 1, ?_⟩
     have hopen : IsOpen {w : GradFieldSpace N | discreteSmoothedTV α w <
         discreteSmoothedTV α (L 0) + 1} :=
       isOpen_lt (continuous_discreteSmoothedTV α) continuous_const
@@ -201,7 +205,7 @@ theorem exists_saddlePoint_and_minimax_interchange {N : ℕ} {α lam : ℝ} (hα
   set uStar := zStar.ofLp.1
   set pStar := zStar.ofLp.2
   have hsaddle := isDiscreteSaddlePoint_of_mem_zeroSet_kkt α lam k f hzStar
-  obtain ⟨hpStar_mem, hDual, hPrimal⟩ := hsaddle
+  obtain ⟨hpStar_mem, hDual, hPrimal⟩ := isDiscreteSaddlePoint_iff.mp hsaddle
   have hconj_eq : discreteSmoothedTVDual (N := N) α =
       TauCeti.fenchelConjugate (innerₗ (GradFieldSpace N))
         (fun w ↦ (discreteSmoothedTV α w : EReal)) :=
@@ -219,11 +223,9 @@ theorem exists_saddlePoint_and_minimax_interchange {N : ℕ} {α lam : ℝ} (hα
     rw [isMinOn_univ_iff] at hmin_ereal ⊢
     intro u
     have hu := hmin_ereal u
-    change (discreteDataFidelity lam k f uStar : EReal) +
-        (discreteSmoothedTV α (discreteGrad N uStar) : EReal) ≤
-      (discreteDataFidelity lam k f u : EReal) +
-        (discreteSmoothedTV α (discreteGrad N u) : EReal) at hu
-    rwa [← EReal.coe_add, ← EReal.coe_add, EReal.coe_le_coe_iff] at hu
+    rw [discreteDataFidelityEReal_def, discreteDataFidelityEReal_def, ← EReal.coe_add,
+      ← EReal.coe_add, EReal.coe_le_coe_iff] at hu
+    simpa [uStar, discreteRestorationEnergy_def] using hu
   obtain ⟨⟨pMax, hpMax_mem, hpMax_eq, _⟩, _⟩ :=
     discreteRestorationEnergy_eq_sSup_saddle hα lam k f uStar
   have hval_eq : discreteSaddleLagrangian α lam k f uStar pStar =
@@ -248,7 +250,8 @@ theorem exists_saddlePoint_and_minimax_interchange {N : ℕ} {α lam : ℝ} (hα
       exact EReal.coe_le_coe_iff.mpr (hDual p hp)
     · refine le_iSup₂_of_le pStar hpStar_mem (le_iInf fun u ↦ ?_)
       exact EReal.coe_le_coe_iff.mpr (hPrimal u)
-  exact ⟨uStar, pStar, ⟨hpStar_mem, hDual, hPrimal⟩, hmin, hval_eq, hinfsup, hsupinf⟩
+  exact ⟨uStar, pStar, isDiscreteSaddlePoint_iff.mpr ⟨hpStar_mem, hDual, hPrimal⟩,
+    hmin, hval_eq, hinfsup, hsupinf⟩
 
 /-- **Uniqueness of the global minimizer under injective blur**: when `0 ≤ α`, `0 < lam`, and
 `bccbBlurCLM k` is injective (e.g. denoising $K = I$ or invertible periodic blur), any two global
@@ -349,12 +352,12 @@ noncomputable def pixelwiseDualProx {N : ℕ} (α σ : ℝ) (w : GradFieldSpace 
 /-- Definitional formula for `Papers.arxiv_1605_09113.pixelwiseDualProx`. -/
 theorem pixelwiseDualProx_def {N : ℕ} (α σ : ℝ) (w : GradFieldSpace N) :
     pixelwiseDualProx α σ w =
-      WithLp.toLp 2 fun q ↦ proximalOp (smoothedNormDual α) (Real.toNNReal σ) (w.ofLp q) := rfl
+      WithLp.toLp 2 fun q ↦ proximalOp (smoothedNormDual α) (Real.toNNReal σ) (w.ofLp q) := by rfl
 
 @[simp, grind =]
 theorem pixelwiseDualProx_apply {N : ℕ} (α σ : ℝ) (w : GradFieldSpace N) (q : Grid2D N) :
     (pixelwiseDualProx α σ w).ofLp q =
-      proximalOp (smoothedNormDual α) (Real.toNNReal σ) (w.ofLp q) := rfl
+      proximalOp (smoothedNormDual α) (Real.toNNReal σ) (w.ofLp q) := by rfl
 
 /-- **Separability of the dual proximal operator**: for `0 ≤ α` and `0 < σ`, the Hilbert proximal
 operator of `discreteSmoothedTVDual α` on `GradFieldSpace N` equals `pixelwiseDualProx α σ`. -/
@@ -373,7 +376,7 @@ theorem proximalOp_discreteSmoothedTVDual {N : ℕ} {α σ : ℝ} (hα : 0 ≤ �
     smul_sub_proximalOp_mem_subdifferential (isProperPotential_smoothedNormDual α)
       (convex_epigraph_smoothedNormDual hα) (lowerSemicontinuous_smoothedNormDual hα) hσ_pos
       (w.ofLp q)
-  have hp_mem : p ∈ dualUnitBall N := fun q ↦ by
+  have hp_mem : p ∈ dualUnitBall N := mem_dualUnitBall_iff.mpr fun q ↦ by
     by_contra hgt
     exact TauCeti.ne_top_of_mem_subdifferential _ (hp_sub q)
       (smoothedNormDual_of_one_lt_norm (lt_of_not_ge hgt))
@@ -391,7 +394,8 @@ theorem proximalOp_discreteSmoothedTVDual {N : ℕ} {α σ : ℝ} (hα : 0 ≤ �
     have hq_mem := hp_sub q
     rw [TauCeti.mem_subdifferential_iff] at hq_mem
     have hq := hq_mem.2.2 (z.ofLp q)
-    rw [smoothedNormDual_of_norm_le (hp_mem q), smoothedNormDual_of_norm_le (hz q),
+    rw [smoothedNormDual_of_norm_le (mem_dualUnitBall_iff.mp hp_mem q),
+      smoothedNormDual_of_norm_le (mem_dualUnitBall_iff.mp hz q),
       innerₗ_apply_apply, ← EReal.coe_neg, ← EReal.coe_neg, ← EReal.coe_add,
       EReal.coe_le_coe_iff] at hq
     exact hq
@@ -416,7 +420,7 @@ theorem paperDualStep_def {N : ℕ} (α σ : ℝ) (u : ImageSpace N) (p : GradFi
       WithLp.toLp 2 fun q ↦
         let step := p.ofLp q + σ • (Real.sqrt (1 - ‖p.ofLp q‖ ^ 2) • (discreteGrad N u).ofLp q -
           Real.sqrt α • p.ofLp q)
-        (max 1 ‖step‖)⁻¹ • step := rfl
+        (max 1 ‖step‖)⁻¹ • step := by rfl
 
 /-- **Specialization at $\alpha = 0$ (ROF limit)**: when $\alpha = 0$ and $\sigma > 0$,
 `proximalOp (discreteSmoothedTVDual 0) σ (p + σ • discreteGrad N u)` is pixelwise Euclidean
@@ -444,7 +448,8 @@ theorem proximalOp_discreteSmoothedTVDual_zero_alpha_eq_paperDualStep {N : ℕ} 
 
 /-! ### 3. Repaired Theorem 2.1 `(10)`: Global Convergence of the Primal–Dual Algorithm -/
 
-/-- Repaired primal–dual update step using the exact dual proximal map `pixelwiseDualProx α σ`:
+/-- Repaired primal–dual update step for Equation `(10)` (TeX label `26`) of Theorem 2.1
+(TeX label `th21`), using the exact dual proximal map `pixelwiseDualProx α σ`:
 1. $u^{k+1} = \mathrm{fftPrimalStep}(\lambda, \tau, k, f, u^k, \mathbf{p}^k)$,
 2. $\bar{u}^k = 2 u^{k+1} - u^k$,
 3. $\mathbf{p}^{k+1} = \mathrm{pixelwiseDualProx}(\alpha, \sigma)
@@ -464,7 +469,7 @@ theorem repairedPrimalDualStep_def {N : ℕ} (α lam τ σ : ℝ) (k : Grid2D N 
       let uNext := fftPrimalStep lam τ k f z.ofLp.1 z.ofLp.2
       let uBar := (2 : ℝ) • uNext - z.ofLp.1
       let pNext := pixelwiseDualProx α σ (z.ofLp.2 + σ • discreteGrad N uBar)
-      WithLp.toLp 2 (uNext, pNext) := rfl
+      WithLp.toLp 2 (uNext, pNext) := by rfl
 
 /-- Repaired primal–dual iterate sequence starting from any initial pair `(u₀, p₀)` (in particular
 `u₀ = f, p₀ = 0`). -/
@@ -477,12 +482,12 @@ noncomputable def repairedPrimalDualIter {N : ℕ} (α lam τ σ : ℝ) (k : Gri
 theorem repairedPrimalDualIter_def {N : ℕ} (α lam τ σ : ℝ) (k : Grid2D N → ℝ)
     (f u₀ : ImageSpace N) (p₀ : GradFieldSpace N) (n : ℕ) :
     repairedPrimalDualIter α lam τ σ k f u₀ p₀ n =
-      (repairedPrimalDualStep α lam τ σ k f)^[n] (WithLp.toLp 2 (u₀, p₀)) := rfl
+      (repairedPrimalDualStep α lam τ σ k f)^[n] (WithLp.toLp 2 (u₀, p₀)) := by rfl
 
 @[simp, grind =]
 theorem repairedPrimalDualIter_zero {N : ℕ} (α lam τ σ : ℝ) (k : Grid2D N → ℝ)
     (f u₀ : ImageSpace N) (p₀ : GradFieldSpace N) :
-    repairedPrimalDualIter α lam τ σ k f u₀ p₀ 0 = WithLp.toLp 2 (u₀, p₀) := rfl
+    repairedPrimalDualIter α lam τ σ k f u₀ p₀ 0 = WithLp.toLp 2 (u₀, p₀) := by rfl
 
 @[simp, grind =]
 theorem repairedPrimalDualIter_succ {N : ℕ} (α lam τ σ : ℝ) (k : Grid2D N → ℝ)
@@ -503,7 +508,8 @@ theorem repairedPrimalDualStep_eq_chambollePockStep {N : ℕ} [NeZero N] {α lam
   dsimp only
   rw [h1, chambollePockDualStep_def, proximalOp_discreteSmoothedTVDual hα hσ]
 
-/-- **Global convergence of the repaired primal–dual iteration**: for any grid size $N \ge 1$
+/-- **Global convergence of the repaired primal–dual iteration (Theorem 2.1, TeX label `th21`,
+and Equation `(10)`, TeX label `26`)**: for any grid size $N \ge 1$
 (`[NeZero N]`), smoothing parameter `0 ≤ α` (covering both $\alpha > 0$ minimized-surface
 regularization and $\alpha = 0$ ROF total variation), fidelity weight `0 < lam`, step sizes
 `0 < τ`, `0 < σ` satisfying `τ * σ < 1 / 8`, periodic blur kernel $k$, degraded image $f$, and
@@ -554,21 +560,19 @@ theorem tendsto_repairedPrimalDual_saddle_and_min {N : ℕ} [NeZero N] {α lam �
     rw [isMinOn_univ_iff] at hMin_ereal ⊢
     intro u
     have hu := hMin_ereal u
-    change (discreteDataFidelity lam k f zStar.ofLp.1 : EReal) +
-        (discreteSmoothedTV α (discreteGrad N zStar.ofLp.1) : EReal) ≤
-      (discreteDataFidelity lam k f u : EReal) +
-        (discreteSmoothedTV α (discreteGrad N u) : EReal) at hu
-    rwa [← EReal.coe_add, ← EReal.coe_add, EReal.coe_le_coe_iff] at hu
+    rw [discreteDataFidelityEReal_def, discreteDataFidelityEReal_def, ← EReal.coe_add,
+      ← EReal.coe_add, EReal.coe_le_coe_iff] at hu
+    simpa [discreteRestorationEnergy_def] using hu
   have hz_eta : WithLp.toLp 2 (zStar.ofLp.1, zStar.ofLp.2) = zStar := rfl
   exact ⟨zStar.ofLp.1, zStar.ofLp.2, hz_eta.symm ▸ hlim, hsaddle, hMin⟩
 
 /-! ### 4. Intended-Domain Non-Vacuity Witness and Compiled-Source Counterexamples -/
 
 private lemma periodicNext_fin2_zero : periodicNext (0 : Fin 2) = 1 := by
-  decide
+  rw [periodicNext_def]; decide
 
 private lemma periodicNext_fin2_one : periodicNext (1 : Fin 2) = 0 := by
-  decide
+  rw [periodicNext_def]; decide
 
 /-- **Intended-domain non-vacuity witness on a $2 \times 2$ periodic grid (`N = 2`)**: for the
 nontrivial periodic blur kernel $k = (\frac{3}{5}, \frac{1}{5}, \frac{1}{5}, 0)$ (not a multiple of
@@ -672,7 +676,7 @@ theorem literal_eq22_norm_ne_saddle_sup_counterexample :
     rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]
     simp only [v₀, Matrix.cons_val_zero, Matrix.cons_val_one, Real.norm_eq_abs, sq_abs, neg_sq,
       inv_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]; norm_num
-  have hp₀_mem : p₀ ∈ dualUnitBall 2 := fun q ↦ by
+  have hp₀_mem : p₀ ∈ dualUnitBall 2 := mem_dualUnitBall_iff.mpr fun q ↦ by
     by_cases hq : q = (0, 0)
     · subst hq
       have hsq : ‖p₀.ofLp (0, 0)‖ ^ 2 ≤ 1 ^ 2 := by simp [p₀, hv₀_sq]
@@ -741,8 +745,7 @@ theorem subdifferential_charIndicator_dualUnitBall_nonzero_witness :
   have he₀_norm : ‖e₀‖ = 1 := by
     rw [EuclideanSpace.norm_eq, Fin.sum_univ_two]
     norm_num [e₀]
-  have hp_mem : p ∈ dualUnitBall 2 := by
-    intro q
+  have hp_mem : p ∈ dualUnitBall 2 := mem_dualUnitBall_iff.mpr fun q ↦ by
     by_cases hq : q = (0, 0)
     · simp [p, hq, he₀_norm]
     · simp [p, hq]
@@ -763,7 +766,7 @@ theorem subdifferential_charIndicator_dualUnitBall_nonzero_witness :
   rw [hv00, hv01, hv10, hv11, PiLp.sub_apply, hp00]
   simp only [PiLp.zero_apply, mul_zero, add_zero, PiLp.sub_apply, e₀, Matrix.cons_val_zero,
     Matrix.cons_val_one, mul_one]
-  have hz00 := hz (0, 0)
+  have hz00 := mem_dualUnitBall_iff.mp hz (0, 0)
   have hsq : ((z.ofLp (0, 0)).ofLp 0) ^ 2 ≤ 1 ^ 2 := by
     have h1 : ‖z.ofLp (0, 0)‖ ^ 2 ≤ 1 := by nlinarith [norm_nonneg (z.ofLp (0, 0))]
     rw [norm_sq_pixelGrad] at h1
@@ -771,8 +774,9 @@ theorem subdifferential_charIndicator_dualUnitBall_nonzero_witness :
   have habs := abs_le_of_sq_le_sq' hsq zero_le_one
   linarith
 
-/-- Literal primal–dual step combining `fftPrimalStep`, primal over-relaxation, and the
-projected-gradient dual formula `paperDualStep`:
+/-- Literal primal–dual step for Equation `(10)` (TeX label `26`) of Theorem 2.1 (TeX label `th21`),
+combining `fftPrimalStep`, primal over-relaxation, and the projected-gradient dual formula
+`paperDualStep`:
 1. $u^{k+1} = \mathrm{fftPrimalStep}(\lambda, \tau, k, f, u^k, \mathbf{p}^k)$,
 2. $\bar{u}^k = 2 u^{k+1} - u^k$,
 3. $\mathbf{p}^{k+1} = \mathrm{paperDualStep}(\alpha, \sigma, \bar{u}^k, \mathbf{p}^k)$. -/
@@ -791,7 +795,7 @@ theorem literalEq26Step_def {N : ℕ} (α lam τ σ : ℝ) (k : Grid2D N → ℝ
       let uNext := fftPrimalStep lam τ k f z.ofLp.1 z.ofLp.2
       let uBar := (2 : ℝ) • uNext - z.ofLp.1
       let pNext := paperDualStep α σ uBar z.ofLp.2
-      WithLp.toLp 2 (uNext, pNext) := rfl
+      WithLp.toLp 2 (uNext, pNext) := by rfl
 
 /-- Iterate sequence generated by `literalEq26Step`. -/
 noncomputable def literalEq26Iter {N : ℕ} (α lam τ σ : ℝ) (k : Grid2D N → ℝ)
@@ -803,12 +807,12 @@ noncomputable def literalEq26Iter {N : ℕ} (α lam τ σ : ℝ) (k : Grid2D N �
 theorem literalEq26Iter_def {N : ℕ} (α lam τ σ : ℝ) (k : Grid2D N → ℝ)
     (f u₀ : ImageSpace N) (p₀ : GradFieldSpace N) (n : ℕ) :
     literalEq26Iter α lam τ σ k f u₀ p₀ n =
-      (literalEq26Step α lam τ σ k f)^[n] (WithLp.toLp 2 (u₀, p₀)) := rfl
+      (literalEq26Step α lam τ σ k f)^[n] (WithLp.toLp 2 (u₀, p₀)) := by rfl
 
 @[simp, grind =]
 theorem literalEq26Iter_zero {N : ℕ} (α lam τ σ : ℝ) (k : Grid2D N → ℝ)
     (f u₀ : ImageSpace N) (p₀ : GradFieldSpace N) :
-    literalEq26Iter α lam τ σ k f u₀ p₀ 0 = WithLp.toLp 2 (u₀, p₀) := rfl
+    literalEq26Iter α lam τ σ k f u₀ p₀ 0 = WithLp.toLp 2 (u₀, p₀) := by rfl
 
 @[simp, grind =]
 theorem literalEq26Iter_succ {N : ℕ} (α lam τ σ : ℝ) (k : Grid2D N → ℝ)
@@ -826,7 +830,8 @@ private lemma bccbBlurCLM_delta0 (v : ImageSpace 2) :
     Fintype.sum_prod_type, Fin.sum_univ_two]
   fin_cases i <;> fin_cases j <;> simp [hsub01, hsub10]
 
-/-- **Oscillation counterexample for the projected-gradient dual update `paperDualStep`**: on the
+/-- **Oscillation counterexample for the literal Equation `(10)` (TeX label `26`) in Theorem 2.1
+(TeX label `th21`) using the projected-gradient dual update `paperDualStep`**: on the
 $2 \times 2$ periodic grid (`N = 2`) with $\alpha = 1 > 0$, $\lambda = 1 > 0$, identity kernel
 $K_k = I$ (`k = δ_{(0,0)}`), step sizes $\tau = 1/40 > 0$ and $\sigma = 4 > 0$ satisfying
 $\tau\sigma = 1/10 < 1/8$, non-constant image $f$ (`f(0,j) = 1`, `f(1,j) = 0`), and

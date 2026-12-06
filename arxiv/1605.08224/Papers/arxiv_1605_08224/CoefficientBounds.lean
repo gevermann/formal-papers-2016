@@ -141,9 +141,10 @@ end NormalizedMaclaurin
 
 section ChebyshevBiMocanuClass
 
-/-- The Chebyshev bi-Mocanu function class $H_\Sigma(\lambda, t)$ on `Metric.ball (0 : ℂ) 1`:
-for $\lambda \ge 0$ and $t \in (\sqrt{2}/2, 1]$, bi-univalent functions $f \in \Sigma$ such that
-both $\mathcal{M}_\lambda(f)$ and $\mathcal{M}_\lambda(f^{-1})$ are subordinate to the Chebyshev
+/-- **Definition 1** (`__ahsene-Chebyshev-Tamsui.tex:170-188`, Eqs. (2)–(3)): the Chebyshev
+bi-Mocanu function class $H_\Sigma(\lambda, t)$ on `Metric.ball (0 : ℂ) 1`: for $\lambda \ge 0$
+and $t \in (\sqrt{2}/2, 1]$, bi-univalent functions $f \in \Sigma$ such that both
+$\mathcal{M}_\lambda(f)$ and $\mathcal{M}_\lambda(f^{-1})$ are subordinate to the Chebyshev
 generating function $H(\cdot, t)$. -/
 @[expose] def IsChebyshevBiMocanu (lam t : ℝ) (f : ℂ → ℂ) : Prop :=
   0 ≤ lam ∧ t ∈ Set.Ioc (Real.sqrt 2 / 2) 1 ∧ IsBiUnivalent f ∧
@@ -681,7 +682,8 @@ end SchwarzRelations
 
 section CoefficientBounds
 
-/-- Unconditional cleared-denominator quadratic bound on `a₂` for `f ∈ H_Σ(lam, t)`:
+/-- **Theorem 2** (`__ahsene-Chebyshev-Tamsui.tex:258-271`), unconditional cleared-denominator
+quadratic bound on `a₂` for `f ∈ H_Σ(lam, t)`:
 `|(1 + lam) ^ 2 - 4 * (lam + lam ^ 2) * t ^ 2| * ‖taylorCoeffZero f 2‖ ^ 2 ≤ 8 * t ^ 3`. -/
 theorem IsChebyshevBiMocanu.abs_mul_norm_taylorCoeffZero_two_sq_le {lam t : ℝ} {f : ℂ → ℂ}
     (hf : IsChebyshevBiMocanu lam t f) :
@@ -699,7 +701,8 @@ theorem IsChebyshevBiMocanu.abs_mul_norm_taylorCoeffZero_two_sq_le {lam t : ℝ}
   have h4t3_nonneg : 0 ≤ 4 * t ^ 3 := by positivity
   nlinarith
 
-/-- Unconditional cleared-denominator radical bound on `a₂` for `f ∈ H_Σ(lam, t)`:
+/-- **Theorem 2** (`__ahsene-Chebyshev-Tamsui.tex:258-271`), unconditional cleared-denominator
+radical bound on `a₂` for `f ∈ H_Σ(lam, t)`:
 `√|(1 + lam) ^ 2 - 4 * (lam + lam ^ 2) * t ^ 2| * ‖taylorCoeffZero f 2‖ ≤ 2 * t * √(2 * t)`. -/
 theorem IsChebyshevBiMocanu.sqrt_mul_norm_taylorCoeffZero_two_le {lam t : ℝ} {f : ℂ → ℂ}
     (hf : IsChebyshevBiMocanu lam t f) :
@@ -736,7 +739,8 @@ theorem IsChebyshevBiMocanu.norm_taylorCoeffZero_two_le_div_one_add {lam t : ℝ
   rw [hnorm]
   nlinarith [hω.norm_taylorCoeffZero_le_one 1]
 
-/-- Second-coefficient bound for `f ∈ H_Σ(lam, t)` away from the resonant curve
+/-- **Theorem 2** (`__ahsene-Chebyshev-Tamsui.tex:258-271`), second-coefficient bound for
+`f ∈ H_Σ(lam, t)` away from the resonant curve
 `(1 + lam) ^ 2 - 4 * (lam + lam ^ 2) * t ^ 2 = 0`:
 `‖a₂‖ ≤ 2 * t * √(2 * t) / √|(1 + lam) ^ 2 - 4 * (lam + lam ^ 2) * t ^ 2|`. -/
 theorem IsChebyshevBiMocanu.norm_taylorCoeffZero_two_le {lam t : ℝ} {f : ℂ → ℂ}
@@ -749,8 +753,8 @@ theorem IsChebyshevBiMocanu.norm_taylorCoeffZero_two_le {lam t : ℝ} {f : ℂ �
   rw [le_div_iff₀ hsqrt_pos, mul_comm]
   exact hf.sqrt_mul_norm_taylorCoeffZero_two_le
 
-/-- Unconditional third-coefficient bound for `f ∈ H_Σ(lam, t)`:
-`‖a₃‖ ≤ 4 * t ^ 2 / (1 + lam) ^ 2 + t / (1 + 2 * lam)`. -/
+/-- **Theorem 2** (`__ahsene-Chebyshev-Tamsui.tex:258-271`), unconditional third-coefficient
+bound for `f ∈ H_Σ(lam, t)`: `‖a₃‖ ≤ 4 * t ^ 2 / (1 + lam) ^ 2 + t / (1 + 2 * lam)`. -/
 theorem IsChebyshevBiMocanu.norm_taylorCoeffZero_three_le {lam t : ℝ} {f : ℂ → ℂ}
     (hf : IsChebyshevBiMocanu lam t f) :
     ‖taylorCoeffZero f 3‖ ≤ 4 * t ^ 2 / (1 + lam) ^ 2 + t / (1 + 2 * lam) := by
@@ -808,8 +812,9 @@ theorem IsChebyshevBiMocanu.norm_taylorCoeffZero_three_le {lam t : ℝ} {f : ℂ
         field_simp [h1lam_pos.ne', h12lam_pos.ne']
         ring
 
-/-- Combined initial coefficient bounds on `|a₂|` and `|a₃|` for `f ∈ H_Σ(lam, t)` away from the
-resonant curve `(1 + lam) ^ 2 - 4 * (lam + lam ^ 2) * t ^ 2 = 0`. -/
+/-- **Theorem 2** (`__ahsene-Chebyshev-Tamsui.tex:258-271`), combined initial coefficient bounds
+on `|a₂|` and `|a₃|` for `f ∈ H_Σ(lam, t)` away from the resonant curve
+`(1 + lam) ^ 2 - 4 * (lam + lam ^ 2) * t ^ 2 = 0`. -/
 theorem IsChebyshevBiMocanu.norm_taylorCoeffZero_two_and_three_le {lam t : ℝ} {f : ℂ → ℂ}
     (hf : IsChebyshevBiMocanu lam t f)
     (hden : (1 + lam) ^ 2 - 4 * (lam + lam ^ 2) * t ^ 2 ≠ 0) :
