@@ -27,25 +27,25 @@ import Mathlib.Tactic.Ring
 /-!
 # Unavoidability of powers or anti-powers
 
-Section 3 and Theorem 5.1 of Fici–Restivo–Silva–Zamboni, *Anti-Powers in Infinite Words*
+Section 3 and Theorem 14 of Fici–Restivo–Silva–Zamboni, *Anti-Powers in Infinite Words*
 (`Antipowers_jv_rev1.tex:163–244, 347–354`).
 
 Throughout, `C = k(k-1)/2 = (k choose 2)` and `M = (k - 1) C`.
 
 ## Main declarations
 
-- `isPowerAt_of_pairs`, `core`: the combinatorial heart of the proof of Theorem 3.2. If for every
+- `isPowerAt_of_pairs`, `core`: the combinatorial heart of the proof of Theorem 4. If for every
   `r ∈ [m, m + C]` two of the first `k` blocks of length `r` coincide and `m ≥ (l + 1) M`, then
   `x` contains `u^l` for a word `u` with `1 ≤ |u| ≤ M`.
 - `exists_gap_of_lowerDensity_lt`: if `d(X) < 1/t`, then `X` misses windows of `t` consecutive
   integers arbitrarily far out.
-- `theorem_3_2_pow`: **Theorem 3.2** for each exponent `l` separately (any alphabet).
-- `theorem_3_2`: **Theorem 3.2** (one word `u` for all `l`), for finite alphabets.
-- `theorem_1_1`: **Theorem 1.1.** Every infinite word contains powers of every order or
+- `theorem_4_pow`: **Theorem 4** for each exponent `l` separately (any alphabet).
+- `theorem_4`: **Theorem 4** (one word `u` for all `l`), for finite alphabets.
+- `theorem_1`: **Theorem 1.** Every infinite word contains powers of every order or
   anti-powers of every order.
-- `theorem_3_4`: **Theorem 3.4.** An `ω`-power-free word over a finite alphabet has a
+- `theorem_6`: **Theorem 6.** An `ω`-power-free word over a finite alphabet has a
   `k`-anti-power starting at every position, for every `k`.
-- `theorem_5_1`, `theorem_5_1_upper`: **Theorem 5.1** (finite version): `N(l, k)` exists, and
+- `theorem_14`, `theorem_14_upper`: **Theorem 14** (finite version): `N(l, k)` exists, and
   `N(k, k) ≤ k^3 (k choose 2)`.
 -/
 
@@ -57,7 +57,7 @@ namespace Papers.arxiv_1606_02868
 
 variable {α : Type*}
 
-/-- **The border argument of Theorem 3.2.** Let `i < j < k`, `1 ≤ d ≤ C`, `r ≥ (l + 1) M`,
+/-- **The border argument of Theorem 4.** Let `i < j < k`, `1 ≤ d ≤ C`, `r ≥ (l + 1) M`,
 and suppose that the blocks satisfy `U_{i,r} = U_{j,r}` and `U_{i,r+d} = U_{j,r+d}`. Then
 `w = x_{i(r+d)+1} ⋯ x_{(i+1)r}` begins with `u^l` for its prefix `u` of length
 `(j - i) d ≤ M`. -/
@@ -100,7 +100,7 @@ theorem pair_eq_pair {a b c d : ℕ} (hab : a < b) (hcd : c < d)
   simp only [mem_insert, mem_singleton] at ha hb hc hd
   omega
 
-/-- **Core of Theorem 3.2 (and of Theorem 5.1).** If `m ≥ (l + 1) M` and, for every
+/-- **Core of Theorem 4 (and of Theorem 14).** If `m ≥ (l + 1) M` and, for every
 `r ∈ [m, m + C]`, two of the first `k` blocks of `x` of length `r` coincide, then `x` contains an
 `l`-th power `u^l` with `1 ≤ |u| ≤ M` inside its prefix of length `k (m + C)`. -/
 theorem core {x : ℕ → α} {k m l : ℕ} (hm : (l + 1) * ((k - 1) * k.choose 2) ≤ m)
@@ -144,52 +144,52 @@ theorem core {x : ℕ → α} {k m l : ℕ} (hm : (l + 1) * ((k - 1) * k.choose 
   · exact key r s hr.1 h hs.2 hi hj
   · exact key s r hs.1 h hr.2 hi.symm hj.symm
 
-/-- If `d(X) < 1/t`, then for every `N` there is `m > N` with `{m, …, m + t - 1} ∩ X = ∅`. -/
-theorem exists_gap_of_lowerDensity_lt {X : Set ℕ} {t : ℕ} (ht : 0 < t)
-    (h : lowerDensity X < (t : ℝ)⁻¹) (N : ℕ) : ∃ m, N < m ∧ ∀ i < t, m + i ∉ X := by
-  by_contra hc
-  simp only [not_exists, not_and, not_forall, not_not] at hc
-  choose! e he heX using hc
-  refine absurd h (not_lt.mpr ?_)
+/-- Window-hitting counting bound: if every window `{m, …, m + t - 1}` for `m > N` meets `X`,
+then `(n - N) / t ≤ |X ∩ [1, n]|`. -/
+private theorem window_hitting_card_le {X : Set ℕ} {t N : ℕ} (ht : 0 < t)
+    (e : ℕ → ℕ) (he : ∀ m, N < m → e m < t) (heX : ∀ m, N < m → m + e m ∈ X)
+    {n : ℕ} : (n - N) / t ≤ (X ∩ Set.Icc 1 n).ncard := by
+  set q := (n - N) / t
+  have hqt : q * t ≤ n - N := Nat.div_mul_le_self _ _
+  have hle : ((range q : Finset ℕ) : Set ℕ).ncard ≤ (X ∩ Set.Icc 1 n).ncard := by
+    refine Set.ncard_le_ncard_of_injOn (fun a ↦ N + 1 + a * t + e (N + 1 + a * t)) ?_ ?_
+      ((Set.finite_Icc 1 n).subset Set.inter_subset_right)
+    · intro a ha
+      have ha' : a < q := by simpa using ha
+      have h1 := he (N + 1 + a * t) (by omega)
+      have hat : (a + 1) * t ≤ q * t := Nat.mul_le_mul_right t ha'
+      rw [Nat.succ_mul] at hat
+      refine ⟨heX _ (by omega), ?_, ?_⟩ <;> omega
+    · intro a ha b hb hab
+      simp only at hab
+      have ha1 := he (N + 1 + a * t) (by omega)
+      have hb1 := he (N + 1 + b * t) (by omega)
+      have hdiv : ∀ c e', e' < t → (c * t + e') / t = c := by
+        intro c e' he'
+        rw [Nat.add_comm, Nat.add_mul_div_right _ _ ht, Nat.div_eq_of_lt he', zero_add]
+      rw [← hdiv a _ ha1, ← hdiv b _ hb1]
+      congr 1
+      omega
+  rwa [Set.ncard_coe_finset, card_range] at hle
+
+/-- The density ratio `|X ∩ [1, n]| / n` is bounded above by `1`. -/
+private theorem density_ratio_le_one (X : Set ℕ) (n : ℕ) :
+    ((X ∩ Set.Icc 1 n).ncard : ℝ) / n ≤ 1 := by
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · simp
+  · have hnR : (0 : ℝ) < n := by exact_mod_cast hn
+    rw [div_le_one hnR]
+    have hIcc : (Set.Icc 1 n).ncard = n := by
+      rw [← Finset.coe_Icc, Set.ncard_coe_finset, Nat.card_Icc]
+      omega
+    exact_mod_cast (Set.ncard_le_ncard Set.inter_subset_right (Set.finite_Icc 1 n)).trans hIcc.le
+
+/-- If `(n - N) / t ≤ |X ∩ [1, n]|` for all `n ≥ N`, then `1 / t ≤ lowerDensity X`. -/
+private theorem inv_le_lowerDensity_of_window_count {X : Set ℕ} {t N : ℕ} (ht : 0 < t)
+    (hcount : ∀ n, N ≤ n → (n - N) / t ≤ (X ∩ Set.Icc 1 n).ncard) :
+    (t : ℝ)⁻¹ ≤ lowerDensity X := by
   have htR : (0 : ℝ) < t := by exact_mod_cast ht
   set u : ℕ → ℝ := fun n ↦ ((X ∩ Set.Icc 1 n).ncard : ℝ) / n with hu
-  have hIcc : ∀ n, (Set.Icc 1 n).ncard = n := by
-    intro n
-    rw [← Finset.coe_Icc, Set.ncard_coe_finset, Nat.card_Icc]
-    omega
-  have hcount : ∀ n, N ≤ n → (n - N) / t ≤ (X ∩ Set.Icc 1 n).ncard := by
-    intro n hn
-    set q := (n - N) / t
-    have hqt : q * t ≤ n - N := Nat.div_mul_le_self _ _
-    have hle : ((range q : Finset ℕ) : Set ℕ).ncard ≤ (X ∩ Set.Icc 1 n).ncard := by
-      refine Set.ncard_le_ncard_of_injOn (fun a ↦ N + 1 + a * t + e (N + 1 + a * t)) ?_ ?_
-        ((Set.finite_Icc 1 n).subset Set.inter_subset_right)
-      · intro a ha
-        have ha' : a < q := by simpa using ha
-        have h1 := he (N + 1 + a * t) (by omega)
-        have hat : (a + 1) * t ≤ q * t := Nat.mul_le_mul_right t ha'
-        rw [Nat.succ_mul] at hat
-        refine ⟨heX _ (by omega), ?_, ?_⟩ <;> omega
-      · intro a ha b hb hab
-        simp only at hab
-        have ha1 := he (N + 1 + a * t) (by omega)
-        have hb1 := he (N + 1 + b * t) (by omega)
-        have hdiv : ∀ c e', e' < t → (c * t + e') / t = c := by
-          intro c e' he'
-          rw [Nat.add_comm, Nat.add_mul_div_right _ _ ht, Nat.div_eq_of_lt he', zero_add]
-        rw [← hdiv a _ ha1, ← hdiv b _ hb1]
-        congr 1
-        omega
-    rwa [Set.ncard_coe_finset, card_range] at hle
-  have hbdd : ∀ n, u n ≤ 1 := by
-    intro n
-    rcases Nat.eq_zero_or_pos n with rfl | hn
-    · simp [hu]
-    · have hnR : (0 : ℝ) < n := by exact_mod_cast hn
-      rw [hu, div_le_one hnR]
-      have : (X ∩ Set.Icc 1 n).ncard ≤ n :=
-        (Set.ncard_le_ncard Set.inter_subset_right (Set.finite_Icc 1 n)).trans (hIcc n).le
-      exact_mod_cast this
   refine le_of_forall_pos_le_add fun ε hε ↦ ?_
   have hev : ∀ᶠ n in atTop, (t : ℝ)⁻¹ - ε ≤ u n := by
     refine eventually_atTop.mpr ⟨N + 1 + ⌈((N : ℝ) + t) / (ε * t)⌉₊, fun n hn ↦ ?_⟩
@@ -213,16 +213,25 @@ theorem exists_gap_of_lowerDensity_lt {X : Set ℕ} {t : ℕ} (ht : 0 < t)
     rw [hu]
     simp only
     rw [le_div_iff₀ hn0]
-    have hkey : ((t : ℝ)⁻¹ - ε) * n * t = n - ε * t * n := by
-      field_simp
+    have hkey : ((t : ℝ)⁻¹ - ε) * n * t = n - ε * t * n := by field_simp
     have h3 : ((t : ℝ)⁻¹ - ε) * n * t ≤ (X ∩ Set.Icc 1 n).ncard * t := by
       rw [hkey]
       nlinarith
     exact le_of_mul_le_mul_right h3 htR
-  have hcob : IsCoboundedUnder (· ≥ ·) atTop u := isCoboundedUnder_ge_of_le atTop hbdd
+  have hcob : IsCoboundedUnder (· ≥ ·) atTop u :=
+    isCoboundedUnder_ge_of_le atTop (density_ratio_le_one X)
   have := le_liminf_of_le hcob hev
   rw [lowerDensity_def]
   linarith
+
+/-- If `d(X) < 1/t`, then for every `N` there is `m > N` with `{m, …, m + t - 1} ∩ X = ∅`. -/
+theorem exists_gap_of_lowerDensity_lt {X : Set ℕ} {t : ℕ} (ht : 0 < t)
+    (h : lowerDensity X < (t : ℝ)⁻¹) (N : ℕ) : ∃ m, N < m ∧ ∀ i < t, m + i ∉ X := by
+  by_contra hc
+  simp only [not_exists, not_and, not_forall, not_not] at hc
+  choose! e he heX using hc
+  exact absurd h (not_lt.mpr (inv_le_lowerDensity_of_window_count ht
+    fun _ _ ↦ window_hitting_card_le ht e he heX))
 
 /-- The lower density of the empty set is `0`. -/
 theorem lowerDensity_empty : lowerDensity (∅ : Set ℕ) = 0 := by
@@ -239,10 +248,10 @@ theorem exists_pair_of_not_mem_AP {x : ℕ → α} {k r : ℕ} (hr : 0 < r) (h :
   · exact ⟨i, j, h, hj, heq⟩
   · exact ⟨j, i, h, hi, heq.symm⟩
 
-/-- **Theorem 3.2 for a fixed exponent `l`** (any alphabet). If
+/-- **Theorem 4 for a fixed exponent `l`** (any alphabet). If
 `d(AP(x, k)) < (1 + (k choose 2))⁻¹`, then for every `l` there is a word `u` with
 `1 ≤ |u| ≤ (k - 1)(k choose 2)` such that `u^l` is a factor of `x`. -/
-theorem theorem_3_2_pow {x : ℕ → α} {k : ℕ}
+theorem theorem_4_pow {x : ℕ → α} {k : ℕ}
     (hx : lowerDensity (AP x k) < (1 + (k.choose 2 : ℝ))⁻¹) (l : ℕ) :
     ∃ u : List α, u ≠ [] ∧ u.length ≤ (k - 1) * k.choose 2 ∧ IsFactor (wpow u l) x := by
   obtain ⟨m, hm, hgap⟩ := exists_gap_of_lowerDensity_lt (t := 1 + k.choose 2) (by omega)
@@ -259,13 +268,13 @@ theorem theorem_3_2_pow {x : ℕ → α} {k : ℕ}
   rw [← List.length_pos_iff, List.length_ofFn]
   exact hp0
 
-/-- **Theorem 3.2** (`prop:luca`), for a finite alphabet. If
+/-- **Theorem 4** (`prop:luca`), for a finite alphabet. If
 `d(AP(x, k)) < (1 + (k choose 2))⁻¹`, then there is a word `u` with
 `1 ≤ |u| ≤ (k - 1)(k choose 2)` such that `u^l` is a factor of `x` for every `l`. -/
-theorem theorem_3_2 [Finite α] {x : ℕ → α} {k : ℕ}
+theorem theorem_4 [Finite α] {x : ℕ → α} {k : ℕ}
     (hx : lowerDensity (AP x k) < (1 + (k.choose 2 : ℝ))⁻¹) :
     ∃ u : List α, u ≠ [] ∧ u.length ≤ (k - 1) * k.choose 2 ∧ ∀ l, IsFactor (wpow u l) x := by
-  choose g hg0 hgM hgf using theorem_3_2_pow hx
+  choose g hg0 hgM hgf using theorem_4_pow hx
   let G : ℕ → {u : List α // u.length ≤ (k - 1) * k.choose 2} := fun l ↦ ⟨g l, hgM l⟩
   have : Finite {u : List α // u.length ≤ (k - 1) * k.choose 2} :=
     (List.finite_length_le α _).to_subtype
@@ -279,9 +288,9 @@ theorem theorem_3_2 [Finite α] {x : ℕ → α} {k : ℕ}
   rw [← hGl']
   exact (hgf l').wpow_mono hll'.le
 
-/-- **Theorem 1.1** (`thm:main`). Every infinite word contains powers of every order or
+/-- **Theorem 1** (`thm:main`). Every infinite word contains powers of every order or
 anti-powers of every order. -/
-theorem theorem_1_1 (x : ℕ → α) :
+theorem theorem_1 (x : ℕ → α) :
     (∀ l, ∃ u : List α, u ≠ [] ∧ IsFactor (wpow u l) x) ∨
       ∀ k, ∃ a m, IsAntiPowerAt x a m k := by
   by_cases h : ∀ k, ∃ a m, IsAntiPowerAt x a m k
@@ -294,12 +303,12 @@ theorem theorem_1_1 (x : ℕ → α) :
       rw [hAP, lowerDensity_empty]
       positivity
     intro l
-    obtain ⟨u, hu, -, hf⟩ := theorem_3_2_pow hd l
+    obtain ⟨u, hu, -, hf⟩ := theorem_4_pow hd l
     exact ⟨u, hu, hf⟩
 
-/-- **Theorem 3.4** (`thm:main2`), for a finite alphabet. If `x` is `ω`-power-free, then for
+/-- **Theorem 6** (`thm:main2`), for a finite alphabet. If `x` is `ω`-power-free, then for
 every `k` there is an occurrence of a `k`-anti-power starting at every position of `x`. -/
-theorem theorem_3_4 [Finite α] {x : ℕ → α} (hx : OmegaPowerFree x) (k a : ℕ) :
+theorem theorem_6 [Finite α] {x : ℕ → α} (hx : OmegaPowerFree x) (k a : ℕ) :
     ∃ m, IsAntiPowerAt x a m k := by
   by_contra h
   simp only [not_exists] at h
@@ -312,7 +321,7 @@ theorem theorem_3_4 [Finite α] {x : ℕ → α} (hx : OmegaPowerFree x) (k a : 
     rw [mem_AP, isAntiPowerAt_iff] at hm
     simp only [hblk] at hm
     exact isAntiPowerAt_iff.mpr hm
-  obtain ⟨u, hu, -, hf⟩ := theorem_3_2 (x := fun n ↦ x (a + n))
+  obtain ⟨u, hu, -, hf⟩ := theorem_4 (x := fun n ↦ x (a + n))
     (by rw [hAP, lowerDensity_empty]; positivity)
   obtain ⟨l, hl⟩ := omegaPowerFree_iff.mp hx u hu (by simpa [wpow_one] using (hf 1).of_shift)
   exact hl (hf l).of_shift
@@ -333,17 +342,17 @@ theorem power_or_antiPower (x : ℕ → α) {k l m : ℕ}
     obtain ⟨a, p, -, -, hap, hpow⟩ := core hm hwin
     exact ⟨a, p, hap, hpow⟩
 
-/-- **Theorem 5.1** (`thm:mainF`), existence of `N(l, k)`. There is `N` such that every word of
+/-- **Theorem 14** (`thm:mainF`), existence of `N(l, k)`. There is `N` such that every word of
 length `N` (the first `N` letters of any `x`) contains an `l`-power or a `k`-anti-power. -/
-theorem theorem_5_1 (l k : ℕ) : ∃ N, ∀ x : ℕ → α,
+theorem theorem_14 (l k : ℕ) : ∃ N, ∀ x : ℕ → α,
     (∃ a p, a + l * p ≤ N ∧ IsPowerAt x a p l) ∨
       (∃ a m, a + k * m ≤ N ∧ IsAntiPowerAt x a m k) :=
   ⟨k * ((l + 1) * ((k - 1) * k.choose 2) + 1 + k.choose 2), fun x ↦
     power_or_antiPower x (m := (l + 1) * ((k - 1) * k.choose 2) + 1) (by omega) (by omega)⟩
 
-/-- **Theorem 5.1** (`thm:mainF`), upper bound `N(k, k) ≤ k^3 (k choose 2)`. Every word of
+/-- **Theorem 14** (`thm:mainF`), upper bound `N(k, k) ≤ k^3 (k choose 2)`. Every word of
 length `k^3 (k choose 2)` contains a `k`-power or a `k`-anti-power. -/
-theorem theorem_5_1_upper {k : ℕ} (hk : 2 ≤ k) (x : ℕ → α) :
+theorem theorem_14_upper {k : ℕ} (hk : 2 ≤ k) (x : ℕ → α) :
     (∃ a p, a + k * p ≤ k ^ 3 * k.choose 2 ∧ IsPowerAt x a p k) ∨
       (∃ a m, a + k * m ≤ k ^ 3 * k.choose 2 ∧ IsAntiPowerAt x a m k) := by
   have hC : 0 < k.choose 2 := Nat.choose_pos hk

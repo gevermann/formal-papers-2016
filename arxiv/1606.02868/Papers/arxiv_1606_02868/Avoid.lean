@@ -21,21 +21,21 @@ import Mathlib.Order.Monotone.Basic
 /-!
 # Avoiding anti-powers
 
-Proposition 4.5 and the lower bound of Theorem 5.1 of Fici–Restivo–Silva–Zamboni, *Anti-Powers
+Proposition 12 and the lower bound of Theorem 14 of Fici–Restivo–Silva–Zamboni, *Anti-Powers
 in Infinite Words* (`Antipowers_jv_rev1.tex:301–311, 347–356`).
 
 ## Main declarations
 
-- `sparseWord β`: the word of Proposition 4.5, with `x_n = 1` iff `n = α_i` for some `i`
+- `sparseWord β`: the word of Proposition 12, with `x_n = 1` iff `n = α_i` for some `i`
   (here position `n` carries `true` iff `n + 1 = β i`).
 - `sparseWord_avoids`, `sparseWord_not_isUltPeriodic`: if `β 0 ≥ 1` and `β (i+1) ≥ 5 β i`,
   then `sparseWord β` avoids `4`-anti-powers and is aperiodic.
-- `prop_4_5`: **Proposition 4.5.** There are aperiodic words avoiding `4`-anti-powers.
+- `prop_12`: **Proposition 12.** There are aperiodic words avoiding `4`-anti-powers.
 - `lbWord k`: the word `(0^{k-1} 1)^{k-2} 0^{k-2} 1 0^{k-1}` of length `k^2 - 2` (followed by
   `0`s).
 - `lbWord_no_power`, `lbWord_no_antiPower`: for `k ≥ 3`, the prefix of length `k^2 - 2` of
   `lbWord k` contains neither a `k`-power nor a `k`-anti-power, so `N(k, k) ≥ k^2 - 1`
-  (Theorem 5.1, lower bound).
+  (Theorem 14, lower bound).
 -/
 
 public section
@@ -44,7 +44,7 @@ namespace Papers.arxiv_1606_02868
 
 section Sparse
 
-/-- The word of Proposition 4.5: position `n` carries `true` (the letter `1`) iff
+/-- The word of Proposition 12: position `n` carries `true` (the letter `1`) iff
 `n + 1 = β i` for some `i`, that is, iff the paper's letter `x_{n+1}` has index `α_{i+1}`. -/
 noncomputable def sparseWord (β : ℕ → ℕ) (n : ℕ) : Bool := by
   classical exact decide (∃ i, β i = n + 1)
@@ -126,15 +126,15 @@ theorem sparseWord_not_isUltPeriodic : ¬IsUltPeriodic (sparseWord β) := by
 
 end Sparse
 
-/-- **Proposition 4.5.** There exist aperiodic words avoiding `4`-anti-powers. -/
-theorem prop_4_5 : ∃ x : ℕ → Bool, AvoidsAntiPowers x 4 ∧ ¬IsUltPeriodic x :=
+/-- **Proposition 12.** There exist aperiodic words avoiding `4`-anti-powers. -/
+theorem prop_12 : ∃ x : ℕ → Bool, AvoidsAntiPowers x 4 ∧ ¬IsUltPeriodic x :=
   ⟨sparseWord (5 ^ ·), sparseWord_avoids (by simp) (fun i ↦ by rw [pow_succ, mul_comm]),
     sparseWord_not_isUltPeriodic (by simp) (fun i ↦ by rw [pow_succ, mul_comm])⟩
 
 section LowerBound
 
 /-- The word `(0^{k-1} 1)^{k-2} 0^{k-2} 1 0^{k-1}` of length `k^2 - 2` from the proof of
-Theorem 5.1, followed by `0`s: position `n` carries `true` (the letter `1`) iff
+Theorem 14, followed by `0`s: position `n` carries `true` (the letter `1`) iff
 `n + 1 ∈ {k, 2k, …, (k-2)k}` or `n + 1 = (k - 1)k - 1`. -/
 def lbWord (k n : ℕ) : Bool :=
   ((n + 1) % k == 0 && decide (n + 1 ≤ (k - 2) * k)) || (n + 1 == (k - 1) * k - 1)
@@ -221,6 +221,7 @@ theorem lbWord_no_power {k a p : ℕ} (hk : 3 ≤ k) (h : a + k * p ≤ k ^ 2 - 
   obtain ⟨hp, hpow⟩ := isPowerAt_iff.mp hx
   have hsq : k ^ 2 = k * k := sq k
   have h9 : 3 * 3 ≤ k * k := Nat.mul_le_mul hk hk
+  have h9 : 3 * 3 ≤ k * k := Nat.mul_le_mul hk hk
   have hpk : p < k := by
     by_contra hc
     have : k * k ≤ k * p := Nat.mul_le_mul_left k (by omega)
@@ -245,62 +246,74 @@ theorem lbWord_no_power {k a p : ℕ} (hk : 3 ≤ k) (h : a + k * p ≤ k ^ 2 - 
     rw [hpow t (by omega), hone _ (Nat.mod_lt _ hp)] at hxt
     exact Bool.false_ne_true hxt
 
-/-- The prefix of length `k^2 - 2` of `lbWord k` contains no `k`-anti-power (`k ≥ 3`). -/
-theorem lbWord_no_antiPower {k a m : ℕ} (hk : 3 ≤ k) (h : a + k * m ≤ k ^ 2 - 2) :
-    ¬IsAntiPowerAt (lbWord k) a m k := by
+/-- Uniqueness of `1`s in a block of `lbWord k` of length `< k`. -/
+private theorem lbWord_unique_true_in_blk {k a m : ℕ} (hk : 3 ≤ k)
+    (hm : m < k) {j t t' : ℕ} (ht : t < m) (ht' : t' < m)
+    (h1 : lbWord k (a + j * m + t) = true) (h2 : lbWord k (a + j * m + t') = true) : t = t' := by
+  by_contra hne
+  rcases lt_or_gt_of_ne hne with hlt | hlt
+  · obtain ⟨hgap, -⟩ := lbWord_gap hk (by omega : a + j * m + t < a + j * m + t') h1 h2
+    omega
+  · obtain ⟨hgap, -⟩ := lbWord_gap hk (by omega : a + j * m + t' < a + j * m + t) h2 h1
+    omega
+
+private theorem lbWord_blk_eq_of_iff {k a m j j' : ℕ}
+    (hjj : ∀ t < m, lbWord k (a + j * m + t) = true ↔ lbWord k (a + j' * m + t) = true) :
+    blk (lbWord k) a m j = blk (lbWord k) a m j' := by
+  funext t
+  rw [blk_apply, blk_apply]
+  exact Bool.eq_iff_iff.mpr (hjj t t.isLt)
+
+/-- Pigeonhole step: any `k`-anti-power in the prefix of length `k^2 - 2` of `lbWord k` must have
+block length `m = k - 1`. -/
+private theorem lbWord_antiPower_length_eq {k a m : ℕ} (hk : 3 ≤ k)
+    (h : a + k * m ≤ k ^ 2 - 2) (hx : IsAntiPowerAt (lbWord k) a m k) : m = k - 1 := by
   classical
-  intro hx
   obtain ⟨hm, hd⟩ := isAntiPowerAt_iff.mp hx
-  obtain ⟨hK1, hsq', hK2⟩ := mul_eq_aux hk
   have hsq : k ^ 2 = k * k := sq k
   have h9 : 3 * 3 ≤ k * k := Nat.mul_le_mul hk hk
   have hmk : m < k := by
     by_contra hc
     have : k * k ≤ k * m := Nat.mul_le_mul_left k (by omega)
     omega
-  have huniq : ∀ j t t', t < m → t' < m → lbWord k (a + j * m + t) = true →
-      lbWord k (a + j * m + t') = true → t = t' := by
-    intro j t t' ht ht' h1 h2
-    by_contra hne
-    rcases lt_or_gt_of_ne hne with hlt | hlt
-    · have := (lbWord_gap hk (by omega : a + j * m + t < a + j * m + t') h1 h2).1
-      omega
-    · have := (lbWord_gap hk (by omega : a + j * m + t' < a + j * m + t) h2 h1).1
-      omega
-  have hblk : ∀ j j', (∀ t < m, lbWord k (a + j * m + t) = true ↔
-      lbWord k (a + j' * m + t) = true) → blk (lbWord k) a m j = blk (lbWord k) a m j' := by
-    intro j j' hjj
-    funext t
-    rw [blk_apply, blk_apply]
-    exact Bool.eq_iff_iff.mpr (hjj t t.2)
-  -- the `1`-pattern of a block: the offset of its unique `1`, if any
   let τ : Fin k → Option (Fin m) := fun j ↦
     if h : ∃ t < m, lbWord k (a + j * m + t) = true then some ⟨h.choose, h.choose_spec.1⟩
     else none
   have hτ : Function.Injective τ := by
     intro j j' hjj
     by_contra hne
-    refine hd j j' j.2 j'.2 (fun h ↦ hne (Fin.ext h)) (hblk j j' fun t ht ↦ ?_)
+    refine hd j j' j.isLt j'.isLt (fun heq ↦ hne (Fin.ext heq))
+      (lbWord_blk_eq_of_iff fun t ht ↦ ?_)
     by_cases h1 : ∃ t < m, lbWord k (a + j * m + t) = true <;>
       by_cases h2 : ∃ t < m, lbWord k (a + j' * m + t) = true
-    · simp only [τ, h1, h2, ↓reduceDIte, Option.some.injEq, Fin.mk.injEq] at hjj
+    · obtain ⟨ht₁, hxt₁⟩ := h1.choose_spec
+      obtain ⟨ht₂, hxt₂⟩ := h2.choose_spec
+      simp only [τ, h1, h2, ↓reduceDIte, Option.some.injEq, Fin.mk.injEq] at hjj
       constructor
-      · intro hx
-        rw [huniq j _ _ ht h1.choose_spec.1 hx h1.choose_spec.2, hjj]
-        exact h2.choose_spec.2
-      · intro hx
-        rw [huniq j' _ _ ht h2.choose_spec.1 hx h2.choose_spec.2, ← hjj]
-        exact h1.choose_spec.2
+      · intro hx1
+        rw [lbWord_unique_true_in_blk hk hmk ht ht₁ hx1 hxt₁, hjj]
+        exact hxt₂
+      · intro hx2
+        rw [lbWord_unique_true_in_blk hk hmk ht ht₂ hx2 hxt₂, ← hjj]
+        exact hxt₁
     · simp [τ, h1, h2] at hjj
     · simp [τ, h1, h2] at hjj
     · simp only [not_exists, not_and, Bool.not_eq_true] at h1 h2
       rw [h1 t ht, h2 t ht]
   have hcard := Fintype.card_le_of_injective τ hτ
   rw [Fintype.card_fin, Fintype.card_option, Fintype.card_fin] at hcard
-  have hm' : m = k - 1 := by omega
-  subst hm'
+  omega
+
+/-- The last two `1`s of `lbWord k` are at distance `k - 1` and collide in consecutive blocks
+when `m = k - 1`. -/
+private theorem lbWord_last_two_ones_collide {k a : ℕ} (hk : 3 ≤ k)
+    (h : a + k * (k - 1) ≤ k ^ 2 - 2) : ¬IsAntiPowerAt (lbWord k) a (k - 1) k := by
+  intro hx
+  obtain ⟨hm, hd⟩ := isAntiPowerAt_iff.mp hx
+  obtain ⟨hK1, hsq', hK2⟩ := mul_eq_aux hk
+  have hsq : k ^ 2 = k * k := sq k
+  have h9 : 3 * 3 ≤ k * k := Nat.mul_le_mul hk hk
   have hkm : k * (k - 1) = (k - 2) * k + k := by rw [Nat.mul_comm]; exact hK1
-  -- the last two `1`s are at distance `k - 1` and fall in consecutive blocks
   have hP1 : lbWord k ((k - 2) * k - 1) = true := by
     rw [lbWord_eq_true]
     left
@@ -323,23 +336,28 @@ theorem lbWord_no_antiPower {k a m : ℕ} (hk : 3 ≤ k) (h : a + k * m ≤ k ^ 
     exact Nat.lt_of_mul_lt_mul_left this
   have hP1' : lbWord k (a + j * (k - 1) + o) = true := by
     have : a + j * (k - 1) + o = (k - 2) * k - 1 := by omega
-    rw [this]
-    exact hP1
+    rw [this]; exact hP1
   have hP2' : lbWord k (a + (j + 1) * (k - 1) + o) = true := by
     have : a + (j + 1) * (k - 1) + o = (k - 2) * k - 1 + (k - 1) := by omega
-    rw [this]
-    exact hP2
-  refine hd j (j + 1) (by omega) hjk (by omega) (hblk j (j + 1) fun t ht ↦ ⟨fun hx ↦ ?_,
-    fun hx ↦ ?_⟩)
-  · rw [huniq j _ _ ht ho hx hP1']
+    rw [this]; exact hP2
+  refine hd j (j + 1) (by omega) hjk (by omega) (lbWord_blk_eq_of_iff fun t ht ↦ ⟨fun hx1 ↦ ?_,
+    fun hx2 ↦ ?_⟩)
+  · rw [lbWord_unique_true_in_blk hk (by omega) ht ho hx1 hP1']
     exact hP2'
-  · rw [huniq (j + 1) _ _ ht ho hx hP2']
+  · rw [lbWord_unique_true_in_blk hk (by omega) ht ho hx2 hP2']
     exact hP1'
 
-/-- **Theorem 5.1, lower bound** `N(k, k) ≥ k^2 - 1` for `k > 2`: the word
+/-- The prefix of length `k^2 - 2` of `lbWord k` contains no `k`-anti-power (`k ≥ 3`). -/
+theorem lbWord_no_antiPower {k a m : ℕ} (hk : 3 ≤ k) (h : a + k * m ≤ k ^ 2 - 2) :
+    ¬IsAntiPowerAt (lbWord k) a m k := by
+  intro hx
+  obtain rfl := lbWord_antiPower_length_eq hk h hx
+  exact lbWord_last_two_ones_collide hk h hx
+
+/-- **Theorem 14, lower bound** `N(k, k) ≥ k^2 - 1` for `k > 2`: the word
 `(0^{k-1} 1)^{k-2} 0^{k-2} 1 0^{k-1}` of length `k^2 - 2` contains neither a `k`-power nor a
 `k`-anti-power. -/
-theorem theorem_5_1_lower {k : ℕ} (hk : 3 ≤ k) :
+theorem theorem_14_lower {k : ℕ} (hk : 3 ≤ k) :
     ∃ x : ℕ → Bool, (∀ a p, a + k * p ≤ k ^ 2 - 2 → ¬IsPowerAt x a p k) ∧
       ∀ a m, a + k * m ≤ k ^ 2 - 2 → ¬IsAntiPowerAt x a m k :=
   ⟨lbWord k, fun _ _ h ↦ lbWord_no_power hk h, fun _ _ h ↦ lbWord_no_antiPower hk h⟩

@@ -20,7 +20,7 @@ import Mathlib.Tactic.Ring
 # Words, powers and anti-powers
 
 Definitions of Sections 2 and 3 of Fici–Restivo–Silva–Zamboni, *Anti-Powers in Infinite Words*
-(`Antipowers_jv_rev1.tex:141–190`), and Lemma 3.1 (`lem:antonio`).
+(`Antipowers_jv_rev1.tex:141–190`), and Lemma 3 (`lem:antonio`).
 
 An infinite word is a map `x : ℕ → α`. Positions are indexed from `0`, so the paper's letter
 `x_n` (`n ≥ 1`) is `x (n - 1)`. A finite word is a `List α`.
@@ -33,7 +33,7 @@ An infinite word is a map `x : ℕ → α`. Positions are indexed from `0`, so t
 - `P x k`, `AP x k`: the sets `P(x, k)` and `AP(x, k)`.
 - `lowerDensity X`: the lower density `d(X) = liminf |X ∩ {1, …, n}| / n`.
 - `IsFactor u x`, `wpow u l` (`u^l`), `OmegaPowerFree x`.
-- `lemma_3_1`: **Lemma 3.1.** If `w = uv` and `v` is a border of `w` with `|w| ≥ l|u|`, then
+- `lemma_3`: **Lemma 3.** If `w = uv` and `v` is a border of `w` with `|w| ≥ l|u|`, then
   `u^l` is a prefix of `w`.
 -/
 
@@ -177,9 +177,9 @@ theorem eq_mod_of_shift {β : Type*} (f : ℕ → β) {p L : ℕ} (hp : 0 < p)
       rw [← e, h (t - p) (by omega), e, ih (t - p) (by omega) (by omega),
         ← Nat.mod_eq_sub_mod htp]
 
-/-- **Lemma 3.1** (`lem:antonio`). Let `v` be a border of `w` and `w = uv`. If
+/-- **Lemma 3** (`lem:antonio`). Let `v` be a border of `w` and `w = uv`. If
 `|w| ≥ l |u|`, then `u^l` is a prefix of `w`. -/
-theorem lemma_3_1 {u v w : List α} (hw : w = u ++ v) (hv : v <+: w) {l : ℕ}
+theorem lemma_3 {u v w : List α} (hw : w = u ++ v) (hv : v <+: w) {l : ℕ}
     (hl : l * u.length ≤ w.length) : wpow u l <+: w := by
   rcases Nat.eq_zero_or_pos u.length with hu | hu
   · rw [List.length_eq_zero_iff.mp hu, wpow_nil]

@@ -5,17 +5,17 @@ Zamboni, *Anti-Powers in Infinite Words* (`arXiv:1606.02868v3`, J. Combin. Theor
 (2018)). A `k`-anti-power is a concatenation of `k` pairwise distinct blocks of the same length.
 The formalization covers:
 
-- **Unavoidability (§3).** Lemma 3.1 (borders and powers), Theorem 3.2 (if the lower density of
+- **Unavoidability (§3).** Lemma 3 (borders and powers), Theorem 4 (if the lower density of
   `AP(x, k)` is below `(1 + (k choose 2))⁻¹`, then some word `u` with
-  `|u| ≤ (k - 1)(k choose 2)` occurs in `x` with arbitrary exponent), the main Theorem 1.1
+  `|u| ≤ (k - 1)(k choose 2)` occurs in `x` with arbitrary exponent), the main Theorem 1
   (every infinite word contains powers of every order or anti-powers of every order), and
-  Theorem 3.4 (an `ω`-power-free word has anti-powers of every order starting at every
+  Theorem 6 (an `ω`-power-free word has anti-powers of every order starting at every
   position).
 - **The Thue–Morse word.** A self-contained proof that the Thue–Morse word is `ω`-power-free.
-  Combined with Theorem 3.4, this answers the question from the introduction: anti-powers of
+  Combined with Theorem 6, this answers the question from the introduction: anti-powers of
   every order start at every position of the Thue–Morse word.
-- **Avoidability (§4).** Proposition 4.5: there are aperiodic words avoiding `4`-anti-powers.
-- **Finite version (§5).** Theorem 5.1: `N(l, k)` exists, and `k^2 - 1 ≤ N(k, k) ≤ k^3 (k choose 2)`
+- **Avoidability (§4).** Proposition 12: there are aperiodic words avoiding `4`-anti-powers.
+- **Finite version (§5).** Theorem 14: `N(l, k)` exists, and `k^2 - 1 ≤ N(k, k) ≤ k^3 (k choose 2)`
   for `k > 2`. The paper does not prove the lower bound; we prove it.
 
 ## Source & Attribution
@@ -42,11 +42,11 @@ The formalization covers:
 
 The following are **out of scope**:
 
-- Corollary 3.3 and Corollary 3.5, which rely on the cited Theorem 2.1 (every uniformly recurrent
+- Corollary 5 and Corollary 7, which rely on the cited Theorem 2 (every uniformly recurrent
   word is purely periodic or `ω`-power-free, de Luca–Varricchio);
-- Lemma 4.2, Proposition 4.3 (whose cases `n = 2, …, 5` are checked by computer) and
-  Corollary 4.4 on words avoiding `3`-anti-powers;
-- Proposition 4.6 (aperiodic recurrent words avoiding `6`-anti-powers);
+- Lemma 9, Proposition 10 (whose cases `n = 2, …, 5` are checked by computer) and
+  Corollary 11 on words avoiding `3`-anti-powers;
+- Proposition 13 (aperiodic recurrent words avoiding `6`-anti-powers);
 - the computed values of `N(l, k)` for small `l, k` and Table 1 (Thue–Morse values).
 
 Conventions:
@@ -59,7 +59,7 @@ Conventions:
   occurs at some position.
 - The lower density `d(X)` is the `liminf` in `ℝ` of `|X ∩ {1, …, n}| / n`. The sequence lies in
   `[0, 1]`, so Mathlib's `liminf` is the genuine one.
-- Theorem 5.1 speaks of finite words of length `N`. We state it for the prefix of length `N` of an
+- Theorem 14 speaks of finite words of length `N`. We state it for the prefix of length `N` of an
   infinite word: every power or anti-power found lies inside `x[0, N)`. Every finite word of
   length `N ≥ 1` is such a prefix.
 
@@ -72,38 +72,38 @@ Conventions:
 | `P(x, k) ∩ AP(x, k) = ∅` for `k ≥ 2` | `Papers.arxiv_1606_02868.P_inter_AP` |
 | Example: `aabaaabbbaba` is a `4`-anti-power | `Papers.arxiv_1606_02868.antiPower_example` |
 | `d(X) < 1/t` gives gaps of length `t` | `Papers.arxiv_1606_02868.exists_gap_of_lowerDensity_lt` |
-| Lemma 3.1 (`lem:antonio`) | `Papers.arxiv_1606_02868.lemma_3_1` |
-| Theorem 3.2 (`prop:luca`), for each exponent `l` (any alphabet) | `Papers.arxiv_1606_02868.theorem_3_2_pow` |
-| Theorem 3.2 (`prop:luca`), finite alphabet | `Papers.arxiv_1606_02868.theorem_3_2` |
-| Theorem 1.1 (`thm:main`) | `Papers.arxiv_1606_02868.theorem_1_1` |
-| Theorem 3.4 (`thm:main2`), finite alphabet | `Papers.arxiv_1606_02868.theorem_3_4` |
+| Lemma 3 (`lem:antonio`) | `Papers.arxiv_1606_02868.lemma_3` |
+| Theorem 4 (`prop:luca`), for each exponent `l` (any alphabet) | `Papers.arxiv_1606_02868.theorem_4_pow` |
+| Theorem 4 (`prop:luca`), finite alphabet | `Papers.arxiv_1606_02868.theorem_4` |
+| Theorem 1 (`thm:main`) | `Papers.arxiv_1606_02868.theorem_1` |
+| Theorem 6 (`thm:main2`), finite alphabet | `Papers.arxiv_1606_02868.theorem_6` |
 | The Thue–Morse word is `ω`-power-free | `Papers.arxiv_1606_02868.thueMorse_omegaPowerFree` |
 | Anti-powers of every order start at every position of the Thue–Morse word | `Papers.arxiv_1606_02868.thueMorse_antiPower` |
-| Proposition 4.5 | `Papers.arxiv_1606_02868.prop_4_5`, `Papers.arxiv_1606_02868.sparseWord_avoids`, `Papers.arxiv_1606_02868.sparseWord_not_isUltPeriodic` |
-| Theorem 5.1 (`thm:mainF`), existence of `N(l, k)` | `Papers.arxiv_1606_02868.theorem_5_1` |
-| Theorem 5.1, `N(k, k) ≤ k^3 (k choose 2)` | `Papers.arxiv_1606_02868.theorem_5_1_upper` |
-| Theorem 5.1, `N(k, k) ≥ k^2 - 1` for `k > 2` | `Papers.arxiv_1606_02868.theorem_5_1_lower`, `Papers.arxiv_1606_02868.lbWord_no_power`, `Papers.arxiv_1606_02868.lbWord_no_antiPower` |
+| Proposition 12 | `Papers.arxiv_1606_02868.prop_12`, `Papers.arxiv_1606_02868.sparseWord_avoids`, `Papers.arxiv_1606_02868.sparseWord_not_isUltPeriodic` |
+| Theorem 14 (`thm:mainF`), existence of `N(l, k)` | `Papers.arxiv_1606_02868.theorem_14` |
+| Theorem 14, `N(k, k) ≤ k^3 (k choose 2)` | `Papers.arxiv_1606_02868.theorem_14_upper` |
+| Theorem 14, `N(k, k) ≥ k^2 - 1` for `k > 2` | `Papers.arxiv_1606_02868.theorem_14_lower`, `Papers.arxiv_1606_02868.lbWord_no_power`, `Papers.arxiv_1606_02868.lbWord_no_antiPower` |
 
 Non-vacuity witnesses for the theorems with custom predicates are in
 `Papers/arxiv_1606_02868/NonVacuity.lean`.
 
 ## Formalization Notes
 
-1. **Theorem 3.2 and Theorem 3.4 are proved for finite alphabets.** The paper allows an
-   arbitrary, possibly infinite, alphabet. The proof of Theorem 3.2 first shows that for every
+1. **Theorem 4 and Theorem 6 are proved for finite alphabets.** The paper allows an
+   arbitrary, possibly infinite, alphabet. The proof of Theorem 4 first shows that for every
    `l` there is a word `u_l` with `1 ≤ |u_l| ≤ M` such that `u_l^l` is a factor of `x`. It then
    says that, "by the pigeonhole principle", a single `u` works for all `l`. This step needs
    finitely many candidate words of length `≤ M`, which holds only for a finite alphabet. We
    prove:
-   - the per-exponent statement for arbitrary alphabets (`theorem_3_2_pow`);
-   - the uniform statement for finite alphabets (`theorem_3_2`).
+   - the per-exponent statement for arbitrary alphabets (`theorem_4_pow`);
+   - the uniform statement for finite alphabets (`theorem_4`).
 
-   The per-exponent statement is enough for Theorem 1.1, which therefore holds for arbitrary
-   alphabets, as the paper claims (`theorem_1_1`). Theorem 3.4 uses the uniform statement, so we
-   prove it for finite alphabets (`theorem_3_4`). We do not know whether the uniform statement
+   The per-exponent statement is enough for Theorem 1, which therefore holds for arbitrary
+   alphabets, as the paper claims (`theorem_1`). Theorem 6 uses the uniform statement, so we
+   prove it for finite alphabets (`theorem_6`). We do not know whether the uniform statement
    holds for infinite alphabets.
 
-2. **Lower bound of Theorem 5.1.** The paper states, without proof, that
+2. **Lower bound of Theorem 14.** The paper states, without proof, that
    `(0^{k-1} 1)^{k-2} 0^{k-2} 1 0^{k-1}` (length `k^2 - 2`) contains neither a `k`-power nor a
    `k`-anti-power. Our proof (`lbWord_no_power`, `lbWord_no_antiPower`) runs as follows:
    - **No `k`-power.** Two `1`s are always at distance `≥ k - 1`, and only the last two are at
@@ -114,8 +114,8 @@ Non-vacuity witnesses for the theorems with custom predicates are in
      determined by the position of their `1`. Pigeonhole forces `m = k - 1`. The last two `1`s
      are then at the same offset of two consecutive blocks, which are therefore equal.
 
-3. **Small generalizations.** Lemma 3.1 does not need `v ≠ w`. Theorem 5.1 holds for all `l, k`,
-   and Theorem 3.4 holds for all `k`; the cases `l ≤ 1` or `k ≤ 1` are trivial.
+3. **Small generalizations.** Lemma 3 does not need `v ≠ w`. Theorem 14 holds for all `l, k`,
+   and Theorem 6 holds for all `k`; the cases `l ≤ 1` or `k ≤ 1` are trivial.
 
 All declarations are `sorry`-free and depend only on the standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`).

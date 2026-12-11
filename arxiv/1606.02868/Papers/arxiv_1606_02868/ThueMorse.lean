@@ -11,16 +11,17 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_1606_02868.Unavoidable
+public import Papers.arxiv_1606_02868.Basic
+import Papers.arxiv_1606_02868.Unavoidable
 
 /-!
 # Anti-powers in the Thue–Morse word
 
 The introduction of Fici–Restivo–Silva–Zamboni, *Anti-Powers in Infinite Words*
 (`Antipowers_jv_rev1.tex:99–124, 157–159, 242–255`), asks whether the Thue–Morse word has
-a `k`-anti-power prefix for every `k`, and answers it via Theorem 3.4 (`thm:main2`) and
-Corollary 3.5 (`cor:ur`). Here we prove directly that the Thue–Morse word is `ω`-power-free,
-so that Theorem 3.4 applies to it.
+a `k`-anti-power prefix for every `k`, and answers it via Theorem 6 (`thm:main2`) and
+Corollary 7 (`cor:ur`). Here we prove directly that the Thue–Morse word is `ω`-power-free,
+so that Theorem 6 applies to it.
 
 ## Main declarations
 
@@ -148,9 +149,9 @@ theorem thueMorse_omegaPowerFree : OmegaPowerFree thueMorse := by
   exact hne (Option.some_injective _ h1).symm
 
 /-- **The Thue–Morse word has anti-powers of every order starting at every position**
-(Theorem 3.4 applied to the Thue–Morse word; it answers the question asked in the
+(Theorem 6 applied to the Thue–Morse word; it answers the question asked in the
 introduction). -/
 theorem thueMorse_antiPower (k a : ℕ) : ∃ m, IsAntiPowerAt thueMorse a m k :=
-  theorem_3_4 thueMorse_omegaPowerFree k a
+  theorem_6 thueMorse_omegaPowerFree k a
 
 end Papers.arxiv_1606_02868
